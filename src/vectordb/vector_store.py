@@ -123,9 +123,46 @@ class PersistentVectorStore:
             raise
         return _rank_unique_hits(result.points)
 
+    def search_documents(
+        self,
+        vector: Sequence[float],
+        top_k: int,
+        user_id: str,
+        document_ids: Sequence[str],
+    ) -> list[dict[str, Any]]:
+        """Search only documents explicitly selected by their authenticated owner."""
+        self._validate_vector(vector)
+        if top_k <= 0 or not document_ids:
+            return []
+        query_filter = _build_scoped_document_filter(user_id, document_ids)
+        try:
+            result = self.client.query_points(
+                collection_name=self.collection_name,
+                query=list(vector),
+                limit=top_k,
+                with_payload=True,
+                query_filter=query_filter,
+            )
+        except (OSError, RuntimeError, ValueError, sqlite3.Error) as error:
+            logger.error("qdrant_scoped_search_failed error_type=%s", type(error).__name__)
+            raise
+        return _rank_unique_hits(result.points)
+
     def close(self) -> None:
         """Đóng client để dữ liệu local được giải phóng trước khi mở lại."""
         self.client.close()
+
+    def delete_document(self, document_id: str, user_id: str) -> None:
+        """Xóa point của đúng một tài liệu người dùng khỏi collection hiện tại."""
+        query_filter = _build_document_filter(document_id, user_id)
+        try:
+            self.client.delete(
+                collection_name=self.collection_name,
+                points_selector=models.FilterSelector(filter=query_filter),
+            )
+        except (OSError, RuntimeError, ValueError, sqlite3.Error) as error:
+            logger.error("qdrant_document_delete_failed error_type=%s", type(error).__name__)
+            raise
 
     def _ensure_compatible_collection(self) -> None:
         manifest = self._read_manifest()
@@ -173,18 +210,20 @@ class PersistentVectorStore:
         self._validate_vector(vector)
         content_hash = _content_hash(chunk)
         point_id = str(uuid.uuid5(POINT_NAMESPACE, chunk.chunk_id))
+        payload = {
+            "text": chunk.text,
+            "source": chunk.source,
+            "page": chunk.page,
+            "chunk_id": chunk.chunk_id,
+            "section": chunk.section,
+            "split_reason": chunk.split_reason,
+            "content_hash": content_hash,
+        }
+        payload.update(_application_payload(chunk))
         return {
             "id": point_id,
             "vector": list(vector),
-            "payload": {
-                "text": chunk.text,
-                "source": chunk.source,
-                "page": chunk.page,
-                "chunk_id": chunk.chunk_id,
-                "section": chunk.section,
-                "split_reason": chunk.split_reason,
-                "content_hash": content_hash,
-            },
+            "payload": payload,
         }
 
     def _get_existing_hashes(self, point_ids: list[str]) -> dict[str, str]:
@@ -251,6 +290,16 @@ def _content_hash(chunk: Chunk) -> str:
     return hashlib.sha256(content.encode("utf-8")).hexdigest()
 
 
+def _application_payload(chunk: Chunk) -> dict[str, Any]:
+    values = {
+        "user_id": chunk.user_id,
+        "document_id": chunk.document_id,
+        "filename": chunk.filename,
+        "chunk_index": chunk.chunk_index,
+    }
+    return {key: value for key, value in values.items() if value is not None}
+
+
 def _build_metadata_filter(
     source: str | None,
     section: str | None,
@@ -263,6 +312,35 @@ def _build_metadata_filter(
                 models.FieldCondition(key=key, match=models.MatchValue(value=value))
             )
     return models.Filter(must=conditions) if conditions else None
+
+
+def _build_document_filter(document_id: str, user_id: str) -> models.Filter:
+    return models.Filter(
+        must=[
+            models.FieldCondition(
+                key="document_id", match=models.MatchValue(value=document_id)
+            ),
+            models.FieldCondition(
+                key="user_id", match=models.MatchValue(value=user_id)
+            ),
+        ]
+    )
+
+
+def _build_scoped_document_filter(
+    user_id: str,
+    document_ids: Sequence[str],
+) -> models.Filter:
+    return models.Filter(
+        must=[
+            models.FieldCondition(
+                key="user_id", match=models.MatchValue(value=user_id)
+            ),
+            models.FieldCondition(
+                key="document_id", match=models.MatchAny(any=list(document_ids))
+            )
+        ],
+    )
 
 
 def _rank_unique_hits(points: Sequence[Any]) -> list[dict[str, Any]]:

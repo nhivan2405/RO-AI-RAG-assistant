@@ -9,7 +9,7 @@ retrieval:
 
 models:
   embedding: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
-  gemini: "gemini-3.1-flash-lite"
+  gemini: "gemini-3.5-flash-lite"
 
 vectordb:
   backend: local
@@ -34,3 +34,28 @@ evaluation:
   embedding_models:
     - sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
     - BAAI/bge-m3
+
+api:
+  host: 127.0.0.1
+  port: 8000
+  cors_origins:
+    - http://localhost:5173
+    - http://127.0.0.1:5173
+
+application:
+  storage_path: app_storage
+  vector_storage_path: app_storage/qdrant_storage
+  originals_directory: originals
+  allowed_extensions:
+    - .txt
+    - .pdf
+    - .docx
+  max_file_size_bytes: 104857600
+  max_active_documents: 1000
+  max_storage_bytes: 10737418240
+  upload_chunk_size_bytes: 1048576
+  embedding_batch_size: 32
+  vector_collection_name: rag_app_minilm_v1
+
+auth:
+  session_ttl_seconds: 604800

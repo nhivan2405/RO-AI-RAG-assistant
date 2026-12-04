@@ -10,9 +10,18 @@ venv/
 .env.*
 !.env.example
 *.key
+*.pem
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+id_rsa
+id_ed25519
+AGENTS.md
 # Uploaded/private data and vector database
 data/private/
 data/uploads/
+app_storage/
 qdrant_storage/
 qdrant_docker_metadata/
 qdrant_cloud_metadata/
@@ -26,6 +35,7 @@ Thumbs.db
 # Outputs
 logs/
 *.log
+scripts/*.bak
 results/local/
 
 /results/qdrant_evaluation/

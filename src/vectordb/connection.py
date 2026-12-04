@@ -54,7 +54,8 @@ def _create_cloud_client(url: str | None, api_key: str | None) -> QdrantClient:
     except Exception as error:
         client.close()
         logger.error("qdrant_cloud_unavailable error_type=%s", type(error).__name__)
-        raise RuntimeError("Qdrant Cloud server is unavailable or incompatible") from error
+        # Ẩn traceback gốc vì SDK có thể đưa credential vào nội dung lỗi.
+        raise RuntimeError("Qdrant Cloud server is unavailable or incompatible") from None
     return client
 
 

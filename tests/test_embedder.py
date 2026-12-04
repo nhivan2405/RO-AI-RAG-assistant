@@ -17,7 +17,7 @@ class EmbedderTest(unittest.TestCase):
                 with patch(
                     "src.embeddings.embedder.SentenceTransformer",
                     return_value=model,
-                ):
+                ) as transformer_class:
                     embedder = Embedder(model_name)
                     vectors = embedder.embed_texts(["tài liệu một", "tài liệu hai"])
 
@@ -29,6 +29,7 @@ class EmbedderTest(unittest.TestCase):
                     normalize_embeddings=True,
                     show_progress_bar=False,
                 )
+                transformer_class.assert_called_once_with(model_name, local_files_only=True)
 
     def test_embed_query_for_supported_models(self):
         for model_name, dimension in MODEL_DIMENSIONS.items():
@@ -39,7 +40,7 @@ class EmbedderTest(unittest.TestCase):
                 with patch(
                     "src.embeddings.embedder.SentenceTransformer",
                     return_value=model,
-                ):
+                ) as transformer_class:
                     embedder = Embedder(model_name)
                     vector = embedder.embed_query("câu hỏi kiểm thử")
 
@@ -50,6 +51,7 @@ class EmbedderTest(unittest.TestCase):
                     normalize_embeddings=True,
                     show_progress_bar=False,
                 )
+                transformer_class.assert_called_once_with(model_name, local_files_only=True)
 
     def test_rejects_model_with_unexpected_dimension(self):
         model = MagicMock()

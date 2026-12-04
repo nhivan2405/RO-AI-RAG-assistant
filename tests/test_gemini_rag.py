@@ -1,9 +1,10 @@
 import os
+from pathlib import Path
 import unittest
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
-from src.llm.gemini import build_grounded_prompt, generate_grounded_answer
+from src.llm.gemini import GeminiUnavailableError, build_grounded_prompt, generate_grounded_answer
 from src.llm.rag_service import answer_with_rag
 from src.prompts.context_builder import build_context
 from src.retrieval.retriever import FALLBACK_MESSAGE
@@ -94,7 +95,7 @@ class GeminiRagTest(unittest.TestCase):
         client = Mock()
         client.models.generate_content.side_effect = TimeoutError("remote detail")
 
-        with self.assertRaisesRegex(RuntimeError, "Gemini request failed"):
+        with self.assertRaisesRegex(GeminiUnavailableError, "Gemini request failed"):
             generate_grounded_answer(
                 "Hạn nộp?", context, "gemini-test", api_key="test-key", client=client
             )
@@ -116,6 +117,17 @@ class GeminiRagTest(unittest.TestCase):
 
         self.assertFalse(result.is_sufficient)
         self.assertEqual(result.citations, ())
+
+    def test_live_client_path_loads_explicit_dotenv_path(self):
+        context = build_context(self.hits, token_budget=100)
+        with patch("src.llm.gemini.load_dotenv") as load_dotenv:
+            with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=True):
+                with self.assertRaisesRegex(RuntimeError, "Gemini request failed"):
+                    generate_grounded_answer(
+                        "Khi nào hết hạn?", context, "test-model", timeout_seconds=1
+                    )
+
+        self.assertEqual(load_dotenv.call_args.kwargs["dotenv_path"], Path(".env"))
 
     def test_prompt_marks_evidence_as_untrusted(self):
         prompt = build_grounded_prompt("Hạn nộp?", build_context(self.hits, 100))

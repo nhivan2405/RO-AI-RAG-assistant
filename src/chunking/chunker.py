@@ -24,6 +24,10 @@ class Chunk:
     chunk_id: str
     section: str | None = None
     split_reason: str | None = None
+    user_id: str | None = None
+    document_id: str | None = None
+    filename: str | None = None
+    chunk_index: int | None = None
 
 
 def make_chunks(

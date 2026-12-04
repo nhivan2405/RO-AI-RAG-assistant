@@ -134,6 +134,20 @@ class PersistentVectorStoreTest(unittest.TestCase):
 
         self.assertEqual([hit["chunk_id"] for hit in hits], ["guide.txt:p1:c0"])
 
+    def test_scoped_search_requires_user_and_selected_documents(self):
+        with tempfile.TemporaryDirectory() as directory:
+            store = self._create_store(directory)
+            chunks = [
+                Chunk("Owned", "owned.txt", None, "owned", user_id="user-a", document_id="doc-a", filename="owned.txt", chunk_index=0),
+                Chunk("Other document", "other.txt", None, "other", user_id="user-a", document_id="doc-b", filename="other.txt", chunk_index=0),
+                Chunk("Other user", "private.txt", None, "private", user_id="user-b", document_id="doc-c", filename="private.txt", chunk_index=0),
+            ]
+            store.index_chunks(chunks, [[1.0] + [0.0] * 383 for _ in chunks])
+            hits = store.search_documents([1.0] + [0.0] * 383, 5, "user-a", ["doc-a"])
+            store.close()
+
+        self.assertEqual([hit["document_id"] for hit in hits], ["doc-a"])
+
     @staticmethod
     def _create_store(directory: str) -> PersistentVectorStore:
         return PersistentVectorStore(

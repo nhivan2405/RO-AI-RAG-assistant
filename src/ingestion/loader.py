@@ -52,6 +52,18 @@ def load_documents(folder: str = "data") -> list[DocumentRecord]:
     return documents
 
 
+def load_document_file(path: str | Path) -> list[DocumentRecord]:
+    """Nạp một tài liệu đã được kiểm tra trong application storage."""
+    document_path = Path(path)
+    if not document_path.is_file():
+        raise FileNotFoundError("Document file not found")
+    try:
+        return _load_document(document_path)
+    except (OSError, UnicodeError, ValueError, BadZipFile, PdfReadError) as error:
+        logger.error("document_load_failed extension=%s error_type=%s", document_path.suffix.lower(), type(error).__name__)
+        raise RuntimeError("Unable to read document. Verify that it is valid and readable.") from error
+
+
 def _load_document(path: Path) -> list[DocumentRecord]:
     suffix = path.suffix.lower()
     if suffix == ".txt":
