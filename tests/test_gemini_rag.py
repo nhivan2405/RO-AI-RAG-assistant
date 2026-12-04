@@ -80,6 +80,15 @@ class GeminiRagTest(unittest.TestCase):
                 "Hạn nộp?", context, "gemini-test", api_key="test-key", client=client
             )
 
+    def test_markdown_link_number_does_not_satisfy_citation_requirement(self):
+        context = build_context(self.hits, token_budget=100)
+        client = self._client_with_text("See [1](https://example.com) without evidence citation")
+
+        with self.assertRaisesRegex(RuntimeError, "Gemini request failed"):
+            generate_grounded_answer(
+                "Hạn nộp?", context, "gemini-test", api_key="test-key", client=client
+            )
+
     def test_missing_api_key_is_reported_without_calling_client(self):
         context = build_context(self.hits, token_budget=100)
         client = self._client_with_text("Hạn nộp là tháng 9. [1]")

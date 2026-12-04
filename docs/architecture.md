@@ -21,3 +21,10 @@ Câu hỏi → router (calculator / system guide / tài liệu cá nhân) → Em
 ![OCR](diagrams/ingestion_ocr.png)
 
 OCR cho PDF scan/ảnh, reranking, hybrid retrieval, React frontend và public Cloud deployment là **định hướng**, chưa được tính là chức năng đã hoàn thành. FastAPI backend hiện đã có health, auth, document, chat, citation, history và calculator endpoints.
+
+## Vấn đề kiến trúc theo dõi cho Tasks 10–13
+
+- Task 10: tách retrieval của `ChatService` qua giao diện có thể thay thế để thử Dense, Hybrid và Reranking mà vẫn giữ filter quyền sở hữu.
+- Task 11: tách cập nhật index user guide khỏi đường truy vấn và bảo đảm không mất evidence khi cập nhật thất bại.
+- Task 12: làm rõ transaction của việc lưu user/assistant messages và xử lý lỗi giữa hai lần ghi.
+- Task 13: so sánh các phương án bằng benchmark nhất quán, rồi hợp nhất các thành phần được chọn thành **một production RAG pipeline**. RAG V1 và V2 là các giai đoạn nghiên cứu; chỉ giữ baseline strategy riêng khi cần tái lập đánh giá.

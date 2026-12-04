@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import re
 from typing import Any, Sequence
 
 
@@ -88,3 +89,12 @@ def _normalize_text(text: str) -> str:
 
 def _count_tokens(text: str) -> int:
     return len(text.split())
+
+
+def referenced_citation_ids(answer: str) -> set[int]:
+    """Read citation markers outside Markdown code and links."""
+    visible = re.sub(r"(?s)```.*?```|`[^`\n]*`", "", answer)
+    return {
+        int(match.group(1))
+        for match in re.finditer(r"(?<!\\)\[([0-9]+)\](?!\s*[\[(])", visible)
+    }

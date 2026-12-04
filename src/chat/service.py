@@ -15,7 +15,7 @@ from src.config import load_config
 from src.embeddings.embedder import Embedder, MODEL_DIMENSIONS
 from src.llm.gemini import GeminiUnavailableError, generate_grounded_answer
 from src.knowledge.service import GUIDE_DOCUMENT_ID, GUIDE_SOURCE, KnowledgeService
-from src.prompts.context_builder import ContextBundle, build_context
+from src.prompts.context_builder import ContextBundle, build_context, referenced_citation_ids
 from src.retrieval.retriever import FALLBACK_MESSAGE, Retriever
 from src.storage.database import StorageDatabase
 from src.storage.document_service import DocumentStorageService, create_document_storage
@@ -154,12 +154,7 @@ class ChatService:
         except RuntimeError as error:
             logger.error("chat_generation_failed route=document error_type=%s", type(error).__name__)
             return _new_message(conversation_id, "assistant", GENERATION_FAILURE_MESSAGE, [])
-        return _new_message(
-            conversation_id,
-            "assistant",
-            f"{answer}\n\n{PARTIAL_COVERAGE_MESSAGE}",
-            citations,
-        )
+        return _generated_message(conversation_id, answer, citations, "document")
 
     def _system_message(self, conversation_id: str, question: str, history: Sequence[MessageRecord]) -> MessageRecord:
         hits = KnowledgeService(self.config).search(question)
@@ -175,7 +170,7 @@ class ChatService:
         except RuntimeError as error:
             logger.error("chat_generation_failed route=system error_type=%s", type(error).__name__)
             return _new_message(conversation_id, "assistant", GENERATION_FAILURE_MESSAGE, [])
-        return _new_message(conversation_id, "assistant", f"{answer}\n\n{PARTIAL_COVERAGE_MESSAGE}", citations)
+        return _generated_message(conversation_id, answer, citations, "system")
 
     def _retrieve(self, question: str, user_id: str, document_ids: list[str]) -> list[dict]:
         embedder = self.embedder_factory(str(self.config["models"]["embedding"]))
@@ -260,6 +255,22 @@ def _extractive_message(conversation_id: str, citations: list[dict]) -> MessageR
     lines = ["Trích xuất từ tài liệu (Gemini tạm thời không khả dụng):"]
     lines.extend(f"[{item['citation_id']}] {item['excerpt']}" for item in citations)
     return _new_message(conversation_id, "assistant", "\n".join(lines), citations)
+
+
+def _generated_message(
+    conversation_id: str, answer: str, citations: list[dict], route: str
+) -> MessageRecord:
+    if answer == FALLBACK_MESSAGE:
+        return _new_message(conversation_id, "assistant", FALLBACK_MESSAGE, [])
+    used_ids = referenced_citation_ids(answer)
+    valid_ids = {citation["citation_id"] for citation in citations}
+    if not used_ids or not used_ids.issubset(valid_ids):
+        logger.warning("chat_citations_invalid route=%s", route)
+        return _new_message(conversation_id, "assistant", GENERATION_FAILURE_MESSAGE, [])
+    referenced = [citation for citation in citations if citation["citation_id"] in used_ids]
+    return _new_message(
+        conversation_id, "assistant", f"{answer}\n\n{PARTIAL_COVERAGE_MESSAGE}", referenced
+    )
 
 
 def _question_with_history(question: str, history: Sequence[MessageRecord]) -> str:

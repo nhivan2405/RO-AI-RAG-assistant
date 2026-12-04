@@ -1,11 +1,14 @@
 from copy import deepcopy
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from src.auth.service import create_authentication_service
 from src.chat.calculator import CalculationError, calculate
 from src.chat.service import GENERATION_FAILURE_MESSAGE, PARTIAL_COVERAGE_MESSAGE, ChatService
 from src.llm.gemini import GeminiUnavailableError
+from src.knowledge.service import GUIDE_DOCUMENT_ID, GUIDE_SOURCE
+from src.retrieval.retriever import FALLBACK_MESSAGE
 from src.config import load_config
 from src.storage.document_service import create_document_storage
 from src.storage.models import DocumentStatus
@@ -79,6 +82,7 @@ class ChatServiceTest(unittest.TestCase):
             self._hit(first, 'FIRST_FACT: one'),
             self._hit(second, 'SECOND_FACT: two'),
         ]
+        FakeVectorStore.hits[1]['score'] = 0.98
 
         result = self.service.ask(self.user.id, 'What are the facts?', [first.id, second.id])
         follow_up = self.service.ask(
@@ -88,11 +92,11 @@ class ChatServiceTest(unittest.TestCase):
 
         self.assertEqual(FakeVectorStore.last_user_id, self.user.id)
         self.assertEqual(FakeVectorStore.last_document_ids, [first.id])
-        self.assertEqual(len(result.assistant_message.citations), 2)
+        self.assertEqual(len(result.assistant_message.citations), 1)
         self.assertIn(PARTIAL_COVERAGE_MESSAGE, result.assistant_message.content)
         self.assertEqual(
             {item['document_id'] for item in result.assistant_message.citations},
-            {first.id, second.id},
+            {first.id},
         )
         self.assertIn('LỊCH SỬ HỘI THOẠI', self.generated_questions[-1])
         self.assertIn('FIRST_FACT', FakeEmbedder.last_query)
@@ -139,6 +143,85 @@ class ChatServiceTest(unittest.TestCase):
         self.assertEqual(result.assistant_message.citations[0]['document_id'], document.id)
         self.assertEqual(result.assistant_message.citations[0]['page'], 1)
         self.assertEqual(persisted[-1].content, result.assistant_message.content)
+
+    def test_generated_answer_returns_only_referenced_citation_without_renumbering(self):
+        first = self._indexed_document('first.txt', b'first')
+        second = self._indexed_document('second.txt', b'second')
+        FakeVectorStore.hits = [self._hit(first, 'FIRST'), self._hit(second, 'SECOND')]
+        FakeVectorStore.hits[1]['score'] = 0.98
+        self.service.answer_generator = lambda question, context: 'Second fact [2], repeated [2].'
+
+        result = self.service.ask(self.user.id, 'Which fact?', [first.id, second.id])
+        stored = self.repository.list_messages(result.conversation.id, self.user.id)[-1]
+
+        self.assertEqual([item['citation_id'] for item in result.assistant_message.citations], [2])
+        self.assertEqual(result.assistant_message.citations[0]['document_id'], second.id)
+        self.assertEqual(result.assistant_message.citations[0]['filename'], 'second.txt')
+        self.assertEqual(stored.citations, result.assistant_message.citations)
+
+    def test_invalid_or_missing_generated_citation_returns_safe_failure(self):
+        document = self._indexed_document('fact.txt', b'fact')
+        FakeVectorStore.hits = [self._hit(document, 'KNOWN')]
+        for answer in ('Unsupported [99]', 'No citation', 'Mixed [1] [99]'):
+            with self.subTest(answer=answer):
+                self.service.answer_generator = lambda question, context: answer
+                result = self.service.ask(self.user.id, 'What?', [document.id])
+                self.assertEqual(result.assistant_message.content, GENERATION_FAILURE_MESSAGE)
+                self.assertEqual(result.assistant_message.citations, [])
+
+    def test_markdown_numbers_are_not_citations(self):
+        first = self._indexed_document('first.txt', b'first')
+        second = self._indexed_document('second.txt', b'second')
+        FakeVectorStore.hits = [self._hit(first, 'FIRST'), self._hit(second, 'SECOND')]
+        FakeVectorStore.hits[1]['score'] = 0.98
+        self.service.answer_generator = lambda question, context: (
+            'See [1](https://example.com), `code [1]`, and evidence [2].'
+        )
+
+        result = self.service.ask(self.user.id, 'Which evidence?', [first.id, second.id])
+
+        self.assertEqual([item['citation_id'] for item in result.assistant_message.citations], [2])
+        self.assertEqual(result.assistant_message.citations[0]['document_id'], second.id)
+
+    def test_model_insufficient_evidence_has_no_citations_or_coverage_claim(self):
+        document = self._indexed_document('fact.txt', b'fact')
+        FakeVectorStore.hits = [self._hit(document, 'KNOWN')]
+        self.service.answer_generator = lambda question, context: FALLBACK_MESSAGE
+
+        result = self.service.ask(self.user.id, 'Unknown?', [document.id])
+
+        self.assertEqual(result.assistant_message.content, FALLBACK_MESSAGE)
+        self.assertEqual(result.assistant_message.citations, [])
+        self.assertNotIn(PARTIAL_COVERAGE_MESSAGE, result.assistant_message.content)
+
+    def test_system_guide_uses_same_citation_and_fallback_rules(self):
+        hits = [
+            {'score': 0.99, 'text': 'FIRST', 'document_id': GUIDE_DOCUMENT_ID,
+             'filename': GUIDE_SOURCE, 'chunk_id': 'guide:c0'},
+            {'score': 0.98, 'text': 'SECOND', 'document_id': GUIDE_DOCUMENT_ID,
+             'filename': GUIDE_SOURCE, 'chunk_id': 'guide:c1'},
+        ]
+        with patch('src.chat.service.KnowledgeService.search', return_value=hits):
+            self.service.answer_generator = lambda question, context: 'Guide fact [2] [2]'
+            cited = self.service.ask(self.user.id, 'Guide?', [])
+            self.assertEqual([item['citation_id'] for item in cited.assistant_message.citations], [2])
+            self.assertEqual(cited.assistant_message.citations[0]['filename'], GUIDE_SOURCE)
+
+            self.service.answer_generator = lambda question, context: 'Invalid guide [99]'
+            invalid = self.service.ask(self.user.id, 'Invalid?', [])
+            self.assertEqual(invalid.assistant_message.content, GENERATION_FAILURE_MESSAGE)
+            self.assertEqual(invalid.assistant_message.citations, [])
+
+            self.service.answer_generator = lambda question, context: FALLBACK_MESSAGE
+            insufficient = self.service.ask(self.user.id, 'Other?', [])
+            self.assertEqual(insufficient.assistant_message.content, FALLBACK_MESSAGE)
+            self.assertEqual(insufficient.assistant_message.citations, [])
+
+            self.service.answer_generator = lambda question, context: (_ for _ in ()).throw(GeminiUnavailableError())
+            unavailable = self.service.ask(self.user.id, 'Unavailable?', [])
+            self.assertEqual([item['citation_id'] for item in unavailable.assistant_message.citations], [1, 2])
+            self.assertIn('[1] FIRST', unavailable.assistant_message.content)
+            self.assertIn('[2] SECOND', unavailable.assistant_message.content)
 
     def test_explicit_vietnamese_calculation_request_uses_calculator(self):
         result = self.service.ask(self.user.id, 'Tính (12 + 8) * 15%', [])

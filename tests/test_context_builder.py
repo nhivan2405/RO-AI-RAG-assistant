@@ -3,12 +3,17 @@ import tempfile
 from pathlib import Path
 
 from src.chunking.chunker import Chunk
-from src.prompts.context_builder import build_context
+from src.prompts.context_builder import build_context, referenced_citation_ids
 from src.vectordb.vector_store import PersistentVectorStore
 
 
 # Kiểm tra evidence nguyên vẹn và citation mapping từ hit thật.
 class ContextBuilderTest(unittest.TestCase):
+    def test_citation_parser_ignores_markdown_code_links_and_escapes(self):
+        answer = "See [1](https://example.com), `code [2]`, \\[3], and [4] [4].\n```text\n[5]\n```"
+
+        self.assertEqual(referenced_citation_ids(answer), {4})
+
     def test_orders_evidence_by_score_and_maps_citations(self):
         hits = [
             {"score": 0.7, "text": "Evidence B", "source": "b.txt", "chunk_id": "b"},

@@ -3,14 +3,13 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-import re
 import time
 from typing import Any, Sequence
 import httpx
 
 from dotenv import load_dotenv
 
-from src.prompts.context_builder import Citation, ContextBundle
+from src.prompts.context_builder import Citation, ContextBundle, referenced_citation_ids
 from src.retrieval.retriever import FALLBACK_MESSAGE
 from src.utils.helpers import get_logger
 
@@ -134,6 +133,6 @@ def _validate_citations(answer: str, citations: Sequence[Citation]) -> None:
         return
     citation_ids = {citation.citation_id for citation in citations}
     # Chỉ chấp nhận citation đã được Context Builder cấp cho evidence này.
-    used_ids = {int(value) for value in re.findall(r"\[(\d+)\]", answer)}
+    used_ids = referenced_citation_ids(answer)
     if not used_ids or not used_ids.issubset(citation_ids):
         raise ValueError("Gemini returned missing or invalid citations")
