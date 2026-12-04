@@ -73,12 +73,19 @@ class Embedder:
     @staticmethod
     def _initialize_model(model_name: str) -> SentenceTransformer:
         try:
-            return SentenceTransformer(model_name)
+            # Ưu tiên cache để indexing cục bộ không phụ thuộc mạng.
+            return SentenceTransformer(model_name, local_files_only=True)
         except (ImportError, OSError, RuntimeError, ValueError) as error:
-            logger.error("embedding_initialization_failed error_type=%s", type(error).__name__)
-            raise RuntimeError(
-                "Unable to initialize embedding model. Verify the model configuration and runtime."
-            ) from error
+            try:
+                return SentenceTransformer(model_name)
+            except (ImportError, OSError, RuntimeError, ValueError) as fallback_error:
+                logger.error(
+                    "embedding_initialization_failed error_type=%s",
+                    type(fallback_error).__name__,
+                )
+                raise RuntimeError(
+                    "Unable to initialize embedding model. Verify the embedding cache, network, and runtime."
+                ) from fallback_error
 
 
 def _get_expected_dimension(model_name: str) -> int:

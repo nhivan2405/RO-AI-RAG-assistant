@@ -5,7 +5,9 @@ from dataclasses import dataclass
 from typing import Any, Sequence
 
 
-METADATA_KEYS = ("source", "page", "section", "chunk_id")
+METADATA_KEYS = (
+    "source", "page", "section", "chunk_id", "document_id", "filename"
+)
 
 
 @dataclass(frozen=True)
@@ -14,6 +16,7 @@ class Citation:
 
     citation_id: int
     metadata: dict[str, Any]
+    excerpt: str
 
 
 @dataclass(frozen=True)
@@ -48,7 +51,7 @@ def build_context(
         if used_tokens + evidence_tokens > token_budget:
             continue
         selected_parts.append(evidence)
-        citations.append(Citation(citation_id, _extract_metadata(hit)))
+        citations.append(Citation(citation_id, _extract_metadata(hit), hit["text"]))
         used_tokens += evidence_tokens
 
     return ContextBundle("\n\n".join(selected_parts), tuple(citations), used_tokens)

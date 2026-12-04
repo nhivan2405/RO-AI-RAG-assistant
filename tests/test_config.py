@@ -82,3 +82,76 @@ class ConfigTest(unittest.TestCase):
 
             with self.assertRaisesRegex(ValueError, "vectordb.backend"):
                 load_config(path)
+
+    def test_loads_local_api_and_application_defaults(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "config.yaml"
+            path.write_text("{}\n", encoding="utf-8")
+
+            config = load_config(path)
+
+        self.assertEqual(config["api"]["host"], "127.0.0.1")
+        self.assertEqual(config["api"]["port"], 8000)
+        self.assertEqual(config["application"]["storage_path"], "app_storage")
+        self.assertEqual(config["application"]["originals_directory"], "originals")
+        self.assertEqual(config["application"]["max_file_size_bytes"], 100 * 1024 * 1024)
+        self.assertEqual(config["application"]["max_active_documents"], 1_000)
+        self.assertEqual(config["application"]["max_storage_bytes"], 10 * 1024 * 1024 * 1024)
+        self.assertEqual(config["application"]["upload_chunk_size_bytes"], 1024 * 1024)
+        self.assertEqual(config["application"]["embedding_batch_size"], 32)
+        self.assertEqual(config["auth"]["session_ttl_seconds"], 7 * 24 * 60 * 60)
+        self.assertEqual(
+            config["application"]["vector_collection_name"], "rag_app_minilm_v1"
+        )
+
+    def test_rejects_non_local_cors_origin(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "config.yaml"
+            path.write_text(
+                "api:\n  cors_origins:\n    - https://example.com\n",
+                encoding="utf-8",
+            )
+
+            with self.assertRaisesRegex(ValueError, "api.cors_origins"):
+                load_config(path)
+
+    def test_rejects_invalid_originals_directory(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "config.yaml"
+            path.write_text(
+                "application:\n  originals_directory: ../originals\n",
+                encoding="utf-8",
+            )
+
+            with self.assertRaisesRegex(ValueError, "application.originals_directory"):
+                load_config(path)
+
+    def test_rejects_non_positive_document_storage_limit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "config.yaml"
+            path.write_text(
+                "application:\n  max_active_documents: 0\n",
+                encoding="utf-8",
+            )
+
+            with self.assertRaisesRegex(ValueError, "application.max_active_documents"):
+                load_config(path)
+
+    def test_rejects_non_positive_session_ttl(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "config.yaml"
+            path.write_text("auth:\n  session_ttl_seconds: 0\n", encoding="utf-8")
+
+            with self.assertRaisesRegex(ValueError, "auth.session_ttl_seconds"):
+                load_config(path)
+
+    def test_rejects_localhost_lookalike_cors_origin(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "config.yaml"
+            path.write_text(
+                "api:\n  cors_origins:\n    - http://localhost.example.com\n",
+                encoding="utf-8",
+            )
+
+            with self.assertRaisesRegex(ValueError, "api.cors_origins"):
+                load_config(path)

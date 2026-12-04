@@ -8,9 +8,11 @@ TXT/PDF/DOCX → kiểm tra định dạng → trích xuất metadata có sẵn 
 
 ![Luồng indexing](diagrams/ingestion.png)
 
-## Luồng query
+## Luồng query và ứng dụng
 
-Câu hỏi → Embedding → Dense Retrieval Top-K → Context Builder → Gemini → câu trả lời có citation mapping.
+Câu hỏi → router (calculator / system guide / tài liệu cá nhân) → Embedding → Dense Retrieval Top-K → Context Builder → Gemini → câu trả lời có citation mapping.
+
+Ứng dụng FastAPI dùng SQLite cho users, documents, conversations và messages; file gốc nằm ở `app_storage/originals/`. Tài liệu cá nhân dùng collection `rag_app_minilm_v1` với filter bắt buộc `user_id` và `document_id`. Hướng dẫn Rô AI dùng collection riêng `rag_system_knowledge_v1`, không trộn evidence với tài liệu cá nhân. Qdrant Local được giữ persistent dưới `app_storage/qdrant_storage/`.
 
 ![Indexing và query](diagrams/index_query.png)
 
@@ -18,4 +20,4 @@ Câu hỏi → Embedding → Dense Retrieval Top-K → Context Builder → Gemin
 
 ![OCR](diagrams/ingestion_ocr.png)
 
-OCR cho PDF scan/ảnh, reranking, hybrid retrieval, UI và FastAPI là **định hướng**, chưa được tính là chức năng đã hoàn thành.
+OCR cho PDF scan/ảnh, reranking, hybrid retrieval, React frontend và public Cloud deployment là **định hướng**, chưa được tính là chức năng đã hoàn thành. FastAPI backend hiện đã có health, auth, document, chat, citation, history và calculator endpoints.

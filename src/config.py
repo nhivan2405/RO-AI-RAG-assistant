@@ -5,6 +5,7 @@ from copy import deepcopy
 import logging
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 import yaml
 
@@ -37,6 +38,24 @@ DEFAULT_CONFIG: dict[str, dict[str, Any]] = {
             "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
         ]
     },
+    "api": {
+        "host": "127.0.0.1",
+        "port": 8000,
+        "cors_origins": ["http://localhost:5173", "http://127.0.0.1:5173"],
+    },
+    "application": {
+        "storage_path": "app_storage",
+        "vector_storage_path": "app_storage/qdrant_storage",
+        "originals_directory": "originals",
+        "allowed_extensions": [".txt", ".pdf", ".docx"],
+        "max_file_size_bytes": 100 * 1024 * 1024,
+        "max_active_documents": 1_000,
+        "max_storage_bytes": 10 * 1024 * 1024 * 1024,
+        "upload_chunk_size_bytes": 1024 * 1024,
+        "embedding_batch_size": 32,
+        "vector_collection_name": "rag_app_minilm_v1",
+    },
+    "auth": {"session_ttl_seconds": 7 * 24 * 60 * 60},
 }
 
 
@@ -143,3 +162,68 @@ def _validate_config(config: dict[str, dict[str, Any]]) -> None:
         raise ValueError("evaluation.embedding_models must be a non-empty list")
     if not all(isinstance(model, str) and model.strip() for model in evaluation_models):
         raise ValueError("evaluation.embedding_models must contain non-empty strings")
+
+    api_config = config["api"]
+    host = api_config["host"]
+    if host not in {"127.0.0.1", "localhost"}:
+        raise ValueError("api.host must be a local development host")
+    port = api_config["port"]
+    if not isinstance(port, int) or isinstance(port, bool) or not 1 <= port <= 65535:
+        raise ValueError("api.port must be an integer between 1 and 65535")
+    cors_origins = api_config["cors_origins"]
+    if not isinstance(cors_origins, list) or not cors_origins:
+        raise ValueError("api.cors_origins must be a non-empty list")
+    if not all(_is_local_origin(origin) for origin in cors_origins):
+        raise ValueError("api.cors_origins must contain only local development origins")
+
+    application = config["application"]
+    for key in (
+        "storage_path",
+        "vector_storage_path",
+        "originals_directory",
+        "vector_collection_name",
+    ):
+        value = application[key]
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"application.{key} must be a non-empty string")
+    originals_directory = application["originals_directory"]
+    if Path(originals_directory).name != originals_directory:
+        raise ValueError("application.originals_directory must be a directory name")
+    allowed_extensions = application["allowed_extensions"]
+    if not isinstance(allowed_extensions, list) or not allowed_extensions:
+        raise ValueError("application.allowed_extensions must be a non-empty list")
+    if not all(
+        isinstance(extension, str) and extension.startswith(".")
+        for extension in allowed_extensions
+    ):
+        raise ValueError("application.allowed_extensions must contain dotted extensions")
+    for key in (
+        "max_file_size_bytes",
+        "max_active_documents",
+        "max_storage_bytes",
+        "upload_chunk_size_bytes",
+        "embedding_batch_size",
+    ):
+        value = application[key]
+        if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
+            raise ValueError(f"application.{key} must be a positive integer")
+    if application["vector_collection_name"] == vectordb["collection_name"]:
+        raise ValueError("application.vector_collection_name must differ from vectordb.collection_name")
+
+    session_ttl_seconds = config["auth"]["session_ttl_seconds"]
+    if (
+        not isinstance(session_ttl_seconds, int)
+        or isinstance(session_ttl_seconds, bool)
+        or session_ttl_seconds <= 0
+    ):
+        raise ValueError("auth.session_ttl_seconds must be a positive integer")
+
+
+def _is_local_origin(origin: Any) -> bool:
+    if not isinstance(origin, str):
+        return False
+    parsed_origin = urlparse(origin)
+    return parsed_origin.scheme == "http" and parsed_origin.hostname in {
+        "localhost",
+        "127.0.0.1",
+    }
