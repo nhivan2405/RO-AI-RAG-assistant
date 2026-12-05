@@ -1,0 +1,6 @@
+.brand { display: flex; gap: 13px; align-items: center; }
+.brand img { width: 47px; height: 47px; object-fit: contain; }
+.brand strong { display: block; font-size: 1.55rem; line-height: 1; letter-spacing: -.04em; }
+.brand span { display: block; font-size: .74rem; margin-top: 4px; letter-spacing: .03em; }
+.compact img { width: 38px; height: 38px; }
+.compact strong { font-size: 1.28rem; }

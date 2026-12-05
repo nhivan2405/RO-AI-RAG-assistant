@@ -1,0 +1,8 @@
+.messages { display:grid; align-content:start; gap:12px; width:100%; max-width:950px; min-width:0; flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; margin:0 auto; padding:6px 8px 16px; }
+.message { max-width:100%; padding:15px 18px; border:0; border-radius:14px; background:transparent; }
+.user { width:fit-content; max-width:min(85%,700px); justify-self:end; background:var(--surface-alt); }
+.assistant { justify-self:stretch; }
+.role { display:block; font-size:.81rem; color:var(--accent-text); font-weight:bold; margin-bottom:9px; }
+.fallback { margin:14px 0 0; font-size:.85rem; color:var(--muted); font-style:italic; }
+.sources { margin-top:12px; }
+.sources summary { cursor:pointer; color:var(--accent-text); font-size:.87rem; font-weight:bold; }

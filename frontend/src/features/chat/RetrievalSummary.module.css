@@ -1,0 +1,3 @@
+.summary { margin:0 0 12px; padding:10px 13px; border:1px solid var(--border); border-radius:11px; background:var(--surface-alt); }
+.summary summary { cursor:pointer; color:var(--accent-text); font-weight:bold; font-size:.87rem; }
+.summary p { margin:9px 0 0; color:var(--muted); font-size:.86rem; }

@@ -39,3 +39,11 @@ scripts/*.bak
 results/local/
 
 /results/qdrant_evaluation/
+
+# Bo qua ban build va bo nho dem frontend
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/.npm-cache/
+frontend/.env.local
+frontend/*.tsbuildinfo

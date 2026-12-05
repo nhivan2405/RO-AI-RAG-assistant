@@ -1,0 +1,9 @@
+@import './tokens.css';
+* { box-sizing: border-box; }
+html { font-family: 'Times New Roman', Times, serif; }
+body { margin: 0; min-width: 320px; background: var(--bg); color: var(--text); }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+::selection { background: #9BA685; color: #26311f; }

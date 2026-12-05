@@ -1,0 +1,16 @@
+.card { width:min(100%, 465px); padding:clamp(30px,5vw,58px); border-radius:28px; background:var(--surface); box-shadow:var(--shadow); border:1px solid var(--border); }
+.eyebrow { color:var(--accent-text); letter-spacing:.16em; font-size:.73rem; font-weight:bold; }
+.card h1 { font-size:clamp(2rem,4vw,2.65rem); margin:12px 0; line-height:1.07; letter-spacing:-.04em; }
+.intro { color:var(--muted); line-height:1.55; margin-bottom:31px; }
+.card form { display:grid; gap:10px; }
+.card label { font-weight:bold; margin-top:8px; }
+.card input { min-height:49px; width:100%; border:1px solid var(--border); border-radius:10px; padding:0 14px; color:var(--text); background:var(--surface); }
+.password { position:relative; }
+.password input { padding-right:70px; }
+.password button { position:absolute; right:7px; top:7px; border:0; background:var(--surface-alt); color:var(--accent-text); border-radius:7px; padding:8px 11px; }
+.submit { margin-top:16px; padding:14px; border:0; border-radius:8px; background:var(--action-bg); color:var(--ice); font-weight:bold; }
+.submit:hover { filter:brightness(1.12); transform:translateY(-1px); }
+.submit:disabled { opacity:.65; cursor:wait; }
+.error { color:#a52934; background:#fff1f2; border-radius:9px; padding:10px; margin:5px 0; }
+.switch { text-align:center; margin:25px 0 0; color:var(--muted); }
+.switch a { color:var(--accent-text); font-weight:bold; }

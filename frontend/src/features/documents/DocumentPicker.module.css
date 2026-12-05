@@ -1,0 +1,5 @@
+.picker { margin-bottom:8px; }
+.picker summary { display:inline-block; cursor:pointer; color:var(--accent-text); font-size:.87rem; font-weight:bold; }
+.options { max-height:210px; overflow:auto; display:grid; gap:9px; padding:12px 0; }
+.options label { display:flex; gap:8px; align-items:center; overflow-wrap:anywhere; }
+.options a { color:var(--accent-text); }

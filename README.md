@@ -21,11 +21,24 @@ Sinh viên thường phải tìm lại quy định, công thức, bảng số li
 - Qdrant Local mặc định; Docker và Cloud chỉ được dùng khi cấu hình backend rõ ràng.
 - Evaluation có Recall@K, Precision@K, MRR, nDCG@K, Hit@K và artifact đã lưu trong `results/`.
 
-FastAPI backend hiện có xác thực cá nhân, thư viện tài liệu SQLite, lưu file gốc, upload/indexing, chat grounded có citation, lịch sử hội thoại và calculator an toàn. React frontend, OCR, hybrid search và reranking chưa được triển khai.
+FastAPI backend hiện có xác thực cá nhân, thư viện tài liệu SQLite, lưu file gốc, upload/indexing, chat grounded có citation, lịch sử hội thoại và calculator an toàn. React frontend đã nối các luồng xác thực, tài liệu, chat, citation và lịch sử với API hiện có. OCR, hybrid search và reranking chưa được triển khai.
 
 ### Cập nhật Phase 4
 
 Phase 4 hiện dùng SQLite ở `app_storage/app.db`, file gốc ở `app_storage/originals/` và Qdrant Local riêng ở `app_storage/qdrant_storage/`. Collection ứng dụng là `rag_app_minilm_v1`, tách biệt với collection demo `rag_demo`.
+
+### Frontend
+
+Frontend React, TypeScript và Vite nằm trong `frontend/`. Chạy backend trước theo hướng dẫn bên dưới, sau đó mở PowerShell khác:
+
+```powershell
+cd E:\IT_PROJECT\ro-ai-rag-assistant\frontend
+Copy-Item .env.example .env.local
+npm install
+npm run dev
+```
+
+Mở `http://127.0.0.1:5173`. Biến `VITE_API_BASE_URL` trong `.env.local` là URL công khai của backend, mặc định `http://127.0.0.1:8000`; không đặt API key tại đây. Backend cho phép CORS từ `http://127.0.0.1:5173` và `http://localhost:5173`. Tài khoản được đăng ký, đăng nhập, kiểm tra phiên và đăng xuất qua API thật. Token được giữ trong `sessionStorage` để khôi phục khi tải lại tab, rồi xác minh bằng `/api/auth/me`; đóng tab sẽ xóa phiên phía trình duyệt. Thư viện hỗ trợ upload, lập chỉ mục, chọn và xóa tài liệu; chat hỗ trợ nhiều tài liệu, hướng dẫn hệ thống, phép tính, lịch sử và citation. Chạy kiểm thử bằng `npm test`, kiểm tra kiểu bằng `npm run typecheck`, tạo bản build bằng `npm run build`.
 
 ## Kiến trúc
 
@@ -99,9 +112,9 @@ Mở Swagger UI tại `http://127.0.0.1:8000/docs`; health endpoint là `http://
 
 Nếu đã có Uvicorn process cũ, hãy dừng process đó rồi khởi động lại từ workspace hiện tại để nạp source mới. Runtime diagnostics ghi vào `logs/app.log`, chỉ gồm request ID, route, stage, model, error type và provider status; không ghi key, prompt hoặc private evidence. Dùng `scripts/verify_task05_live.ps1` để kiểm tra Gemini, citation và lịch sử; nhãn `FALLBACK` chỉ xác nhận trích xuất evidence khi Gemini tạm thời không khả dụng.
 
-Các endpoint tài liệu yêu cầu bearer session: `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/documents`, `GET /api/documents`, `GET /api/documents/{document_id}`, `POST /api/documents/{document_id}/index` và `DELETE /api/documents/{document_id}`. Upload chỉ nhận TXT, PDF có text extractable và DOCX; giới hạn mặc định là 100 MiB/file, 1.000 tài liệu active/người dùng và 10 GiB file gốc retained/người dùng (kể cả soft delete). Upload ghi theo block 1 MiB, còn embedding/Qdrant ghi theo batch 32 chunks để tránh giữ cả tài liệu lớn trong RAM. Tài liệu trùng nội dung của cùng người dùng dùng lại metadata/index đã có; xóa API là soft delete và giữ file gốc để đảm bảo chính sách dung lượng.
+Các endpoint tài liệu yêu cầu bearer session: `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/documents`, `GET /api/documents`, `GET /api/documents/{document_id}`, `POST /api/documents/{document_id}/index` và `DELETE /api/documents/{document_id}`. Upload nhận PDF có text extractable, DOCX, TXT và MD; giới hạn mặc định là 100 MiB/file, 1.000 tài liệu active/người dùng và 10 GiB file gốc retained/người dùng (kể cả soft delete). Upload ghi theo block 1 MiB, còn embedding/Qdrant ghi theo batch 32 chunks để tránh giữ cả tài liệu lớn trong RAM. Tài liệu trùng nội dung của cùng người dùng dùng lại metadata/index đã có; xóa API là soft delete và giữ file gốc để đảm bảo chính sách dung lượng.
 
-Chat có các endpoint `POST /api/conversations`, `GET /api/conversations`, `GET /api/conversations/{conversation_id}`, `DELETE /api/conversations/{conversation_id}` và `POST /api/conversations/chat`. Mỗi câu hỏi RAG có `document_ids` sẽ chỉ truy xuất tài liệu đã index thuộc chính người dùng; server áp filter `user_id` và `document_id` cho Qdrant. Lịch sử gần nhất được giới hạn sáu messages và citation excerpts hỗ trợ follow-up. Không gửi `document_ids` để hỏi knowledge base hướng dẫn sử dụng Rô AI, lưu ở collection tách biệt `rag_system_knowledge_v1`. Gửi `calculation_expression` hoặc yêu cầu rõ dạng `Tính 1250000 * 12%` để tính số học deterministic; kết quả được gắn nhãn đã xác minh và không do Gemini tạo.
+Chat có các endpoint `POST /api/conversations`, `GET /api/conversations`, `GET /api/conversations/{conversation_id}`, `DELETE /api/conversations/{conversation_id}` và `POST /api/conversations/chat`. Bốn intent `qa`, `summary`, `explanation`, `quiz` có đường xử lý riêng trong cùng pipeline. Q&A dùng semantic Top-K; tóm tắt xử lý chunk theo thứ tự qua các nhóm có giới hạn; giải thích và quiz theo chủ đề dùng semantic retrieval, quiz toàn tài liệu dùng sample chunk tuần tự giới hạn. Tác vụ trên tài liệu yêu cầu chọn ít nhất một tài liệu đã index; không tự chuyển yêu cầu tài liệu sang knowledge base. Mỗi truy vấn chỉ lấy tài liệu thuộc người dùng và document IDs được chọn; server áp filter `user_id` và `document_id` cho Qdrant. Lịch sử gần nhất được giới hạn sáu messages và citation excerpts hỗ trợ follow-up. Không gửi `document_ids` để hỏi knowledge base hướng dẫn sử dụng Rô AI, lưu ở collection tách biệt `rag_system_knowledge_v1`. Response lưu số chunk được xem xét riêng với citations thực sự được câu trả lời dùng. Gửi `calculation_expression` hoặc yêu cầu rõ dạng `Tính 1250000 * 12%` để tính số học deterministic; kết quả được gắn nhãn đã xác minh và không do Gemini tạo.
 
 Đặt tài liệu được phép sử dụng vào `data/`, rồi chạy retrieval không dùng LLM:
 

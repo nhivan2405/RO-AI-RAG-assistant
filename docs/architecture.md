@@ -20,7 +20,7 @@ Câu hỏi → router (calculator / system guide / tài liệu cá nhân) → Em
 
 ![OCR](diagrams/ingestion_ocr.png)
 
-OCR cho PDF scan/ảnh, reranking, hybrid retrieval, React frontend và public Cloud deployment là **định hướng**, chưa được tính là chức năng đã hoàn thành. FastAPI backend hiện đã có health, auth, document, chat, citation, history và calculator endpoints.
+OCR cho PDF scan/ảnh, reranking, hybrid retrieval và public Cloud deployment là **định hướng**, chưa được tính là chức năng đã hoàn thành. FastAPI backend hiện đã có health, auth, document, chat, citation, history và calculator endpoints. React frontend gọi các endpoint này qua các service riêng cho auth, documents và conversations; Markdown không cho phép HTML thô, citation giữ ID do Backend trả về.
 
 ## Vấn đề kiến trúc theo dõi cho Tasks 10–13
 

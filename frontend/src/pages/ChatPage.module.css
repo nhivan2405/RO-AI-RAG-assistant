@@ -1,0 +1,21 @@
+.page { width:100%; min-width:0; height:100%; min-height:0; margin:auto; display:flex; flex-direction:column; }
+.body { min-width:0; flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden; }
+.welcome { width:100%; max-width:950px; min-width:0; flex:1; min-height:0; overflow:auto; display:flex; flex-direction:column; justify-content:center; gap:14px; margin:auto; padding:8px 0; }
+.greeting { display:flex; align-items:center; justify-content:center; gap:12px; }
+.pet { width:88px; flex:none; }
+.eyebrow { margin:0 0 7px; color:var(--accent-text); font-size:.77rem; font-weight:bold; letter-spacing:.14em; }
+.greeting h1 { font-size:clamp(1.9rem,3.5vw,2.8rem); margin:0 0 8px; letter-spacing:-.035em; }
+.greeting p:last-child { color:var(--muted); margin:0; }
+.guideSuggestions { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; }
+.guideSuggestions button { border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:12px; padding:14px 18px; }
+.guideSuggestions button:hover { border-color:var(--accent-text); }
+.systemGuide { max-width:650px; margin:0 auto; padding:12px 15px; border:1px solid var(--border); border-radius:12px; background:var(--surface); color:var(--muted); font-size:.9rem; line-height:1.5; }
+.systemGuide summary { cursor:pointer; color:var(--accent-text); font-weight:bold; }
+.systemGuide a { color:var(--accent-text); }
+.sessionHeader { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:.85rem; padding-bottom:14px; }
+.smallPet { width:44px; }
+.bottom { min-width:0; flex:none; z-index:3; background:var(--bg); }
+.error { border:1px solid #c65a66; border-radius:10px; padding:12px; background:var(--surface); color:var(--text); }
+.srOnly { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+@media(max-width:650px) { .welcome{justify-content:flex-start;gap:12px}.greeting{justify-content:flex-start}.pet{width:74px} }
+@media(max-height:650px) { .welcome{justify-content:flex-start} }
