@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 from src.auth.service import create_authentication_service
 from src.chat.calculator import CalculationError, calculate
-from src.chat.service import GENERATION_FAILURE_MESSAGE, PARTIAL_COVERAGE_MESSAGE, ChatService
+from src.chat.service import GENERATION_FAILURE_MESSAGE, PARTIAL_COVERAGE_MESSAGE, ChatService, _remap_citations
 from src.llm.gemini import GeminiUnavailableError
 from src.knowledge.service import GUIDE_DOCUMENT_ID, GUIDE_SOURCE
 from src.retrieval.retriever import FALLBACK_MESSAGE
@@ -32,6 +32,7 @@ class FakeVectorStore:
     last_user_id = None
     last_document_ids = None
     hits = []
+    document_hits = []
 
     def __init__(self, **kwargs) -> None:
         pass
@@ -40,6 +41,11 @@ class FakeVectorStore:
         type(self).last_user_id = user_id
         type(self).last_document_ids = list(document_ids)
         return list(type(self).hits)
+
+    def list_document_chunks(self, user_id, document_ids, limit=None):
+        type(self).last_user_id = user_id
+        type(self).last_document_ids = list(document_ids)
+        return list(type(self).document_hits)[:limit]
 
     def close(self) -> None:
         pass
@@ -57,10 +63,12 @@ class ChatServiceTest(unittest.TestCase):
         self.storage = create_document_storage(self.config)
         self.repository = ConversationRepository(StorageDatabase(self.directory.name))
         self.generated_questions = []
+        self.generated_contexts = []
         self.service = ChatService(
             self.config, self.storage, self.repository, FakeEmbedder, FakeVectorStore,
             answer_generator=self._answer,
         )
+        FakeVectorStore.document_hits = []
 
     def tearDown(self):
         self.directory.cleanup()
@@ -227,6 +235,101 @@ class ChatServiceTest(unittest.TestCase):
         result = self.service.ask(self.user.id, 'Tính (12 + 8) * 15%', [])
         self.assertEqual(result.assistant_message.content, 'Kết quả số học đã xác minh: 3')
 
+    def test_learning_intents_use_distinct_document_workflows_and_summary_order(self):
+        document = self._indexed_document('study.txt', b'study')
+        hits = [self._hit(document, f'SECTION_{index}') for index in range(1, 8)]
+        for index, hit in enumerate(hits):
+            hit['chunk_id'] = f'{document.id}:c{index}'
+            hit['chunk_index'] = index
+            hit['section'] = f'Mục {index + 1}'
+        FakeVectorStore.hits = hits
+        FakeVectorStore.document_hits = [
+            {key: value for key, value in hit.items() if key != 'score'}
+            for hit in hits
+        ]
+
+        summary = self.service.ask(self.user.id, 'Tóm tắt các mục chính', [document.id])
+        self.assertEqual(summary.assistant_message.retrieved_chunk_count, 7)
+        self.assertGreaterEqual(len(self.generated_questions), 3)
+        self.assertTrue(all('LOẠI YÊU CẦU HỌC TẬP: summary' in value for value in self.generated_questions[:-1]))
+        self.assertIn('Mục 1', self.generated_contexts[-1].text)
+        self.assertIn('Mục 7', self.generated_contexts[-1].text)
+
+        self.generated_questions.clear()
+        self.service.ask(self.user.id, 'Giải thích chủ đề phân loại', [document.id])
+        self.assertIn('LOẠI YÊU CẦU HỌC TẬP: explanation', self.generated_questions[-1])
+        self.assertEqual(FakeEmbedder.last_query, 'phân loại')
+        self.service.ask(self.user.id, 'Tạo câu hỏi ôn tập về phân loại', [document.id])
+        self.assertIn('LOẠI YÊU CẦU HỌC TẬP: quiz', self.generated_questions[-1])
+
+    def test_all_four_explicit_learning_actions_use_selected_document(self):
+        document = self._indexed_document('study.txt', b'study')
+        hit = self._hit(document, 'STUDY_FACT')
+        FakeVectorStore.hits = [hit]
+        FakeVectorStore.document_hits = [{key: value for key, value in hit.items() if key != 'score'}]
+        actions = (
+            ('qa', 'STUDY_FACT là gì?'),
+            ('summary', 'Tóm tắt tài liệu theo các mục chính.'),
+            ('explanation', 'Giải thích STUDY_FACT'),
+            ('quiz', 'Tạo câu hỏi ôn tập từ tài liệu.'),
+        )
+        for intent, question in actions:
+            with self.subTest(intent=intent):
+                result = self.service.ask(self.user.id, question, [document.id], learning_intent=intent)
+                self.assertNotEqual(result.assistant_message.content, GENERATION_FAILURE_MESSAGE)
+                self.assertEqual(result.assistant_message.citations[0]['document_id'], document.id)
+                self.assertEqual(FakeVectorStore.last_document_ids, [document.id])
+
+    def test_summary_accepts_valid_group_longer_than_soft_word_target(self):
+        document = self._indexed_document('study.txt', b'study')
+        hits = [self._hit(document, f'SECTION_{index}') for index in range(12)]
+        for index, hit in enumerate(hits):
+            hit['chunk_id'] = f'{document.id}:c{index}'
+        FakeVectorStore.document_hits = [{key: value for key, value in hit.items() if key != 'score'} for hit in hits]
+        def long_answer(question, context):
+            if 'LOẠI YÊU CẦU HỌC TẬP: summary' in question:
+                return ' '.join(['Nội dung'] * 450) + ' [1]'
+            return 'Tóm tắt có căn cứ [1]'
+        self.service.answer_generator = long_answer
+        result = self.service.ask(self.user.id, 'Tóm tắt tài liệu theo các mục chính.', [document.id], learning_intent='summary')
+        self.assertIn('Tóm tắt có căn cứ [1]', result.assistant_message.content)
+        self.assertEqual(result.assistant_message.citations[0]['document_id'], document.id)
+
+    def test_document_learning_intents_require_selected_indexed_documents(self):
+        for question in (
+            'Tóm tắt tài liệu',
+            'Giải thích chủ đề',
+            'Tạo câu hỏi ôn tập',
+            'Theo tài liệu đã tải lên, trang cuối nói gì?',
+        ):
+            with self.subTest(question=question):
+                result = self.service.ask(self.user.id, question, [])
+                self.assertIn('chọn ít nhất một tài liệu', result.assistant_message.content)
+                self.assertEqual(result.assistant_message.citations, [])
+
+    def test_ambiguous_follow_up_requests_clarification_instead_of_system_guide(self):
+        result = self.service.ask(self.user.id, 'Cái đó là gì?', [])
+        self.assertIn('nêu rõ phần cần làm', result.assistant_message.content)
+        self.assertEqual(result.assistant_message.citations, [])
+
+    def test_topic_extraction_handles_learning_card_prefix(self):
+        document = self._indexed_document('topic.txt', b'topic')
+        FakeVectorStore.hits = [self._hit(document, 'retrieval topic')]
+        self.service.ask(
+            self.user.id,
+            'Giải thích chủ đề sau bằng ngôn ngữ dễ hiểu: truy hồi chủ động',
+            [document.id],
+        )
+        self.assertEqual(FakeEmbedder.last_query, 'truy hồi chủ động')
+
+    def test_summary_citation_remapping_ignores_code_markdown_links_and_other_numbers(self):
+        answer = 'Nguồn [1], năm [2025], link [1](https://example.test), code `[1]`.'
+        remapped = _remap_citations(answer, {1: 3})
+        self.assertEqual(
+            remapped,
+            'Nguồn [3], năm [2025], link [1](https://example.test), code `[1]`.',
+        )
+
     def _indexed_document(self, filename: str, content: bytes):
         document = self.storage.store_document(filename, content, owner_id=self.user.id)
         self.storage.repository.mark_indexed(document.id, self.user.id, 1)
@@ -242,4 +345,7 @@ class ChatServiceTest(unittest.TestCase):
 
     def _answer(self, question, context):
         self.generated_questions.append(question)
+        self.generated_contexts.append(context)
+        if 'LOẠI YÊU CẦU HỌC TẬP: summary' in question:
+            return 'Grounded answer ' + ' '.join(f'[{item.citation_id}]' for item in context.citations)
         return 'Grounded answer [1]'

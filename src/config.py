@@ -47,7 +47,7 @@ DEFAULT_CONFIG: dict[str, dict[str, Any]] = {
         "storage_path": "app_storage",
         "vector_storage_path": "app_storage/qdrant_storage",
         "originals_directory": "originals",
-        "allowed_extensions": [".txt", ".pdf", ".docx"],
+        "allowed_extensions": [".txt", ".pdf", ".docx", ".md"],
         "max_file_size_bytes": 100 * 1024 * 1024,
         "max_active_documents": 1_000,
         "max_storage_bytes": 10 * 1024 * 1024 * 1024,

@@ -148,6 +148,29 @@ class PersistentVectorStoreTest(unittest.TestCase):
 
         self.assertEqual([hit["document_id"] for hit in hits], ["doc-a"])
 
+    def test_lists_owned_chunks_in_source_order_with_a_bounded_result(self):
+        with tempfile.TemporaryDirectory() as directory:
+            store = self._create_store(directory)
+            chunks = [
+                Chunk(
+                    f"Section {index}", "owned.txt", None, f"owned:{index}",
+                    user_id="user-a", document_id="doc-a", filename="owned.txt",
+                    chunk_index=index,
+                )
+                for index in range(5)
+            ]
+            chunks.append(Chunk(
+                "Private", "private.txt", None, "private:0", user_id="user-b",
+                document_id="doc-b", filename="private.txt", chunk_index=0,
+            ))
+            store.index_chunks(chunks, [[1.0] + [0.0] * 383 for _ in chunks])
+
+            result = store.list_document_chunks("user-a", ["doc-a"], limit=3)
+            store.close()
+
+        self.assertEqual([item["chunk_index"] for item in result], [0, 1, 2])
+        self.assertEqual({item["document_id"] for item in result}, {"doc-a"})
+
     @staticmethod
     def _create_store(directory: str) -> PersistentVectorStore:
         return PersistentVectorStore(

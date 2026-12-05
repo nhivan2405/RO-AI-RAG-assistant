@@ -50,6 +50,7 @@ application:
     - .txt
     - .pdf
     - .docx
+    - .md
   max_file_size_bytes: 104857600
   max_active_documents: 1000
   max_storage_bytes: 10737418240

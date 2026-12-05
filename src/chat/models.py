@@ -23,3 +23,4 @@ class MessageRecord:
     content: str
     citations: list[dict]
     created_at: datetime
+    retrieved_chunk_count: int = 0

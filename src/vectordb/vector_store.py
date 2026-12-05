@@ -148,6 +148,35 @@ class PersistentVectorStore:
             raise
         return _rank_unique_hits(result.points)
 
+    def list_document_chunks(
+        self,
+        user_id: str,
+        document_ids: Sequence[str],
+        limit: int | None = None,
+    ) -> list[dict[str, Any]]:
+        """Đọc chunk thuộc chủ sở hữu theo thứ tự nguồn và giới hạn kết quả giữ lại."""
+        if limit is not None and limit <= 0:
+            return []
+        query_filter = _build_scoped_document_filter(user_id, document_ids)
+        records: list[dict[str, Any]] = []
+        offset = None
+        while True:
+            points, offset = self.client.scroll(
+                collection_name=self.collection_name,
+                scroll_filter=query_filter,
+                limit=256,
+                offset=offset,
+                with_payload=True,
+                with_vectors=False,
+            )
+            records.extend(dict(point.payload or {}) for point in points)
+            if limit is not None and len(records) > limit * 2:
+                records = sorted(records, key=_document_chunk_order)[:limit]
+            if offset is None:
+                break
+        records.sort(key=_document_chunk_order)
+        return records[:limit] if limit is not None else records
+
     def close(self) -> None:
         """Đóng client để dữ liệu local được giải phóng trước khi mở lại."""
         self.client.close()
@@ -363,3 +392,7 @@ def _rank_unique_hits(points: Sequence[Any]) -> list[dict[str, Any]]:
         seen_chunk_ids.add(chunk_id)
         hits.append({"score": float(hit.score), **payload})
     return hits
+
+
+def _document_chunk_order(item: dict[str, Any]) -> tuple[str, int]:
+    return str(item.get("document_id")), int(item.get("chunk_index", 0))

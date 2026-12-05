@@ -7,7 +7,7 @@ import sqlite3
 from typing import Iterator
 
 
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 
 
 class StorageDatabase:
@@ -90,6 +90,9 @@ class StorageDatabase:
             return
         if version == 4:
             self._create_conversation_tables(connection)
+            return
+        if version == 5:
+            self._add_retrieval_count(connection)
             return
         raise ValueError(f"Unsupported database schema version: {version}")
 
@@ -222,3 +225,15 @@ class StorageDatabase:
             "CREATE INDEX IF NOT EXISTS idx_messages_conversation_created "
             "ON messages (conversation_id, created_at)"
         )
+
+    @staticmethod
+    def _add_retrieval_count(connection: sqlite3.Connection) -> None:
+        columns = {
+            row["name"]
+            for row in connection.execute("PRAGMA table_info(messages)").fetchall()
+        }
+        if "retrieved_chunk_count" not in columns:
+            connection.execute(
+                "ALTER TABLE messages ADD COLUMN retrieved_chunk_count "
+                "INTEGER NOT NULL DEFAULT 0"
+            )

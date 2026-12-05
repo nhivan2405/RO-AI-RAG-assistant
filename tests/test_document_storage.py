@@ -187,7 +187,7 @@ class DocumentStorageTest(unittest.TestCase):
         settings = StorageSettings(
             storage_path=Path(directory),
             originals_directory="originals",
-            allowed_extensions=frozenset({".txt", ".pdf", ".docx"}),
+            allowed_extensions=frozenset({".txt", ".pdf", ".docx", ".md"}),
             max_file_size_bytes=max_file_size_bytes,
             max_active_documents=max_active_documents,
             max_storage_bytes=max_storage_bytes,

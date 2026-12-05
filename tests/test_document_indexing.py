@@ -163,6 +163,17 @@ class DocumentIndexingTest(unittest.TestCase):
                 self.assertEqual(result.document.status.value, "indexed")
                 self.assertGreater(result.document.index_chunk_count, 0)
 
+    def test_indexes_markdown_and_preserves_heading_section(self):
+        document = self.storage_service.store_document(
+            "study.md",
+            "# Đại số tuyến tính\n\n## Ma trận\n\nNội dung về ma trận.".encode("utf-8"),
+            owner_id=self.user.id,
+        )
+        result = self.index_service.index_document(document.id, self.user.id)
+        payloads = self._document_payloads(document.id)
+        self.assertEqual(result.document.status.value, "indexed")
+        self.assertTrue(any("Ma trận" in str(payload.get("section")) for payload in payloads))
+
     @staticmethod
     def _docx_content(text: str) -> bytes:
         document = Document()

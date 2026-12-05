@@ -49,11 +49,22 @@ class ConversationRepository:
             )
         return cursor.rowcount == 1
 
+    def rename(self, conversation_id: str, user_id: str, title: str) -> ConversationRecord | None:
+        timestamp = _timestamp(datetime.now(timezone.utc))
+        self.database.initialize()
+        with self.database.transaction() as connection:
+            cursor = connection.execute(
+                "UPDATE conversations SET title = ?, updated_at = ? "
+                "WHERE id = ? AND user_id = ? AND deleted_at IS NULL",
+                (title, timestamp, conversation_id, user_id),
+            )
+        return self.get(conversation_id, user_id) if cursor.rowcount == 1 else None
+
     def add_message(self, message: MessageRecord) -> None:
         self.database.initialize()
         with self.database.transaction() as connection:
             connection.execute(
-                "INSERT INTO messages (id, conversation_id, role, content, citations_json, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+                "INSERT INTO messages (id, conversation_id, role, content, citations_json, created_at, retrieved_chunk_count) VALUES (?, ?, ?, ?, ?, ?, ?)",
                 _message_values(message),
             )
             connection.execute(
@@ -76,8 +87,8 @@ def _conversation_values(conversation: ConversationRecord) -> Iterable[str | Non
     return (conversation.id, conversation.user_id, conversation.title, _timestamp(conversation.created_at), _timestamp(conversation.updated_at), _timestamp(conversation.deleted_at) if conversation.deleted_at else None)
 
 
-def _message_values(message: MessageRecord) -> Iterable[str]:
-    return (message.id, message.conversation_id, message.role, message.content, json.dumps(message.citations, ensure_ascii=False), _timestamp(message.created_at))
+def _message_values(message: MessageRecord) -> Iterable[str | int]:
+    return (message.id, message.conversation_id, message.role, message.content, json.dumps(message.citations, ensure_ascii=False), _timestamp(message.created_at), message.retrieved_chunk_count)
 
 
 def _to_conversation(row) -> ConversationRecord:
@@ -85,7 +96,7 @@ def _to_conversation(row) -> ConversationRecord:
 
 
 def _to_message(row) -> MessageRecord:
-    return MessageRecord(str(row['id']), str(row['conversation_id']), str(row['role']), str(row['content']), json.loads(str(row['citations_json'])), _from_timestamp(str(row['created_at'])))
+    return MessageRecord(str(row['id']), str(row['conversation_id']), str(row['role']), str(row['content']), json.loads(str(row['citations_json'])), _from_timestamp(str(row['created_at'])), int(row['retrieved_chunk_count']))
 
 
 def _timestamp(value: datetime) -> str:

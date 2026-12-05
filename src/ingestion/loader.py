@@ -66,7 +66,7 @@ def load_document_file(path: str | Path) -> list[DocumentRecord]:
 
 def _load_document(path: Path) -> list[DocumentRecord]:
     suffix = path.suffix.lower()
-    if suffix == ".txt":
+    if suffix in {".txt", ".md"}:
         return _load_text_file(path)
     if suffix == ".pdf":
         return _load_pdf_file(path)

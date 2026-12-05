@@ -53,6 +53,31 @@ class ChatApiTest(unittest.TestCase):
         self.assertIn('Kết quả số học đã xác minh: 12.5', response.content.decode('utf-8'))
         self.assertEqual(history.json()['messages'][0]['content'], 'Tính điểm tiếng Việt')
 
+    def test_rename_persists_and_rejects_other_owner_or_deleted_conversation(self):
+        owner = self._login('rename-owner@example.com')
+        other = self._login('rename-other@example.com')
+        created = self.client.post('/api/conversations/chat', headers=owner, json={
+            'question': 'Tính 1 + 1', 'calculation_expression': '1 + 1',
+        })
+        conversation_id = created.json()['conversation']['id']
+        path = f'/api/conversations/{conversation_id}'
+        preflight = self.client.options(path, headers={
+            'Origin': 'http://127.0.0.1:5173',
+            'Access-Control-Request-Method': 'PATCH',
+            'Access-Control-Request-Headers': 'authorization,content-type',
+        })
+        self.assertEqual(preflight.status_code, 200)
+        self.assertIn('PATCH', preflight.headers['access-control-allow-methods'])
+        self.assertEqual(self.client.patch(path, headers=other, json={'title': 'Tên khác'}).status_code, 404)
+        self.assertEqual(self.client.patch(path, headers=owner, json={'title': '   '}).status_code, 400)
+        renamed = self.client.patch(path, headers=owner, json={'title': '  Bài học mới  '})
+        self.assertEqual(renamed.status_code, 200)
+        self.assertEqual(renamed.json()['title'], 'Bài học mới')
+        self.assertEqual(self.client.get(path, headers=owner).json()['conversation']['title'], 'Bài học mới')
+        self.assertEqual(self.client.delete(path, headers=other).status_code, 404)
+        self.assertEqual(self.client.delete(path, headers=owner).status_code, 204)
+        self.assertEqual(self.client.patch(path, headers=owner, json={'title': 'Sau xóa'}).status_code, 404)
+
     def _login(self, email: str) -> dict[str, str]:
         password = 'secure-pass-123'
         self.client.post('/api/auth/register', json={'email': email, 'password': password})

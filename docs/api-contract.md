@@ -16,7 +16,7 @@ Register and login accept `{ "email": "...", "password": "..." }`. Login returns
 
 ## Documents
 
-`POST /api/documents` uses `multipart/form-data` field `file` and returns `{ document, reused }`. `document` includes `id`, `filename`, `mime_type`, `size_bytes`, `status`, `index_chunk_count`, `indexed_at`, `created_at`, `updated_at`; it never includes a local path. Upload accepts text-extractable PDF, DOCX and TXT. Configured quotas: 100 MiB/file, 1,000 active documents/user, 10 GiB retained originals/user. A duplicate *within the same account* returns its active document with `reused: true`.
+`POST /api/documents` uses `multipart/form-data` field `file` and returns `{ document, reused }`. `document` includes `id`, `filename`, `mime_type`, `size_bytes`, `status`, `index_chunk_count`, `indexed_at`, `created_at`, `updated_at`; it never includes a local path. Upload accepts text-extractable PDF, DOCX, TXT and Markdown (MD). Configured quotas: 100 MiB/file, 1,000 active documents/user, 10 GiB retained originals/user. A duplicate *within the same account* returns its active document with `reused: true`.
 
 | Method | Path | Result |
 | --- | --- | --- |
@@ -30,7 +30,9 @@ Use `status === "indexed"` before chat. After deletion, document detail and chat
 
 ## Conversations and citations
 
-`POST /api/conversations/chat` accepts `{ "question": "...", "document_ids": ["..."], "conversation_id": "optional", "calculation_expression": "optional" }`. One or more indexed document IDs invoke account-scoped retrieval; an empty list invokes built-in guide retrieval unless the question is a calculation. The response is `{ conversation, user_message, assistant_message }`. Each message has `id`, `role`, `content`, `citations`, `created_at`. Each citation has `citation_id`, `document_id`, `filename`, `excerpt`, `page`, `section`, `chunk_id`; optional location fields may be `null`. A citation's ID corresponds to `[n]` in the answer or extracted evidence. The server derives `user_id` from the bearer token; clients never send it.
+`POST /api/conversations/chat` accepts `{ "question": "...", "document_ids": ["..."], "conversation_id": "optional", "calculation_expression": "optional", "learning_intent": "qa|summary|explanation|quiz" }`. `learning_intent` is optional; natural-language intent is inferred when omitted. One or more indexed document IDs invoke account-scoped retrieval. Document-based summary, explanation and quiz requests require selected indexed documents and never fall through to system guide retrieval. An empty list invokes built-in guide retrieval only for guide/general questions unless the question is a calculation or clearly requests a document. `qa` uses semantic Top-K; `summary` reads ordered chunks in bounded groups; topic-specific `explanation` and `quiz` use semantic retrieval, while whole-document quiz reads a bounded ordered sample. Existing retrieval threshold and MiniLM model remain unchanged.
+
+The response is `{ conversation, user_message, assistant_message }`. Each message has `id`, `role`, `content`, `citations`, `retrieved_chunk_count`, `created_at`. `retrieved_chunk_count` records chunks considered and is separate from `citations`, which contain only sources actually cited by a grounded answer (or the evidence shown by extractive fallback). Each citation has `citation_id`, `document_id`, `filename`, `excerpt`, `page`, `section`, `chunk_id`; optional location fields may be `null`. A citation's ID corresponds to `[n]` in the answer or extracted evidence. The server derives `user_id` from the bearer token; clients never send it.
 
 | Method | Path | Result |
 | --- | --- | --- |

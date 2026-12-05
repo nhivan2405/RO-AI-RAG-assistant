@@ -100,11 +100,14 @@ class DocumentIndexService:
             (document.original_filename, page, text) for _, page, text in records
         ]
         chunk_config = self.config["chunking"]
+        strategy = str(chunk_config["strategy"])
+        if document.original_filename.lower().endswith(".md"):
+            strategy = "structure_aware"
         chunks = chunk_documents(
             named_records,
             chunk_size=int(chunk_config["chunk_size"]),
             chunk_overlap=int(chunk_config["chunk_overlap"]),
-            strategy=str(chunk_config["strategy"]),
+            strategy=strategy,
         )
         return [
             Chunk(

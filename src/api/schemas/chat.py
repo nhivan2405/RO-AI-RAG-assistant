@@ -8,6 +8,10 @@ class ConversationCreateRequest(BaseModel):
     title: str = Field(min_length=1, max_length=120)
 
 
+class ConversationRenameRequest(BaseModel):
+    title: str = Field(min_length=1, max_length=120)
+
+
 class ConversationResponse(BaseModel):
     id: str
     title: str
@@ -30,6 +34,7 @@ class MessageResponse(BaseModel):
     role: str
     content: str
     citations: list[CitationResponse]
+    retrieved_chunk_count: int = 0
     created_at: datetime
 
 
@@ -43,6 +48,7 @@ class ChatRequest(BaseModel):
     document_ids: list[str] = Field(default_factory=list, max_length=20)
     conversation_id: str | None = None
     calculation_expression: str | None = Field(default=None, max_length=200)
+    learning_intent: str | None = Field(default=None, pattern="^(qa|summary|explanation|quiz)$")
 
 
 class ChatResponse(BaseModel):

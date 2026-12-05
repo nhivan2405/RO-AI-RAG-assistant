@@ -104,6 +104,14 @@ class Task06IntegrationTest(unittest.TestCase):
         citation = chat.json()["assistant_message"]["citations"][0]
         self.assertEqual(citation["document_id"], first_id)
         self.assertEqual(citation["filename"], "guide.txt")
+        self.assertEqual(chat.json()["assistant_message"]["retrieved_chunk_count"], 1)
+        summary = self.client.post(
+            "/api/conversations/chat",
+            headers=first,
+            json={"question": "Tóm tắt tài liệu theo các mục chính", "document_ids": [first_id]},
+        )
+        self.assertEqual(summary.status_code, 200)
+        self.assertGreater(summary.json()["assistant_message"]["retrieved_chunk_count"], 0)
         self.assertEqual(self.client.post("/api/conversations/chat", headers=second, json={"question": "Read it", "document_ids": [first_id]}).status_code, 404)
         self.assertEqual(self.client.get(f"/api/conversations/{conversation_id}", headers=second).status_code, 404)
         follow = self.client.post("/api/conversations/chat", headers=first, json={"question": "Explain that", "document_ids": [first_id], "conversation_id": conversation_id})
@@ -116,6 +124,7 @@ class Task06IntegrationTest(unittest.TestCase):
         self.assertEqual(history.status_code, 200)
         self.assertEqual(len(history.json()["messages"]), 4)
         self.assertEqual(history.json()["messages"][1]["citations"][0]["document_id"], first_id)
+        self.assertEqual(history.json()["messages"][1]["retrieved_chunk_count"], 1)
         self.assertTrue(list((Path(self.directory.name) / "originals").iterdir()))
         reopened = self._store()
         try:

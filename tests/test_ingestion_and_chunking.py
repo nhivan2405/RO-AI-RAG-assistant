@@ -54,6 +54,15 @@ class IngestionAndChunkingTest(unittest.TestCase):
             ],
         )
 
+    def test_loads_markdown_as_utf8_and_preserves_heading_structure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "study.md"
+            path.write_text("# Đại số tuyến tính\n\n## Ma trận\n\nNội dung tiếng Việt.", encoding="utf-8")
+            records = load_documents(directory)
+        self.assertEqual(records, [("study.md", None, "# Đại số tuyến tính\n\n## Ma trận\n\nNội dung tiếng Việt.")])
+        chunks = chunk_documents(records, chunk_size=100, chunk_overlap=10, strategy="structure_aware")
+        self.assertTrue(any(chunk.section and "Ma trận" in chunk.section for chunk in chunks))
+
     def test_loads_pdf_text_with_source_and_page_metadata(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "handbook.pdf"

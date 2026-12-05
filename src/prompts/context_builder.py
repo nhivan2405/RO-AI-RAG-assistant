@@ -32,6 +32,7 @@ class ContextBundle:
 def build_context(
     hits: Sequence[dict[str, Any]],
     token_budget: int | None = None,
+    preserve_order: bool = False,
 ) -> ContextBundle:
     """Chọn evidence theo score mà không cắt nội dung hoặc citation."""
     if token_budget is None:
@@ -44,7 +45,8 @@ def build_context(
     selected_parts: list[str] = []
     citations: list[Citation] = []
     used_tokens = 0
-    for hit in _rank_unique_evidence(hits):
+    ordered_hits = _ordered_unique_evidence(hits) if preserve_order else _rank_unique_evidence(hits)
+    for hit in ordered_hits:
         citation_id = len(citations) + 1
         evidence = f"[{citation_id}] {hit['text']}"
         evidence_tokens = _count_tokens(evidence)
@@ -56,6 +58,21 @@ def build_context(
         used_tokens += evidence_tokens
 
     return ContextBundle("\n\n".join(selected_parts), tuple(citations), used_tokens)
+
+
+def _ordered_unique_evidence(hits: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
+    unique: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for hit in hits:
+        text = hit.get("text")
+        if not isinstance(text, str) or not text.strip():
+            continue
+        key = str(hit.get("chunk_id") or _normalize_text(text))
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(hit)
+    return unique
 
 
 def _rank_unique_evidence(hits: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:

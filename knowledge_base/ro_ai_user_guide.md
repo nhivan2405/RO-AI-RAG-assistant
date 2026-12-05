@@ -1,33 +1,40 @@
-# Hướng dẫn sử dụng Rô AI
+# Làm quen với Rô AI
 
-## Rô AI là gì?
+## Người bạn đồng hành học tập
 
-Rô AI là trợ lý tra cứu tài liệu học tập có căn cứ. Hệ thống tìm các đoạn liên quan trong tài liệu trước khi trả lời và hiển thị citation cho nguồn đã truy xuất.
+Rô AI là trợ lý ảo hỗ trợ sinh viên học từ tài liệu. Bạn có thể tìm thông tin, nhờ giải thích khái niệm, tóm tắt nội dung và tự ôn tập bằng câu hỏi. Khi hỏi về tài liệu, Rô AI tìm những đoạn liên quan rồi đưa câu trả lời cùng nguồn để bạn tiện kiểm tra.
 
-## Tài khoản
+## Tạo tài khoản riêng
 
-Đăng ký tài khoản cục bộ bằng email và mật khẩu, sau đó đăng nhập để nhận bearer session. Thư viện tài liệu và hội thoại được tách theo tài khoản.
+Chọn đăng ký bằng email và mật khẩu, sau đó đăng nhập. Tài liệu và các cuộc trò chuyện được lưu riêng cho tài khoản của bạn. Người dùng khác không thể xem thư viện hay lịch sử của bạn.
 
-## Rô AI hỗ trợ những định dạng tài liệu nào và dung lượng tối đa bao nhiêu?
+## Thêm tài liệu vào thư viện
 
-Rô AI hỗ trợ tải lên tài liệu PDF có văn bản extractable, DOCX và TXT. Dung lượng tối đa được cấu hình là 100 MiB cho mỗi file; mỗi người dùng có tối đa 1.000 tài liệu active và 10 GiB file gốc retained, phụ thuộc dung lượng đĩa còn trống. Sau upload, hãy index tài liệu trước khi hỏi. Nội dung trùng lặp của cùng người dùng được nhận biết bằng SHA-256 và tái sử dụng thay vì embedding lại.
+Bạn có thể tải lên PDF có thể chọn hoặc trích xuất văn bản, DOCX, TXT và MD. Mỗi tệp tối đa 100 MiB. Tệp được lưu trong thư viện cá nhân và cần lập chỉ mục trước khi dùng để hỏi đáp.
 
-## Hỏi và citation
+Khi nội dung trùng với một tài liệu đang có trong cùng tài khoản, Rô AI sẽ dùng lại tài liệu đó thay vì tạo bản lập chỉ mục mới. Bạn có thể chọn một hoặc nhiều tài liệu đã sẵn sàng để hỏi hoặc xóa tài liệu khỏi thư viện. Nếu không chọn tài liệu, mục Hướng dẫn Rô AI là nơi riêng để hỏi về cách sử dụng; yêu cầu tóm tắt, giải thích hoặc ôn tập từ tài liệu sẽ yêu cầu bạn chọn nguồn đã lập chỉ mục. Tệp gốc đã xóa vẫn được giữ theo chính sách lưu trữ của ứng dụng.
 
-Chọn một hoặc nhiều tài liệu đã index rồi đặt câu hỏi, yêu cầu giải thích hoặc tóm tắt. Citation nêu file, excerpt và page/section khi metadata có sẵn. Câu trả lời chỉ bao phủ evidence đã truy xuất; nếu evidence không đủ, Rô AI sẽ thông báo rõ.
+## Bốn cách học với tài liệu
 
-## Hội thoại và máy tính
+Hãy chọn tài liệu đã lập chỉ mục rồi đặt câu hỏi bằng lời tự nhiên.
 
-Lịch sử hội thoại được lưu theo tài khoản. Rô AI hỗ trợ số học cơ bản với ngoặc, số thập phân và phần trăm, ví dụ `Tính (12 + 8) * 15%`. Calculator chỉ kiểm tra biểu thức được cung cấp; không tự chọn công thức hoặc bịa dữ liệu còn thiếu.
+- **Hỏi đáp:** tìm ngữ nghĩa các đoạn phù hợp với câu hỏi trong tài liệu đã chọn.
+- **Tóm tắt:** đọc chunk theo thứ tự và tổng hợp theo nhóm trong giới hạn ngữ cảnh. Số chunk được xem xét giới hạn ở tám lần Top-K đang cấu hình (mặc định là 40); phần chưa xử lý không được coi là đã bao phủ.
+- **Giải thích:** nêu chủ đề cụ thể để Rô AI tìm đoạn phù hợp rồi giải thích bằng tiếng Việt thân thiện với sinh viên.
+- **Ôn tập:** tạo câu hỏi, đáp án và giải thích dựa trên evidence trong tài liệu; có thể nêu chủ đề hoặc yêu cầu ôn tập tài liệu đã chọn.
 
-## Câu hỏi thường gặp
+Mỗi câu trả lời có nguồn sẽ giữ nguyên số trích dẫn trong nội dung; mở phần nguồn để xem tên tệp, trang hoặc mục và đoạn văn liên quan. Tổng quan truy xuất cho biết số chunk đã được xem xét và số nguồn được trích dẫn riêng biệt: không phải mọi chunk truy xuất đều được trích dẫn trong câu trả lời. Citation luôn trỏ tới đoạn nguồn có metadata; Rô AI không tạo số trang hoặc tên mục khi tài liệu không cung cấp.
 
-**PDF scan có dùng được không?** Chưa. PDF cần có text extractable vì OCR chưa được triển khai.
+Các cuộc trò chuyện được lưu để bạn mở lại và hỏi tiếp. Việc tiếp tục hỏi về tài liệu cần giữ/chọn lại tài liệu nguồn của cuộc hội thoại.
 
-**Vì sao không có citation?** Có thể tài liệu chưa index, chưa được chọn, hoặc retrieval chưa tìm đủ evidence.
+## Câu hỏi về cách dùng và phép tính
 
-**Tại sao câu trả lời có thể thiếu?** Retrieval chỉ dùng các chunks liên quan, không đảm bảo bao phủ toàn bộ tài liệu.
+Khi không chọn tài liệu, bạn có thể hỏi Rô AI về cách sử dụng và các định dạng được hỗ trợ. Với phép tính, hãy viết rõ yêu cầu, chẳng hạn: “Tính (12 + 8) * 15%”. Máy tính xử lý số học cơ bản, dấu ngoặc, số thập phân và phần trăm; máy không tự đoán công thức hay giá trị còn thiếu.
 
-## Giới hạn hiện tại
+## Gợi ý học tập và giao diện
 
-Rô AI chưa có OCR, frontend, hybrid retrieval hoặc reranking. Không gửi tài liệu riêng tư cho người khác và không xem system guide như thay thế cho tài liệu học tập của bạn.
+Bạn có thể bắt đầu bằng hỏi đáp tài liệu, tóm tắt, giải thích hoặc ôn tập. Chọn giao diện sáng/tối trong menu tài khoản. Rô Pet báo hiệu khi Rô AI đang xử lý hoặc gặp lỗi.
+
+## Điều cần biết
+
+PDF cần có văn bản đọc được; tài liệu scan cần OCR mà ứng dụng hiện chưa hỗ trợ. Câu trả lời chỉ dựa trên những đoạn tìm được và có thể chưa bao quát toàn bộ tệp. Hãy mở nguồn để đối chiếu và tham khảo tài liệu gốc khi cần.

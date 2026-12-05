@@ -71,6 +71,13 @@ class DocumentApiTest(unittest.TestCase):
             404,
         )
 
+    def test_uploads_markdown_and_reuses_identical_content(self):
+        headers = self._register_and_login("markdown@example.com")
+        first = self.client.post("/api/documents", headers=headers, files={"file": ("guide.md", b"# Study\n\nText", "text/markdown")})
+        repeated = self.client.post("/api/documents", headers=headers, files={"file": ("copy.md", b"# Study\n\nText", "text/markdown")})
+        self.assertEqual(first.status_code, 200)
+        self.assertTrue(repeated.json()["reused"])
+
     def _register_and_login(self, email: str) -> dict[str, str]:
         password = "secure-pass-123"
         self.client.post(

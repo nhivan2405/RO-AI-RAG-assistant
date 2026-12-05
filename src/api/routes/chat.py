@@ -5,7 +5,7 @@ from src.utils.helpers import get_logger
 
 from src.api.dependencies import get_chat_service, get_current_user
 from src.api.schemas.chat import (
-    ChatRequest, ChatResponse, ConversationCreateRequest, ConversationHistoryResponse,
+    ChatRequest, ChatResponse, ConversationCreateRequest, ConversationRenameRequest, ConversationHistoryResponse,
     ConversationResponse, MessageResponse,
 )
 from src.auth.models import UserRecord
@@ -43,12 +43,23 @@ def delete_conversation(conversation_id: str, user: UserRecord = Depends(get_cur
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
+@router.patch("/{conversation_id}", response_model=ConversationResponse)
+def rename_conversation(conversation_id: str, request: ConversationRenameRequest, user: UserRecord = Depends(get_current_user), service: ChatService = Depends(get_chat_service)) -> ConversationResponse:
+    try:
+        conversation = service.rename_conversation(user.id, conversation_id, request.title)
+    except ValueError as error:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(error)) from error
+    if conversation is None:
+        raise _not_found()
+    return _conversation_response(conversation)
+
+
 @router.post("/chat", response_model=ChatResponse)
 def chat(request: ChatRequest, raw_request: Request, user: UserRecord = Depends(get_current_user), service: ChatService = Depends(get_chat_service)) -> ChatResponse:
     request_id = uuid4().hex
     logger.info("chat_request_started request_id=%s user_id=%s has_documents=%s", request_id, user.id, bool(request.document_ids))
     try:
-        result = service.ask(user.id, request.question, request.document_ids, request.conversation_id, request.calculation_expression)
+        result = service.ask(user.id, request.question, request.document_ids, request.conversation_id, request.calculation_expression, request.learning_intent)
     except LookupError as error:
         logger.warning("chat_request_rejected request_id=%s stage=ownership error_type=%s", request_id, type(error).__name__)
         raise _not_found() from error
@@ -64,7 +75,7 @@ def _conversation_response(conversation: ConversationRecord) -> ConversationResp
 
 
 def _message_response(message: MessageRecord) -> MessageResponse:
-    return MessageResponse(id=message.id, role=message.role, content=message.content, citations=message.citations, created_at=message.created_at)
+    return MessageResponse(id=message.id, role=message.role, content=message.content, citations=message.citations, retrieved_chunk_count=message.retrieved_chunk_count, created_at=message.created_at)
 
 
 def _not_found() -> HTTPException:
