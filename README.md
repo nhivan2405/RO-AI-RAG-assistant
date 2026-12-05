@@ -29,12 +29,12 @@ Phase 4 hiện dùng SQLite ở `app_storage/app.db`, file gốc ở `app_storag
 
 ### Frontend
 
-Frontend React, TypeScript và Vite nằm trong `frontend/`. Chạy backend trước theo hướng dẫn bên dưới, sau đó mở PowerShell khác:
+Frontend React, TypeScript và Vite nằm trong `frontend/`. Cài Node.js và npm, chạy backend trước, sau đó mở PowerShell khác tại thư mục gốc repository:
 
 ```powershell
-cd E:\IT_PROJECT\ro-ai-rag-assistant\frontend
+cd frontend
 Copy-Item .env.example .env.local
-npm install
+npm ci
 npm run dev
 ```
 
@@ -48,18 +48,18 @@ Chi tiết sơ đồ và các giới hạn nghiên cứu: [docs/architecture.md]
 
 ## Cài đặt
 
-Môi trường phát triển hiện dùng Conda `ro-ai-rag` trên Windows:
+Từ một bản clone mới, tạo môi trường Conda và cài Python dependencies (Python 3.11):
 
 ```powershell
-& "C:\Users\Lenovo\anaconda3\envs\ro-ai-rag\python.exe" -m pip check
+git clone https://github.com/nhivan2405/RO-AI-RAG-assistant.git
+cd RO-AI-RAG-assistant
+conda env create -f environment.yml
+conda run -n ro-ai-rag python -m pip install -r requirements.txt
+conda run -n ro-ai-rag python -m pip check
 Copy-Item .env.example .env
 ```
 
-Không commit `.env`, API key, Qdrant Local storage hay dữ liệu học tập riêng tư. Chỉ cài dependency khi môi trường hiện có thiếu gói cần thiết:
-
-```powershell
-& "C:\Users\Lenovo\anaconda3\envs\ro-ai-rag\python.exe" -m pip install -r requirements.txt
-```
+Thay `GEMINI_API_KEY` trong `.env` bằng key cá nhân để tạo câu trả lời qua Gemini; xác nhận `GEMINI_MODEL` đang có quyền truy cập. Với Qdrant Local mặc định, không cần server hoặc `QDRANT_API_KEY`. Không commit `.env`, API key, Qdrant Local storage hay dữ liệu học tập riêng tư.
 
 ## Cấu hình
 
@@ -101,11 +101,10 @@ Cloud dùng collection và metadata path riêng. Không upload tài liệu riên
 
 ### Backend API cục bộ
 
-Backend không tải embedding model, không kết nối Qdrant và không tạo collection khi khởi động. Cài dependency rồi chạy bằng Conda environment hiện có:
+Backend không tải embedding model, không kết nối Qdrant và không tạo collection khi khởi động. Từ thư mục gốc repository, chạy:
 
 ```powershell
-& "C:\Users\Lenovo\anaconda3\envs\ro-ai-rag\python.exe" -m pip install -r requirements.txt
-& "C:\Users\Lenovo\anaconda3\envs\ro-ai-rag\python.exe" -m uvicorn src.api.app:create_app --factory --host 127.0.0.1 --port 8000
+conda run -n ro-ai-rag python -m uvicorn src.api.app:create_app --factory --host 127.0.0.1 --port 8000
 ```
 
 Mở Swagger UI tại `http://127.0.0.1:8000/docs`; health endpoint là `http://127.0.0.1:8000/api/health`. CORS chỉ cho phép các origin Vite cục bộ đã khai báo trong `config.yaml`.
