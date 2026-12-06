@@ -7,5 +7,56 @@ services:
     volumes:
       - qdrant_docker_storage:/qdrant/storage
 
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-}"
+      HF_HOME: /root/.cache/huggingface
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    volumes:
+      - type: bind
+        source: ./app_storage
+        target: /app/app_storage
+      - type: bind
+        source: ./qdrant_storage
+        target: /app/qdrant_storage
+      - type: bind
+        source: ./logs
+        target: /app/logs
+      - type: bind
+        source: "${HF_CACHE_PATH:-C:/Users/Lenovo/.cache/huggingface}"
+        target: /root/.cache/huggingface
+        read_only: true
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:5173
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
 volumes:
   qdrant_docker_storage:

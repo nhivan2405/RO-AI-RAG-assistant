@@ -47,16 +47,22 @@ def prepare_evidence(
     hits: Sequence[dict[str, Any]],
     config: Mapping[str, Mapping[str, Any]],
     ordered_hits: Sequence[dict[str, Any]] | None = None,
+    question: str | None = None,
 ) -> tuple[ContextBundle, list[dict[str, Any]]]:
     threshold = float(config["retrieval"]["min_score"])
     top_k = int(config["retrieval"]["top_k"])
     if intent in {"summary", "quiz"} and ordered_hits is not None:
         retrieval_hits = [hit for hit in ordered_hits if isinstance(hit.get("text"), str) and hit["text"].strip()]
-        retrieval_hits = retrieval_hits[:max(top_k * 8, top_k)]
     else:
         retrieval_hits = Retriever(threshold).filter_hits(hits, top_k)
-    context = build_context(retrieval_hits, token_budget=int(config["prompts"]["context_token_budget"]), preserve_order=intent in {"summary", "quiz"})
+    context = build_context(retrieval_hits, token_budget=int(config["prompts"]["context_token_budget"]), preserve_order=intent in {"summary", "quiz"}, question=question)
     return context, retrieval_hits
+
+
+def scoped_history(history: Sequence[Any], document_ids: set[str]) -> list[Any]:
+    """Keep only cited messages from the current document selection."""
+    return [message for message in history if message.citations and
+            all(citation.get("document_id") in document_ids for citation in message.citations)]
 
 
 def _validate_intent(value: str) -> LearningIntent:
@@ -85,7 +91,11 @@ def _extract_topic(question: str, intent: LearningIntent) -> str | None:
     normalized = question.casefold()
     for phrase in patterns[intent]:
         if phrase in normalized:
-            topic = question[normalized.index(phrase) + len(phrase):].strip(" :,.?;!")
+            position = normalized.index(phrase)
+            # Giữ chủ thể khi yêu cầu giải thích đứng sau câu hỏi chính.
+            if intent == "explanation" and question[:position].strip(" :,.?;!"):
+                return question.strip()
+            topic = question[position + len(phrase):].strip(" :,.?;!")
             topic = re.sub(
                 r"^(?:chủ đề(?: sau)?|khái niệm|phần|nội dung)\s*[:,-]?\s*",
                 "",

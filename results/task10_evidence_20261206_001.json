@@ -1,0 +1,82 @@
+{
+  "run_id": "task10_evidence_20261206_001",
+  "frozen_run_id": "task10_advanced_20261206_003",
+  "retrieval_metrics": {
+    "recall_at_5": 0.9696969696969698,
+    "precision_at_5": 0.38181818181818183,
+    "mrr": 0.9545454545454546,
+    "ndcg_at_5": 0.9314178882321419,
+    "hit_at_5": 1.0
+  },
+  "frozen_retrieval_metrics": {
+    "recall_at_5": 0.9696969696969698,
+    "precision_at_5": 0.38181818181818183,
+    "mrr": 0.9545454545454546,
+    "ndcg_at_5": 0.9314178882321419,
+    "hit_at_5": 1.0
+  },
+  "context_coverage": {
+    "before": 24,
+    "after": 24,
+    "total": 25
+  },
+  "context_evaluation_ms": 473.4714000078384,
+  "detail": {
+    "T10-DIRECT-LIBRARY": {
+      "before": 1,
+      "after": 1,
+      "total": 1
+    },
+    "T10-CONDITION-OVERLOAD": {
+      "before": 3,
+      "after": 3,
+      "total": 3
+    },
+    "T10-STANDARD-HONORS": {
+      "before": 3,
+      "after": 3,
+      "total": 3
+    },
+    "T10-SCHOLARSHIP-ELIGIBILITY": {
+      "before": 3,
+      "after": 3,
+      "total": 3
+    },
+    "T10-TUITION-CALCULATION": {
+      "before": 3,
+      "after": 3,
+      "total": 3
+    },
+    "T10-ONE-SCHOLARSHIP": {
+      "before": 1,
+      "after": 1,
+      "total": 1
+    },
+    "T10-EXAM-AMENDMENT": {
+      "before": 3,
+      "after": 3,
+      "total": 3
+    },
+    "T10-LIBRARY-FINE-2027": {
+      "before": 2,
+      "after": 2,
+      "total": 3
+    },
+    "T10-HONORS-INSTALLMENT": {
+      "before": 3,
+      "after": 3,
+      "total": 3
+    },
+    "T10-LIBRARY-STANDARD": {
+      "before": 1,
+      "after": 1,
+      "total": 1
+    },
+    "T10-SEMANTIC-SUNDAY": {
+      "before": 1,
+      "after": 1,
+      "total": 1
+    }
+  },
+  "answer_accuracy": "not_measured"
+}

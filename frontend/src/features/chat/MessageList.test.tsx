@@ -31,4 +31,10 @@ describe('chat message evidence', () => {
     expect(screen.getByText(/Trích xuất từ nguồn/)).toBeInTheDocument();
     expect(screen.getAllByText('[2] handbook.pdf')).toHaveLength(1);
   });
+  it('shows an accessible pending assistant response with three animated dots', () => {
+    const { container } = render(<MessageList messages={[]} pendingQuestion="Question" sending />);
+    expect(screen.getByRole('status')).toBeInTheDocument();
+    expect(screen.getByText('Rô AI đang tạo câu trả lời')).toBeInTheDocument();
+    expect(container.querySelectorAll('[aria-hidden="true"] i')).toHaveLength(3);
+  });
 });

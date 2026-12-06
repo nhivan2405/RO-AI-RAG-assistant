@@ -1,0 +1,387 @@
+{
+  "run_id": "task10-v1-lumen-20261205-001",
+  "diagnostics": [
+    {
+      "id": "T10-DIRECT-LIBRARY",
+      "top_score": 0.47276837916280984,
+      "stages": {
+        "raw_top_k": {
+          "covered": 1,
+          "total": 1,
+          "matched": [
+            true
+          ]
+        },
+        "above_threshold": {
+          "covered": 0,
+          "total": 1,
+          "matched": [
+            false
+          ]
+        },
+        "context": {
+          "covered": 0,
+          "total": 1,
+          "matched": [
+            false
+          ]
+        }
+      },
+      "retrieved_chunk_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9"
+      ]
+    },
+    {
+      "id": "T10-CONDITION-OVERLOAD",
+      "top_score": 0.6624799186283737,
+      "stages": {
+        "raw_top_k": {
+          "covered": 2,
+          "total": 3,
+          "matched": [
+            true,
+            true,
+            false
+          ]
+        },
+        "above_threshold": {
+          "covered": 2,
+          "total": 3,
+          "matched": [
+            true,
+            true,
+            false
+          ]
+        },
+        "context": {
+          "covered": 2,
+          "total": 3,
+          "matched": [
+            true,
+            true,
+            false
+          ]
+        }
+      },
+      "retrieved_chunk_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1"
+      ]
+    },
+    {
+      "id": "T10-STANDARD-HONORS",
+      "top_score": 0.6631207224180479,
+      "stages": {
+        "raw_top_k": {
+          "covered": 3,
+          "total": 3,
+          "matched": [
+            true,
+            true,
+            true
+          ]
+        },
+        "above_threshold": {
+          "covered": 0,
+          "total": 3,
+          "matched": [
+            false,
+            false,
+            false
+          ]
+        },
+        "context": {
+          "covered": 0,
+          "total": 3,
+          "matched": [
+            false,
+            false,
+            false
+          ]
+        }
+      },
+      "retrieved_chunk_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4"
+      ]
+    },
+    {
+      "id": "T10-SCHOLARSHIP-ELIGIBILITY",
+      "top_score": 0.500710674895647,
+      "stages": {
+        "raw_top_k": {
+          "covered": 2,
+          "total": 3,
+          "matched": [
+            true,
+            true,
+            false
+          ]
+        },
+        "above_threshold": {
+          "covered": 0,
+          "total": 3,
+          "matched": [
+            false,
+            false,
+            false
+          ]
+        },
+        "context": {
+          "covered": 0,
+          "total": 3,
+          "matched": [
+            false,
+            false,
+            false
+          ]
+        }
+      },
+      "retrieved_chunk_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4"
+      ]
+    },
+    {
+      "id": "T10-TUITION-CALCULATION",
+      "top_score": 0.6849607961438589,
+      "stages": {
+        "raw_top_k": {
+          "covered": 3,
+          "total": 3,
+          "matched": [
+            true,
+            true,
+            true
+          ]
+        },
+        "above_threshold": {
+          "covered": 1,
+          "total": 3,
+          "matched": [
+            false,
+            false,
+            true
+          ]
+        },
+        "context": {
+          "covered": 1,
+          "total": 3,
+          "matched": [
+            false,
+            false,
+            true
+          ]
+        }
+      },
+      "retrieved_chunk_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1"
+      ]
+    },
+    {
+      "id": "T10-ONE-SCHOLARSHIP",
+      "top_score": 0.4805649904236127,
+      "stages": {
+        "raw_top_k": {
+          "covered": 1,
+          "total": 1,
+          "matched": [
+            true
+          ]
+        },
+        "above_threshold": {
+          "covered": 0,
+          "total": 1,
+          "matched": [
+            false
+          ]
+        },
+        "context": {
+          "covered": 0,
+          "total": 1,
+          "matched": [
+            false
+          ]
+        }
+      },
+      "retrieved_chunk_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5"
+      ]
+    },
+    {
+      "id": "T10-EXAM-AMENDMENT",
+      "top_score": 0.730748712506432,
+      "stages": {
+        "raw_top_k": {
+          "covered": 2,
+          "total": 3,
+          "matched": [
+            true,
+            true,
+            false
+          ]
+        },
+        "above_threshold": {
+          "covered": 1,
+          "total": 3,
+          "matched": [
+            false,
+            true,
+            false
+          ]
+        },
+        "context": {
+          "covered": 1,
+          "total": 3,
+          "matched": [
+            false,
+            true,
+            false
+          ]
+        }
+      },
+      "retrieved_chunk_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9"
+      ]
+    },
+    {
+      "id": "T10-LIBRARY-FINE-2027",
+      "top_score": 0.5578592351017848,
+      "stages": {
+        "raw_top_k": {
+          "covered": 2,
+          "total": 3,
+          "matched": [
+            true,
+            true,
+            false
+          ]
+        },
+        "above_threshold": {
+          "covered": 2,
+          "total": 3,
+          "matched": [
+            true,
+            true,
+            false
+          ]
+        },
+        "context": {
+          "covered": 2,
+          "total": 3,
+          "matched": [
+            true,
+            true,
+            false
+          ]
+        }
+      },
+      "retrieved_chunk_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5"
+      ]
+    },
+    {
+      "id": "T10-HONORS-INSTALLMENT",
+      "top_score": 0.5832663086202079,
+      "stages": {
+        "raw_top_k": {
+          "covered": 3,
+          "total": 3,
+          "matched": [
+            true,
+            true,
+            true
+          ]
+        },
+        "above_threshold": {
+          "covered": 1,
+          "total": 3,
+          "matched": [
+            true,
+            false,
+            false
+          ]
+        },
+        "context": {
+          "covered": 1,
+          "total": 3,
+          "matched": [
+            true,
+            false,
+            false
+          ]
+        }
+      },
+      "retrieved_chunk_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c0",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4"
+      ]
+    },
+    {
+      "id": "T10-LIBRARY-STANDARD",
+      "top_score": 0.8102036950160553,
+      "stages": {
+        "raw_top_k": {
+          "covered": 1,
+          "total": 1,
+          "matched": [
+            true
+          ]
+        },
+        "above_threshold": {
+          "covered": 1,
+          "total": 1,
+          "matched": [
+            true
+          ]
+        },
+        "context": {
+          "covered": 1,
+          "total": 1,
+          "matched": [
+            true
+          ]
+        }
+      },
+      "retrieved_chunk_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1"
+      ]
+    }
+  ]
+}

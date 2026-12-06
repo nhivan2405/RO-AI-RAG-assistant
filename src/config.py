@@ -16,7 +16,11 @@ DEFAULT_CONFIG: dict[str, dict[str, Any]] = {
         "chunk_size": 700,
         "chunk_overlap": 100,
     },
-    "retrieval": {"top_k": 5, "min_score": 0.5},
+    "retrieval": {
+        "top_k": 5, "min_score": 0.5, "strategy": "dense",
+        "rrf_k": 60, "bm25_k1": 1.2, "bm25_b": 0.75,
+        "advanced_enabled": False, "multi_hop_limit": 2,
+    },
     "models": {
         "embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
         "gemini": "gemini-2.5-flash",
@@ -31,8 +35,13 @@ DEFAULT_CONFIG: dict[str, dict[str, Any]] = {
         "cloud_collection_name": "rag_cloud",
     },
     "logging": {"level": "INFO", "file": "logs/app.log"},
-    "prompts": {"context_token_budget": 1200},
-    "llm": {"timeout_seconds": 30},
+    "prompts": {
+        "context_token_budget": 1200,
+        "summary_max_gemini_calls": 24,
+        "summary_max_processing_seconds": 120,
+        "summary_max_context_chars": 40000,
+    },
+    "llm": {"timeout_seconds": 30, "temperature": 0.0, "claim_validation_mode": "advisory"},
     "evaluation": {
         "embedding_models": [
             "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
@@ -110,6 +119,24 @@ def _validate_config(config: dict[str, dict[str, Any]]) -> None:
     if not isinstance(top_k, int) or isinstance(top_k, bool) or top_k <= 0:
         raise ValueError("retrieval.top_k must be a positive integer")
 
+    retrieval = config["retrieval"]
+    if not isinstance(retrieval["advanced_enabled"], bool):
+        raise ValueError("retrieval.advanced_enabled must be a boolean")
+    if (not isinstance(retrieval["multi_hop_limit"], int)
+            or isinstance(retrieval["multi_hop_limit"], bool)
+            or not 0 <= retrieval["multi_hop_limit"] <= 3):
+        raise ValueError("retrieval.multi_hop_limit must be between 0 and 3")
+    if retrieval["strategy"] not in {"dense", "hybrid"}:
+        raise ValueError("retrieval.strategy must be 'dense' or 'hybrid'")
+    if not isinstance(retrieval["rrf_k"], int) or isinstance(retrieval["rrf_k"], bool) or retrieval["rrf_k"] <= 0:
+        raise ValueError("retrieval.rrf_k must be a positive integer")
+    for key, lower, upper in (("bm25_k1", 0, None), ("bm25_b", 0, 1)):
+        value = retrieval[key]
+        if (not isinstance(value, (int, float)) or isinstance(value, bool)
+                or value < lower or (upper is None and value == lower)
+                or (upper is not None and value > upper)):
+            raise ValueError(f"retrieval.{key} is outside its supported range")
+
     min_score = config["retrieval"]["min_score"]
     if (
         not isinstance(min_score, (int, float))
@@ -153,9 +180,24 @@ def _validate_config(config: dict[str, dict[str, Any]]) -> None:
     ):
         raise ValueError("prompts.context_token_budget must be a positive integer")
 
+    for key in (
+        "summary_max_gemini_calls",
+        "summary_max_processing_seconds",
+        "summary_max_context_chars",
+    ):
+        value = config["prompts"][key]
+        if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
+            raise ValueError(f"prompts.{key} must be a positive integer")
+
     timeout_seconds = config["llm"]["timeout_seconds"]
     if not isinstance(timeout_seconds, int) or isinstance(timeout_seconds, bool) or timeout_seconds <= 0:
         raise ValueError("llm.timeout_seconds must be a positive integer")
+    temperature = config["llm"]["temperature"]
+    if (not isinstance(temperature, (int, float)) or isinstance(temperature, bool)
+            or not 0 <= temperature <= 2):
+        raise ValueError("llm.temperature must be a number between 0 and 2")
+    if config["llm"]["claim_validation_mode"] not in {"advisory", "strict"}:
+        raise ValueError("llm.claim_validation_mode must be advisory or strict")
 
     evaluation_models = config["evaluation"]["embedding_models"]
     if not isinstance(evaluation_models, list) or not evaluation_models:

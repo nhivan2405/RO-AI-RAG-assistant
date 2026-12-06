@@ -1,0 +1,487 @@
+{
+  "run_id": "task10-v1-lumen-20261205-002",
+  "models": [
+    {
+      "metrics": {
+        "recall_at_5": 0.8636363636363636,
+        "precision_at_5": 0.3272727272727273,
+        "mrr": 0.753030303030303,
+        "ndcg_at_5": 0.7005472267101523,
+        "hit_at_5": 1.0
+      },
+      "by_category": {
+        "regulations": {
+          "query_count": 6,
+          "metrics": {
+            "recall_at_5": 0.9444444444444443,
+            "precision_at_5": 0.3,
+            "mrr": 0.7833333333333333,
+            "ndcg_at_5": 0.7712876808958026,
+            "hit_at_5": 1.0
+          }
+        },
+        "numerical_values": {
+          "query_count": 2,
+          "metrics": {
+            "recall_at_5": 0.8333333333333333,
+            "precision_at_5": 0.5,
+            "mrr": 1.0,
+            "ndcg_at_5": 0.8091442510246392,
+            "hit_at_5": 1.0
+          }
+        },
+        "tables": {
+          "query_count": 1,
+          "metrics": {
+            "recall_at_5": 1.0,
+            "precision_at_5": 0.2,
+            "mrr": 0.25,
+            "ndcg_at_5": 0.43067655807339306,
+            "hit_at_5": 1.0
+          }
+        },
+        "formulas": {
+          "query_count": 0,
+          "metrics": {}
+        },
+        "multi_step_reasoning": {
+          "query_count": 2,
+          "metrics": {
+            "recall_at_5": 0.5833333333333333,
+            "precision_at_5": 0.30000000000000004,
+            "mrr": 0.6666666666666666,
+            "ndcg_at_5": 0.5146641741570946,
+            "hit_at_5": 1.0
+          }
+        },
+        "out_of_scope": {
+          "query_count": 1,
+          "accepted_count": 1,
+          "rejected_count": 0
+        }
+      },
+      "ground_truth_results": [
+        {
+          "id": "T10-DIRECT-LIBRARY",
+          "category": "regulations",
+          "question": "When is the library open on Sunday during exam weeks?",
+          "expected_anchor": "The library is open from 7:00 to 21:30, Monday to Saturday, and is closed on Sunday. During exam weeks (weeks 8 and 16 of each semester), the library stays open until 23:00 and also opens on Sunday from 8:00 to 17:00.",
+          "relevant_chunk_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3"
+          ],
+          "relevant_total": 1,
+          "relevant_retrieved_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3"
+          ],
+          "relevant_ranks": [
+            1
+          ],
+          "first_relevant_rank": 1,
+          "top_score": 0.47276837916280984,
+          "retrieved_chunk_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9"
+          ],
+          "retrieved_scores": [
+            0.47276837916280984,
+            0.38676949305575586,
+            0.35299650178174835,
+            0.3080448391424404,
+            0.30692070513172937
+          ]
+        },
+        {
+          "id": "T10-CONDITION-OVERLOAD",
+          "category": "multi_step_reasoning",
+          "question": "Can a Standard student with cumulative GPA 3.6 on academic probation register for 27 credits?",
+          "expected_anchor": "- Standard Program students with a cumulative GPA of 3.5 or higher may register for up to 27 credits.",
+          "relevant_chunk_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6"
+          ],
+          "relevant_total": 2,
+          "relevant_retrieved_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3"
+          ],
+          "relevant_ranks": [
+            1
+          ],
+          "first_relevant_rank": 1,
+          "top_score": 0.6624799186283737,
+          "retrieved_chunk_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1"
+          ],
+          "retrieved_scores": [
+            0.6624799186283737,
+            0.6046083835221616,
+            0.5529524062973776,
+            0.4791392364138659,
+            0.4108119463595195
+          ]
+        },
+        {
+          "id": "T10-STANDARD-HONORS",
+          "category": "tables",
+          "question": "Compare normal semester credit ranges and good-standing GPA for Standard and Honors.",
+          "expected_anchor": "| Minimum credits per semester | 12 | 15 |",
+          "relevant_chunk_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1"
+          ],
+          "relevant_total": 1,
+          "relevant_retrieved_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1"
+          ],
+          "relevant_ranks": [
+            4
+          ],
+          "first_relevant_rank": 4,
+          "top_score": 0.6631207224180479,
+          "retrieved_chunk_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4"
+          ],
+          "retrieved_scores": [
+            0.6631207224180479,
+            0.5714025116797987,
+            0.4759864726142051,
+            0.46766135401523345,
+            0.4439943921759869
+          ]
+        },
+        {
+          "id": "T10-SCHOLARSHIP-ELIGIBILITY",
+          "category": "multi_step_reasoning",
+          "question": "Can an Honors student with GPA 3.9 and conduct 92 receive Aurora while on academic probation?",
+          "expected_anchor": "- Aurora Scholarship: covers 100% of tuition. Requires a GPA of 3.8 or higher and a conduct score of 90 or higher.",
+          "relevant_chunk_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6"
+          ],
+          "relevant_total": 3,
+          "relevant_retrieved_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5"
+          ],
+          "relevant_ranks": [
+            3,
+            5
+          ],
+          "first_relevant_rank": 3,
+          "top_score": 0.500710674895647,
+          "retrieved_chunk_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4"
+          ],
+          "retrieved_scores": [
+            0.500710674895647,
+            0.49098112267058736,
+            0.46548749326087213,
+            0.40116518526073275,
+            0.3972943237806948
+          ]
+        },
+        {
+          "id": "T10-TUITION-CALCULATION",
+          "category": "numerical_values",
+          "question": "What is the Beacon scholarship amount and remaining tuition for an eligible Honors student not on probation?",
+          "expected_anchor": "| Tuition per semester | 42,000,000 VND | 58,000,000 VND |",
+          "relevant_chunk_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5"
+          ],
+          "relevant_total": 3,
+          "relevant_retrieved_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5"
+          ],
+          "relevant_ranks": [
+            1,
+            4,
+            5
+          ],
+          "first_relevant_rank": 1,
+          "top_score": 0.6849607961438589,
+          "retrieved_chunk_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1"
+          ],
+          "retrieved_scores": [
+            0.6849607961438589,
+            0.4844382907593656,
+            0.43433283605137063,
+            0.42884264766778457,
+            0.3737393565004769
+          ]
+        },
+        {
+          "id": "T10-ONE-SCHOLARSHIP",
+          "category": "regulations",
+          "question": "Can a student receive both Aurora and Beacon in one semester?",
+          "expected_anchor": "The scholarship percentage applies to the tuition of the student's own program. A student can receive only one scholarship per semester. Students on academic probation are not eligible for any scholarship.",
+          "relevant_chunk_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5"
+          ],
+          "relevant_total": 1,
+          "relevant_retrieved_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5"
+          ],
+          "relevant_ranks": [
+            5
+          ],
+          "first_relevant_rank": 5,
+          "top_score": 0.4805649904236127,
+          "retrieved_chunk_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5"
+          ],
+          "retrieved_scores": [
+            0.4805649904236127,
+            0.391352733136651,
+            0.3825799424731713,
+            0.3598396915669637,
+            0.3574278098834107
+          ]
+        },
+        {
+          "id": "T10-EXAM-AMENDMENT",
+          "category": "regulations",
+          "question": "What is the make-up exam fee after the November 2026 amendment, including the illness exception?",
+          "expected_anchor": "A student who misses an exam may request a make-up exam within 3 working days, with supporting evidence. The make-up exam fee is 150,000 VND. If the student missed the exam because of illness and provides a hospital certificate, the make-up exam is free.",
+          "relevant_chunk_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c0",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8"
+          ],
+          "relevant_total": 3,
+          "relevant_retrieved_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8"
+          ],
+          "relevant_ranks": [
+            1,
+            3
+          ],
+          "first_relevant_rank": 1,
+          "top_score": 0.730748712506432,
+          "retrieved_chunk_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9"
+          ],
+          "retrieved_scores": [
+            0.730748712506432,
+            0.4256648376896892,
+            0.3549924438938326,
+            0.24944108019004974,
+            0.23971514205505695
+          ]
+        },
+        {
+          "id": "T10-LIBRARY-FINE-2027",
+          "category": "numerical_values",
+          "question": "What is the late fine per book per day on 2 January 2027 and its maximum per book?",
+          "expected_anchor": "The late fine is 2,000 VND per book per day. The fine for a single book never exceeds 100,000 VND.",
+          "relevant_chunk_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c0",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8"
+          ],
+          "relevant_total": 3,
+          "relevant_retrieved_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8"
+          ],
+          "relevant_ranks": [
+            1,
+            2
+          ],
+          "first_relevant_rank": 1,
+          "top_score": 0.5578592351017848,
+          "retrieved_chunk_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5"
+          ],
+          "retrieved_scores": [
+            0.5578592351017848,
+            0.5347623199977385,
+            0.45294611421954956,
+            0.4062835527364643,
+            0.3850200502125499
+          ]
+        },
+        {
+          "id": "T10-HONORS-INSTALLMENT",
+          "category": "regulations",
+          "question": "Can Honors students use the tuition installment plan under the amended handbook?",
+          "expected_anchor": "Students may choose the installment plan instead of paying in full. Under the installment plan, tuition is paid in two equal parts: the first within 15 days after the semester starts, and the second by the end of week 8. The installment plan has a fee of 500,000 VND per semester.",
+          "relevant_chunk_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c0",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8"
+          ],
+          "relevant_total": 3,
+          "relevant_retrieved_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c0",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8"
+          ],
+          "relevant_ranks": [
+            1,
+            3,
+            4
+          ],
+          "first_relevant_rank": 1,
+          "top_score": 0.5832663086202079,
+          "retrieved_chunk_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c0",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4"
+          ],
+          "retrieved_scores": [
+            0.5832663086202079,
+            0.5423808900074383,
+            0.475431050452295,
+            0.46759375955882804,
+            0.4108973239826257
+          ]
+        },
+        {
+          "id": "T10-LIBRARY-STANDARD",
+          "category": "regulations",
+          "question": "How many books may a Standard student borrow, and for how long?",
+          "expected_anchor": "- Standard Program students may borrow up to 6 books at a time, for 21 days.",
+          "relevant_chunk_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4"
+          ],
+          "relevant_total": 1,
+          "relevant_retrieved_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4"
+          ],
+          "relevant_ranks": [
+            1
+          ],
+          "first_relevant_rank": 1,
+          "top_score": 0.8102036950160553,
+          "retrieved_chunk_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1"
+          ],
+          "retrieved_scores": [
+            0.8102036950160553,
+            0.5291085788810017,
+            0.43853785402605017,
+            0.40804881186267283,
+            0.3942669804776707
+          ]
+        },
+        {
+          "id": "T10-SEMANTIC-SUNDAY",
+          "category": "regulations",
+          "question": "Is the usual Sunday closure waived during examination weeks, and what hours apply?",
+          "expected_anchor": "The library is open from 7:00 to 21:30, Monday to Saturday, and is closed on Sunday. During exam weeks (weeks 8 and 16 of each semester), the library stays open until 23:00 and also opens on Sunday from 8:00 to 17:00.",
+          "relevant_chunk_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3"
+          ],
+          "relevant_total": 1,
+          "relevant_retrieved_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3"
+          ],
+          "relevant_ranks": [
+            2
+          ],
+          "first_relevant_rank": 2,
+          "top_score": 0.39882052900411047,
+          "retrieved_chunk_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2"
+          ],
+          "retrieved_scores": [
+            0.39882052900411047,
+            0.37489689273406884,
+            0.3666645426466877,
+            0.3585220034858184,
+            0.31089909066990185
+          ]
+        }
+      ],
+      "out_of_scope_results": [
+        {
+          "id": "T10-MISSING-SINGLE-ROOM",
+          "category": "out_of_scope",
+          "question": "What is the monthly price of a single-student dormitory room?",
+          "decision": "ACCEPTED",
+          "top_score": 0.5541819403255068,
+          "retrieved_chunk_ids": [
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1"
+          ],
+          "retrieved_scores": [
+            0.5541819403255068,
+            0.54997226611526,
+            0.40731575360557704,
+            0.38433707826617014,
+            0.320587787015034
+          ]
+        }
+      ],
+      "run_configuration": {
+        "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "embedding_dimension": 384,
+        "collection": "rag_evaluation_v2_task10-v1-lumen-20261205-002_sentence_transformers_paraphrase_multilingual_minilm_l12_v2",
+        "storage_path": "results\\qdrant_evaluation\\task10-v1-lumen-20261205-002\\sentence_transformers_paraphrase_multilingual_minilm_l12_v2",
+        "data_path": "data",
+        "chunking": {
+          "strategy": "recursive",
+          "chunk_size": 700,
+          "chunk_overlap": 100
+        },
+        "chunking_integrity": {
+          "chunk_count": 18,
+          "chunks_with_section": 0,
+          "unavoidable_splits": 0,
+          "maximum_chunk_length": 660
+        },
+        "top_k": 5,
+        "min_score": 0.5
+      }
+    }
+  ]
+}

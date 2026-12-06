@@ -8,6 +8,7 @@ import re
 
 MAX_EXPRESSION_LENGTH = 200
 MAX_ABSOLUTE_VALUE = Decimal("1e15")
+MAX_EXPONENT = Decimal("100")
 _PERCENTAGE = re.compile(r"(\d+(?:\.\d+)?)%")
 _CALCULATION_REQUEST = re.compile(r"^\s*(?:tính|tinh|calculate|calc)\s+(.+)$", re.IGNORECASE)
 
@@ -29,24 +30,34 @@ def calculate(expression: str) -> str:
 
 
 def extract_calculation_expression(question: str) -> str | None:
-    """Recognize only explicit natural-language requests containing arithmetic syntax."""
+    """Route arithmetic syntax, not a natural-language word problem."""
     if not isinstance(question, str):
         return None
     match = _CALCULATION_REQUEST.match(question)
     if match is None:
         return None
     expression = match.group(1).strip()
-    return expression if re.search(r"\d", expression) else None
+    if not re.search(r"\d", expression):
+        return None
+    try:
+        _normalize(expression)
+    except CalculationError:
+        return None
+    return expression
 
 
 def _normalize(expression: str) -> str:
     if not isinstance(expression, str) or not expression.strip() or len(expression) > MAX_EXPRESSION_LENGTH:
         raise CalculationError("Expression is empty or exceeds the limit")
-    value = expression.strip().replace(",", "")
+    value = expression.strip()
+    # Chỉ bỏ dấu nhóm hàng nghìn khi có cấu trúc rõ ràng, tránh đoán 1.500 là 1500.
+    value = re.sub(r"(?<!\d)(\d{1,3}(?:\.\d{3}){2,})(?=,\d+|\b)", lambda match: match.group(1).replace(".", ""), value)
+    # Dấu phẩy giữa chữ số là dấu thập phân tiếng Việt, không phải dấu phân cách đối số.
+    value = re.sub(r"(?<=\d),(?=\d)", ".", value)
     value = _PERCENTAGE.sub(r"(\1/100)", value)
-    if not re.fullmatch(r"[0-9.()+\-*/\s]+", value):
+    if not re.fullmatch(r"[0-9.()+\-*/^\s]+", value):
         raise CalculationError("Expression contains unsupported characters")
-    return value
+    return value.replace("^", "**")
 
 
 def _evaluate(node: ast.AST) -> Decimal:
@@ -55,7 +66,9 @@ def _evaluate(node: ast.AST) -> Decimal:
     if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
         value = _evaluate(node.operand)
         return value if isinstance(node.op, ast.UAdd) else -value
-    if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Sub, ast.Mult, ast.Div)):
+    if isinstance(node, ast.BinOp) and isinstance(
+        node.op, (ast.Add, ast.Sub, ast.Mult, ast.Div, ast.Pow)
+    ):
         left, right = _evaluate(node.left), _evaluate(node.right)
         if isinstance(node.op, ast.Add):
             result = left + right
@@ -63,10 +76,16 @@ def _evaluate(node: ast.AST) -> Decimal:
             result = left - right
         elif isinstance(node.op, ast.Mult):
             result = left * right
-        else:
+        elif isinstance(node.op, ast.Div):
             if right == 0:
                 raise CalculationError("Division by zero is not allowed")
             result = left / right
+        else:
+            if right != right.to_integral_value() or abs(right) > MAX_EXPONENT:
+                raise CalculationError("Exponent must be a bounded integer")
+            if left == 0 and right < 0:
+                raise CalculationError("Division by zero is not allowed")
+            result = left ** int(right)
         _validate_value(result)
         return result
     raise CalculationError("Expression contains unsupported operations")

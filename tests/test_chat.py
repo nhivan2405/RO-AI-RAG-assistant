@@ -77,11 +77,17 @@ class ChatServiceTest(unittest.TestCase):
         self.assertEqual(calculate('(10.5 + 5) * 20%'), '3.1')
         self.assertEqual(calculate('1250000 * 12%'), '150000')
         self.assertEqual(calculate('-2.5 + 2.5'), '0')
+        self.assertEqual(calculate('2^(27-24)'), '8')
+        self.assertEqual(calculate('1/2 + 1/4'), '0.75')
         self.assertEqual(calculate('1000000000000000'), '1000000000000000')
         with self.assertRaises(CalculationError):
             calculate('1 / 0')
         with self.assertRaises(CalculationError):
             calculate('__import__("os")')
+        with self.assertRaises(CalculationError):
+            calculate('2^2.5')
+        with self.assertRaises(CalculationError):
+            calculate('2^101')
 
     def test_persists_scoped_multi_document_chat_and_follow_up(self):
         first = self._indexed_document('first.txt', b'first')
@@ -247,13 +253,14 @@ class ChatServiceTest(unittest.TestCase):
             {key: value for key, value in hit.items() if key != 'score'}
             for hit in hits
         ]
+        self.storage.repository.mark_indexed(document.id, self.user.id, len(hits))
 
         summary = self.service.ask(self.user.id, 'Tóm tắt các mục chính', [document.id])
         self.assertEqual(summary.assistant_message.retrieved_chunk_count, 7)
         self.assertGreaterEqual(len(self.generated_questions), 3)
         self.assertTrue(all('LOẠI YÊU CẦU HỌC TẬP: summary' in value for value in self.generated_questions[:-1]))
-        self.assertIn('Mục 1', self.generated_contexts[-1].text)
-        self.assertIn('Mục 7', self.generated_contexts[-1].text)
+        self.assertIn('SECTION_1', self.generated_contexts[0].text)
+        self.assertIn('SECTION_7', self.generated_contexts[1].text)
 
         self.generated_questions.clear()
         self.service.ask(self.user.id, 'Giải thích chủ đề phân loại', [document.id])
@@ -286,14 +293,15 @@ class ChatServiceTest(unittest.TestCase):
         for index, hit in enumerate(hits):
             hit['chunk_id'] = f'{document.id}:c{index}'
         FakeVectorStore.document_hits = [{key: value for key, value in hit.items() if key != 'score'} for hit in hits]
+        self.storage.repository.mark_indexed(document.id, self.user.id, len(hits))
         def long_answer(question, context):
             if 'LOẠI YÊU CẦU HỌC TẬP: summary' in question:
                 return ' '.join(['Nội dung'] * 450) + ' [1]'
             return 'Tóm tắt có căn cứ [1]'
         self.service.answer_generator = long_answer
         result = self.service.ask(self.user.id, 'Tóm tắt tài liệu theo các mục chính.', [document.id], learning_intent='summary')
-        self.assertIn('Tóm tắt có căn cứ [1]', result.assistant_message.content)
-        self.assertEqual(result.assistant_message.citations[0]['document_id'], document.id)
+        self.assertEqual(result.assistant_message.content, GENERATION_FAILURE_MESSAGE)
+        self.assertEqual(result.assistant_message.citations, [])
 
     def test_document_learning_intents_require_selected_indexed_documents(self):
         for question in (
@@ -339,6 +347,7 @@ class ChatServiceTest(unittest.TestCase):
     def _hit(document, text: str) -> dict:
         return {
             'score': 0.99, 'text': text, 'document_id': document.id,
+            'user_id': document.owner_id,
             'filename': document.original_filename, 'source': document.original_filename,
             'page': 1, 'section': None, 'chunk_id': f'{document.id}:c0',
         }

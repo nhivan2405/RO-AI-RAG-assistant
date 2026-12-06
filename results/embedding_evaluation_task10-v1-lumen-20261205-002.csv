@@ -1,0 +1,7 @@
+accepted_count,category,embedding_dimension,hit_at_5,model,mrr,ndcg_at_5,precision_at_5,query_count,recall_at_5,rejected_count
+,regulations,384,1.0,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,0.7833333333333333,0.7712876808958026,0.3,6,0.9444444444444443,
+,numerical_values,384,1.0,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,1.0,0.8091442510246392,0.5,2,0.8333333333333333,
+,tables,384,1.0,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,0.25,0.43067655807339306,0.2,1,1.0,
+,formulas,384,,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,,,,0,,
+,multi_step_reasoning,384,1.0,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,0.6666666666666666,0.5146641741570946,0.30000000000000004,2,0.5833333333333333,
+1,out_of_scope,384,,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,,,,1,,0

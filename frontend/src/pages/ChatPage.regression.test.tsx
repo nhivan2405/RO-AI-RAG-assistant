@@ -76,6 +76,6 @@ describe('chat route regression', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Gửi' }));
     await waitFor(() => expect(conversationService.send).toHaveBeenCalledWith('token', {
       question: 'Giải thích nội dung này', document_ids: ['d2'], conversation_id: 'c1',
-    }));
+    }, expect.any(AbortSignal)));
   });
 });

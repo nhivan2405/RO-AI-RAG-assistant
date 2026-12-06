@@ -1,0 +1,209 @@
+{
+  "run_id": "task10_advanced_20261206_002",
+  "frozen_run_id": "task10_hybrid_20261205_004",
+  "frozen_dense_metrics": {
+    "recall_at_5": 0.8636363636363636,
+    "precision_at_5": 0.3272727272727273,
+    "mrr": 0.753030303030303,
+    "ndcg_at_5": 0.7005472267101523,
+    "hit_at_5": 1.0
+  },
+  "frozen_hybrid_metrics": {
+    "recall_at_5": 0.9393939393939394,
+    "precision_at_5": 0.36363636363636365,
+    "mrr": 0.9545454545454546,
+    "ndcg_at_5": 0.8858838248189148,
+    "hit_at_5": 1.0
+  },
+  "advanced_metrics": {
+    "recall_at_5": 0.9696969696969698,
+    "precision_at_5": 0.38181818181818183,
+    "mrr": 0.9545454545454546,
+    "ndcg_at_5": 0.9314178882321419,
+    "hit_at_5": 1.0
+  },
+  "coverage": {
+    "T10-DIRECT-LIBRARY": {
+      "raw": {
+        "covered": 1,
+        "total": 1
+      },
+      "threshold": {
+        "covered": 1,
+        "total": 1
+      },
+      "context": {
+        "covered": 1,
+        "total": 1
+      }
+    },
+    "T10-CONDITION-OVERLOAD": {
+      "raw": {
+        "covered": 3,
+        "total": 3
+      },
+      "threshold": {
+        "covered": 3,
+        "total": 3
+      },
+      "context": {
+        "covered": 3,
+        "total": 3
+      }
+    },
+    "T10-STANDARD-HONORS": {
+      "raw": {
+        "covered": 3,
+        "total": 3
+      },
+      "threshold": {
+        "covered": 3,
+        "total": 3
+      },
+      "context": {
+        "covered": 3,
+        "total": 3
+      }
+    },
+    "T10-SCHOLARSHIP-ELIGIBILITY": {
+      "raw": {
+        "covered": 3,
+        "total": 3
+      },
+      "threshold": {
+        "covered": 3,
+        "total": 3
+      },
+      "context": {
+        "covered": 3,
+        "total": 3
+      }
+    },
+    "T10-TUITION-CALCULATION": {
+      "raw": {
+        "covered": 3,
+        "total": 3
+      },
+      "threshold": {
+        "covered": 3,
+        "total": 3
+      },
+      "context": {
+        "covered": 3,
+        "total": 3
+      }
+    },
+    "T10-ONE-SCHOLARSHIP": {
+      "raw": {
+        "covered": 1,
+        "total": 1
+      },
+      "threshold": {
+        "covered": 1,
+        "total": 1
+      },
+      "context": {
+        "covered": 1,
+        "total": 1
+      }
+    },
+    "T10-EXAM-AMENDMENT": {
+      "raw": {
+        "covered": 3,
+        "total": 3
+      },
+      "threshold": {
+        "covered": 3,
+        "total": 3
+      },
+      "context": {
+        "covered": 3,
+        "total": 3
+      }
+    },
+    "T10-LIBRARY-FINE-2027": {
+      "raw": {
+        "covered": 2,
+        "total": 3
+      },
+      "threshold": {
+        "covered": 2,
+        "total": 3
+      },
+      "context": {
+        "covered": 2,
+        "total": 3
+      }
+    },
+    "T10-HONORS-INSTALLMENT": {
+      "raw": {
+        "covered": 3,
+        "total": 3
+      },
+      "threshold": {
+        "covered": 3,
+        "total": 3
+      },
+      "context": {
+        "covered": 3,
+        "total": 3
+      }
+    },
+    "T10-LIBRARY-STANDARD": {
+      "raw": {
+        "covered": 1,
+        "total": 1
+      },
+      "threshold": {
+        "covered": 1,
+        "total": 1
+      },
+      "context": {
+        "covered": 1,
+        "total": 1
+      }
+    },
+    "T10-SEMANTIC-SUNDAY": {
+      "raw": {
+        "covered": 1,
+        "total": 1
+      },
+      "threshold": {
+        "covered": 1,
+        "total": 1
+      },
+      "context": {
+        "covered": 1,
+        "total": 1
+      }
+    }
+  },
+  "latency_ms": {
+    "mean": 75.44355000572978,
+    "max": 121.36280001141131
+  },
+  "out_of_scope": [
+    {
+      "id": "T10-MISSING-SINGLE-ROOM",
+      "category": "out_of_scope",
+      "question": "What is the monthly price of a single-student dormitory room?",
+      "decision": "ACCEPTED",
+      "top_score": 0.7000000049999999,
+      "retrieved_chunk_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4"
+      ],
+      "retrieved_scores": [
+        0.7000000049999999,
+        0.600000004,
+        0.600000003,
+        0.5541819242010232,
+        0.38433707396542083
+      ]
+    }
+  ],
+  "ownership_probe": "rejected"
+}

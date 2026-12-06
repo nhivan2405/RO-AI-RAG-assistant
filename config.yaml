@@ -6,6 +6,12 @@ chunking:
 retrieval:
   top_k: 5
   min_score: 0.5
+  strategy: hybrid
+  rrf_k: 60
+  bm25_k1: 1.2
+  bm25_b: 0.75
+  advanced_enabled: true
+  multi_hop_limit: 2
 
 models:
   embedding: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
@@ -26,9 +32,14 @@ logging:
 
 prompts:
   context_token_budget: 1200
+  summary_max_gemini_calls: 24
+  summary_max_processing_seconds: 120
+  summary_max_context_chars: 40000
 
 llm:
   timeout_seconds: 30
+  temperature: 0.0
+  claim_validation_mode: advisory
 
 evaluation:
   embedding_models:

@@ -10,6 +10,7 @@ from src.chunking.chunker import Chunk, chunk_documents
 from src.config import load_config
 from src.embeddings.embedder import Embedder, MODEL_DIMENSIONS
 from src.ingestion.loader import load_document_file
+from src.retrieval.bm25 import BM25Index
 from src.storage.document_service import DocumentStorageService, create_document_storage
 from src.storage.models import DocumentRecord, DocumentStatus
 from src.vectordb.vector_store import PersistentVectorStore
@@ -37,6 +38,7 @@ class DocumentIndexService:
         self.storage_service = storage_service
         self.embedder_factory = embedder_factory
         self.vector_store_factory = vector_store_factory
+        self.lexical_index = BM25Index(config["application"]["storage_path"])
 
     def index_document(self, document_id: str, owner_id: str) -> IndexResult:
         """Index an owned document or reuse its completed index without embeddings."""
@@ -54,6 +56,7 @@ class DocumentIndexService:
             vector_store = self._create_vector_store(embedder.expected_dimension)
             vector_store.delete_document(document.id, owner_id)
             self._index_chunk_batches(vector_store, embedder, chunks)
+            self.lexical_index.replace_document(owner_id, document.id, document.sha256, chunks)
             if not self.storage_service.repository.mark_indexed(
                 document.id, owner_id, len(chunks)
             ):
@@ -64,6 +67,7 @@ class DocumentIndexService:
         except Exception:
             if vector_store is not None:
                 self._cleanup_partial_vectors(vector_store, document.id, owner_id)
+            self.lexical_index.delete_document(owner_id, document.id)
             self.storage_service.repository.mark_index_failed(document.id, owner_id)
             raise
         finally:
@@ -83,6 +87,7 @@ class DocumentIndexService:
                 vector_store.delete_document(document.id, owner_id)
             finally:
                 vector_store.close()
+        self.lexical_index.delete_document(owner_id, document.id)
         return self.storage_service.soft_delete_document(document.id, owner_id)
 
     def _get_owned_document(self, document_id: str, owner_id: str) -> DocumentRecord:

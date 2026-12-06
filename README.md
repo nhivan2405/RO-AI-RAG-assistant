@@ -17,19 +17,35 @@ Sinh viên thường phải tìm lại quy định, công thức, bảng số li
 - Embedding MiniLM/BGE-M3, kiểm tra dimension và persistence Qdrant.
 - Dense retrieval có Top-K, threshold, lọc metadata, xếp hạng ổn định và khử trùng lặp.
 - Context Builder chọn evidence theo token budget, không cắt nội dung làm hỏng citation.
-- Gemini RAG có prompt tiếng Việt grounded, citation mapping và xử lý lỗi API.
+- Gemini RAG có prompt tiếng Việt grounded, citation mapping, kiểm tra claim theo evidence và xử lý lỗi API.
 - Qdrant Local mặc định; Docker và Cloud chỉ được dùng khi cấu hình backend rõ ràng.
 - Evaluation có Recall@K, Precision@K, MRR, nDCG@K, Hit@K và artifact đã lưu trong `results/`.
 
-FastAPI backend hiện có xác thực cá nhân, thư viện tài liệu SQLite, lưu file gốc, upload/indexing, chat grounded có citation, lịch sử hội thoại và calculator an toàn. React frontend đã nối các luồng xác thực, tài liệu, chat, citation và lịch sử với API hiện có. OCR, hybrid search và reranking chưa được triển khai.
+FastAPI backend hiện có xác thực cá nhân, thư viện tài liệu SQLite, lưu file gốc, upload/indexing, chat grounded có citation, lịch sử hội thoại và calculator an toàn. React frontend đã nối các luồng xác thực, tài liệu, chat, citation và lịch sử với API hiện có. Hybrid Search là chế độ tùy chọn; OCR và reranking chưa được triển khai.
+
+### Task 10 — Retrieval và Answer Intelligence
+
+Task 10.2–10.5 bổ sung giao diện retrieval Dense/Hybrid, BM25 + RRF, multi-hop có giới hạn, đánh giá evidence, phép tính grounded, summary phân cấp có ngân sách, kiểm tra citation/claim và document scope. Heuristic claim validation ở chế độ `advisory` không chặn các khác biệt ngữ nghĩa chưa chắc chắn; citation ID và mismatch số liệu/điều kiện được xác nhận vẫn được kiểm tra. `llm.temperature` mặc định `0.0`. Nếu câu trả lời gộp citation nhiều nguồn sai định dạng và claim validator báo mismatch, hệ thống cho phép tối đa một lần sinh lại trong scope hiện tại; câu trả lời mới phải vượt lại toàn bộ validation. Điều này không bảo đảm Gemini luôn sẵn sàng hoặc summary luôn đầy đủ khi API/resource budget cạn.
+
+Kết quả kiểm thử Task 10, giới hạn và số liệu live được ghi tại [docs/testing/task10-final-verification.md](docs/testing/task10-final-verification.md). Benchmark artifacts hiện có trong `results/` được giữ theo run ID; Task này không chạy lại benchmark.
 
 ### Cập nhật Phase 4
 
 Phase 4 hiện dùng SQLite ở `app_storage/app.db`, file gốc ở `app_storage/originals/` và Qdrant Local riêng ở `app_storage/qdrant_storage/`. Collection ứng dụng là `rag_app_minilm_v1`, tách biệt với collection demo `rag_demo`.
 
+### Hybrid Retrieval (Task 10.3)
+
+`retrieval.strategy` mặc định là `dense`; đặt `hybrid` để kết hợp Dense và BM25 trên tài liệu người dùng đã chọn. BM25 lưu riêng ở `app_storage/bm25_v1.db`, không thay schema Qdrant. Khi index thành công, toàn bộ chunk của tài liệu được thay nguyên tử theo hash và scope người dùng; upload/index lại tài liệu đã indexed chỉ tái sử dụng, xóa tài liệu sẽ xóa mục từ vựng. Tài liệu có sẵn từ trước chưa có BM25 đầy đủ sẽ dùng Dense cho toàn bộ truy vấn đó, không tự reindex. Tóm tắt/quiz toàn tài liệu tiếp tục đọc chunk theo thứ tự qua Qdrant.
+
+BM25 tách từ Unicode, giữ các dạng như `BGE-M3`, `C++`, `3.8` và `50%`; tiếng Việt hiện tách theo từ cách khoảng trắng, chưa phân đoạn từ ghép. RRF dùng tổng `1 / (rrf_k + thứ_hạng)` của hai nhánh và chuẩn hóa bằng `2 / (rrf_k + 1)` để dùng ngưỡng hiện hành. Các tham số `rrf_k`, `bm25_k1`, `bm25_b` nằm trong `config.yaml`. Điểm Hybrid không phải cosine và ngưỡng không xác nhận tính đúng của evidence. Kho BM25 chứa nội dung tài liệu cá nhân và phải được bảo vệ/backup cùng `app_storage`.
+
+### Advanced Retrieval (Task 10.4)
+
+`retrieval.advanced_enabled` bật bộ truy xuất nâng cao cho Hybrid; đặt `false` để trở về Hybrid cũ. Dense không đổi. Thứ hạng dựa trên độ bao phủ từ khóa và cosine Dense khi có; điểm RRF gốc được giữ riêng ở `retrieval_score`, không được coi là xác suất đúng. Tối đa `multi_hop_limit` vế được tìm thêm trong cùng phạm vi chủ sở hữu và tài liệu đã chọn. Câu hỏi tiếp nối chỉ dùng lịch sử có citation thuộc tài liệu hiện hành. Không dùng LLM hoặc mô hình reranker mới. Từ khóa khớp một phần vẫn có thể vượt ngưỡng evidence; tầng sinh vẫn phải kiểm tra tính grounded.
+
 ### Frontend
 
-Frontend React, TypeScript và Vite nằm trong `frontend/`. Cài Node.js và npm, chạy backend trước, sau đó mở PowerShell khác tại thư mục gốc repository:
+Frontend React, TypeScript và Vite nằm trong `frontend/`. Để chạy backend bằng Conda `ro-ai-rag` trên máy Windows phát triển, dùng `npm run backend` từ thư mục gốc. Để chạy riêng frontend dev server, mở PowerShell khác tại thư mục gốc repository:
 
 ```powershell
 cd frontend
@@ -40,9 +56,15 @@ npm run dev
 
 Mở `http://127.0.0.1:5173`. Biến `VITE_API_BASE_URL` trong `.env.local` là URL công khai của backend, mặc định `http://127.0.0.1:8000`; không đặt API key tại đây. Backend cho phép CORS từ `http://127.0.0.1:5173` và `http://localhost:5173`. Tài khoản được đăng ký, đăng nhập, kiểm tra phiên và đăng xuất qua API thật. Token được giữ trong `sessionStorage` để khôi phục khi tải lại tab, rồi xác minh bằng `/api/auth/me`; đóng tab sẽ xóa phiên phía trình duyệt. Thư viện hỗ trợ upload, lập chỉ mục, chọn và xóa tài liệu; chat hỗ trợ nhiều tài liệu, hướng dẫn hệ thống, phép tính, lịch sử và citation. Chạy kiểm thử bằng `npm test`, kiểm tra kiểu bằng `npm run typecheck`, tạo bản build bằng `npm run build`.
 
+Renderer hỗ trợ Markdown, citation và biểu thức toán thông dụng; cú pháp LaTeX không được hỗ trợ được giữ nguyên. Khi gửi câu hỏi, giao diện hiển thị “Rô AI đang tạo câu trả lời” với ba dấu chấm, khóa gửi trùng và tự cuộn đến phản hồi đang chờ.
+
+### Docker Compose
+
+Khởi động bằng `docker compose up -d`. Compose giữ `app_storage`, Qdrant Local và log qua bind mounts, Qdrant Server qua named volume, đồng thời mount model cache chỉ đọc. Không dùng `docker compose down -v` nếu cần giữ dữ liệu. Cấu hình mặc định của ứng dụng vẫn chọn Qdrant Local; service Qdrant Server được chạy độc lập và chỉ được ứng dụng dùng khi `vectordb.backend` cùng URL được cấu hình rõ ràng. Frontend Nginx proxy `/api/` đến backend.
+
 ## Kiến trúc
 
-`Ingestion → Chunking → Embedding → Qdrant → Dense Retrieval → Context Builder → Gemini`
+`Ingestion → Chunking → Embedding → Qdrant → Dense Retrieval (tùy chọn Dense + BM25 + RRF) → Context Builder → Gemini`
 
 Chi tiết sơ đồ và các giới hạn nghiên cứu: [docs/architecture.md](docs/architecture.md).
 
@@ -68,6 +90,8 @@ Thay `GEMINI_API_KEY` trong `.env` bằng key cá nhân để tạo câu trả l
 - `GEMINI_API_KEY`, `GEMINI_MODEL`
 - `QDRANT_URL`, `QDRANT_API_KEY`
 - `EMBED_MODEL`, `CHUNK_SIZE`, `CHUNK_OVERLAP`, `TOP_K`
+
+Tóm tắt phân cấp có giới hạn theo request trong `prompts`: `summary_max_gemini_calls` (24), `summary_max_processing_seconds` (120) và `summary_max_context_chars` (40000). Khi chạm giới hạn, hệ thống trả các nhóm đã hoàn tất cùng số đoạn đã xử lý/bỏ qua và ghi rõ phạm vi có thể chưa đầy đủ.
 
 Mặc định dùng Qdrant Local tại `qdrant_storage/`, collection `rag_demo`. Không đổi model trong một collection đã index.
 

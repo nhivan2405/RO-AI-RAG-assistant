@@ -1,0 +1,271 @@
+{
+  "run_id": "task10-v1-20261205-minilm",
+  "models": [
+    {
+      "metrics": {
+        "recall_at_5": 0.8,
+        "precision_at_5": 0.16,
+        "mrr": 0.54,
+        "ndcg_at_5": 0.6035565121611999,
+        "hit_at_5": 0.8
+      },
+      "by_category": {
+        "regulations": {
+          "query_count": 3,
+          "metrics": {
+            "recall_at_5": 1.0,
+            "precision_at_5": 0.20000000000000004,
+            "mrr": 0.5666666666666667,
+            "ndcg_at_5": 0.6725941869353331,
+            "hit_at_5": 1.0
+          }
+        },
+        "numerical_values": {
+          "query_count": 1,
+          "metrics": {
+            "recall_at_5": 0.0,
+            "precision_at_5": 0.0,
+            "mrr": 0.0,
+            "ndcg_at_5": 0.0,
+            "hit_at_5": 0.0
+          }
+        },
+        "tables": {
+          "query_count": 0,
+          "metrics": {}
+        },
+        "formulas": {
+          "query_count": 0,
+          "metrics": {}
+        },
+        "multi_step_reasoning": {
+          "query_count": 1,
+          "metrics": {
+            "recall_at_5": 1.0,
+            "precision_at_5": 0.2,
+            "mrr": 1.0,
+            "ndcg_at_5": 1.0,
+            "hit_at_5": 1.0
+          }
+        },
+        "out_of_scope": {
+          "query_count": 2,
+          "accepted_count": 0,
+          "rejected_count": 2
+        }
+      },
+      "ground_truth_results": [
+        {
+          "id": "T10-FORMATS",
+          "category": "regulations",
+          "question": "Rô AI nạp được định dạng nào?",
+          "expected_anchor": "Rô AI hiện nạp được tệp TXT, PDF có văn bản trích xuất được và DOCX.",
+          "relevant_chunk_ids": [],
+          "relevant_total": 1,
+          "relevant_retrieved_ids": [
+            "sample.txt:pNone:c1"
+          ],
+          "relevant_ranks": [
+            5
+          ],
+          "first_relevant_rank": 5,
+          "top_score": 0.3597274248254159,
+          "retrieved_chunk_ids": [
+            "sample.txt:pNone:c0",
+            "sample.txt:pNone:c4",
+            "sample.txt:pNone:c7",
+            "sample.txt:pNone:c5",
+            "sample.txt:pNone:c1"
+          ],
+          "retrieved_scores": [
+            0.3597274248254159,
+            0.2960152006664437,
+            0.28359743407870236,
+            0.2218184636230398,
+            0.20978049847397498
+          ]
+        },
+        {
+          "id": "T10-OCR-CONDITION",
+          "category": "regulations",
+          "question": "PDF scan không có text extractable được xử lý như PDF thông thường không?",
+          "expected_anchor": "PDF scan hoặc ảnh chưa được OCR, vì vậy nội dung không có text extractable không được xử lý như tài liệu PDF thông thường.",
+          "relevant_chunk_ids": [],
+          "relevant_total": 1,
+          "relevant_retrieved_ids": [
+            "sample.txt:pNone:c1"
+          ],
+          "relevant_ranks": [
+            1
+          ],
+          "first_relevant_rank": 1,
+          "top_score": 0.7641701100479643,
+          "retrieved_chunk_ids": [
+            "sample.txt:pNone:c1",
+            "sample.txt:pNone:c3",
+            "sample.txt:pNone:c6",
+            "sample.txt:pNone:c4",
+            "sample.txt:pNone:c0"
+          ],
+          "retrieved_scores": [
+            0.7641701100479643,
+            0.3512609272795873,
+            0.3126227943047227,
+            0.24256311620396925,
+            0.24008026815493122
+          ]
+        },
+        {
+          "id": "T10-THRESHOLD-EXCEPTION",
+          "category": "regulations",
+          "question": "Threshold có bảo đảm không hallucination không?",
+          "expected_anchor": "Threshold là bộ lọc relevance ban đầu, không bảo đảm câu trả lời luôn chính xác hoặc loại bỏ hoàn toàn hallucination.",
+          "relevant_chunk_ids": [],
+          "relevant_total": 1,
+          "relevant_retrieved_ids": [
+            "sample.txt:pNone:c3"
+          ],
+          "relevant_ranks": [
+            2
+          ],
+          "first_relevant_rank": 2,
+          "top_score": 0.3026416089799875,
+          "retrieved_chunk_ids": [
+            "sample.txt:pNone:c6",
+            "sample.txt:pNone:c3",
+            "sample.txt:pNone:c2",
+            "sample.txt:pNone:c7",
+            "sample.txt:pNone:c5"
+          ],
+          "retrieved_scores": [
+            0.3026416089799875,
+            0.2754799833333429,
+            0.22928071985610105,
+            0.17331121911480907,
+            0.17325043524667136
+          ]
+        },
+        {
+          "id": "T10-NUMERIC-LIMIT",
+          "category": "numerical_values",
+          "question": "Top-K và min_score mặc định là bao nhiêu?",
+          "expected_anchor": "Giá trị mặc định của retrieval là Top-K bằng 5 và `min_score` bằng 0.5.",
+          "relevant_chunk_ids": [],
+          "relevant_total": 1,
+          "relevant_retrieved_ids": [],
+          "relevant_ranks": [],
+          "first_relevant_rank": null,
+          "top_score": 0.4256172255528289,
+          "retrieved_chunk_ids": [
+            "sample.txt:pNone:c4",
+            "sample.txt:pNone:c6",
+            "sample.txt:pNone:c2",
+            "sample.txt:pNone:c7",
+            "sample.txt:pNone:c5"
+          ],
+          "retrieved_scores": [
+            0.4256172255528289,
+            0.30585684428440824,
+            0.2719701074592963,
+            0.2450191531739091,
+            0.19713532727027405
+          ]
+        },
+        {
+          "id": "T10-FOLLOWUP-DIMENSION",
+          "category": "multi_step_reasoning",
+          "question": "Khi model hoặc dimension không tương thích thì làm gì?",
+          "expected_anchor": "Nếu Qdrant báo model hoặc dimension không tương thích, hãy dùng collection mới cho model đó thay vì trộn vector.",
+          "relevant_chunk_ids": [],
+          "relevant_total": 1,
+          "relevant_retrieved_ids": [
+            "sample.txt:pNone:c7"
+          ],
+          "relevant_ranks": [
+            1
+          ],
+          "first_relevant_rank": 1,
+          "top_score": 0.40900885223797545,
+          "retrieved_chunk_ids": [
+            "sample.txt:pNone:c7",
+            "sample.txt:pNone:c2",
+            "sample.txt:pNone:c0",
+            "sample.txt:pNone:c5",
+            "sample.txt:pNone:c4"
+          ],
+          "retrieved_scores": [
+            0.40900885223797545,
+            0.25314491023996655,
+            0.21828752924865813,
+            0.20899800880881741,
+            0.18708362046956328
+          ]
+        }
+      ],
+      "out_of_scope_results": [
+        {
+          "id": "T10-MISSING-SINGLE-ROOM",
+          "category": "out_of_scope",
+          "question": "Giá phòng đơn ký túc xá mỗi tháng là bao nhiêu?",
+          "decision": "REJECTED",
+          "top_score": 0.053400562870315166,
+          "retrieved_chunk_ids": [
+            "sample.txt:pNone:c4",
+            "sample.txt:pNone:c5",
+            "sample.txt:pNone:c3",
+            "sample.txt:pNone:c7",
+            "sample.txt:pNone:c2"
+          ],
+          "retrieved_scores": [
+            0.053400562870315166,
+            0.0028109250370343918,
+            -0.016534723497876873,
+            -0.02775786676165072,
+            -0.03429495967422924
+          ]
+        },
+        {
+          "id": "T10-MISSING-SCHOLARSHIP",
+          "category": "out_of_scope",
+          "question": "Học bổng Honors trả bao nhiêu phần trăm học phí?",
+          "decision": "REJECTED",
+          "top_score": 0.15557259153270547,
+          "retrieved_chunk_ids": [
+            "sample.txt:pNone:c3",
+            "sample.txt:pNone:c6",
+            "sample.txt:pNone:c4",
+            "sample.txt:pNone:c1",
+            "sample.txt:pNone:c2"
+          ],
+          "retrieved_scores": [
+            0.15557259153270547,
+            0.1306672733377121,
+            0.1229011983102489,
+            0.06269704456767218,
+            0.04997360524163012
+          ]
+        }
+      ],
+      "run_configuration": {
+        "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "embedding_dimension": 384,
+        "collection": "rag_evaluation_v2_task10-v1-20261205-minilm_sentence_transformers_paraphrase_multilingual_minilm_l12_v2",
+        "storage_path": "results\\qdrant_evaluation\\task10-v1-20261205-minilm\\sentence_transformers_paraphrase_multilingual_minilm_l12_v2",
+        "data_path": "data",
+        "chunking": {
+          "strategy": "recursive",
+          "chunk_size": 700,
+          "chunk_overlap": 100
+        },
+        "chunking_integrity": {
+          "chunk_count": 8,
+          "chunks_with_section": 0,
+          "unavoidable_splits": 0,
+          "maximum_chunk_length": 660
+        },
+        "top_k": 5,
+        "min_score": 0.5
+      }
+    }
+  ]
+}

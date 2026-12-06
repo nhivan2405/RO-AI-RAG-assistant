@@ -11,6 +11,7 @@ from qdrant_client import models
 from src.auth.service import create_authentication_service
 from src.config import load_config
 from src.indexing.service import DocumentIndexService
+from src.retrieval.bm25 import BM25Index
 from src.storage.document_service import create_document_storage
 from src.vectordb.vector_store import PersistentVectorStore
 
@@ -91,9 +92,12 @@ class DocumentIndexingTest(unittest.TestCase):
         self.assertEqual(payloads[0]["filename"], "guide.txt")
         self.assertIn("chunk_index", payloads[0])
         self.assertIn("text", payloads[0])
+        lexical = BM25Index(self.directory.name)
+        self.assertTrue(lexical.complete(self.user.id, {document.id: (document.sha256, result.document.index_chunk_count)}))
 
         self.assertTrue(self.index_service.delete_document(document.id, self.user.id))
         self.assertEqual(self._document_payloads(document.id), [])
+        self.assertFalse(lexical.complete(self.user.id, {document.id: (document.sha256, result.document.index_chunk_count)}))
         self.assertEqual(
             self.storage_service.get_document(document.id, self.user.id).status.value,
             "deleted",

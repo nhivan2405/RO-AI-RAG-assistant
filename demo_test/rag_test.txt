@@ -1,0 +1,9 @@
+﻿Retrieval-Augmented Generation (RAG) combines information retrieval and text generation.
+
+Qdrant is a vector database used to store embeddings and retrieve relevant document chunks.
+
+MiniLM generates 384-dimensional embeddings.
+
+FastAPI provides backend APIs for the Ro AI learning assistant.
+
+SQLite stores user accounts and document metadata.

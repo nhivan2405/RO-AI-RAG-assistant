@@ -1,0 +1,21 @@
+# Khong dua du lieu, secret va cache vao build context
+.git
+.env
+.env.*
+!.env.example
+app_storage
+qdrant_storage
+qdrant_docker_metadata
+qdrant_cloud_metadata
+data
+results
+logs
+.cache
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+frontend/node_modules
+frontend/dist
+frontend/coverage
+frontend/.npm-cache
+demo_test

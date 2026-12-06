@@ -1,0 +1,640 @@
+{
+  "run_id": "task10_hybrid_20261205_004",
+  "source_run_id": "task10_dense_parity_20261205_001",
+  "chunk_count": 18,
+  "question_count": 12,
+  "settings": {
+    "top_k": 5,
+    "min_score": 0.5,
+    "strategy": "dense",
+    "rrf_k": 60,
+    "bm25_k1": 1.2,
+    "bm25_b": 0.75
+  },
+  "dense_metrics": {
+    "recall_at_5": 0.8636363636363636,
+    "precision_at_5": 0.3272727272727273,
+    "mrr": 0.753030303030303,
+    "ndcg_at_5": 0.7005472267101523,
+    "hit_at_5": 1.0
+  },
+  "hybrid_metrics": {
+    "recall_at_5": 0.9393939393939394,
+    "precision_at_5": 0.36363636363636365,
+    "mrr": 0.9545454545454546,
+    "ndcg_at_5": 0.8858838248189148,
+    "hit_at_5": 1.0
+  },
+  "dense_out_of_scope": [
+    {
+      "id": "T10-MISSING-SINGLE-ROOM",
+      "category": "out_of_scope",
+      "question": "What is the monthly price of a single-student dormitory room?",
+      "decision": "ACCEPTED",
+      "top_score": 0.5541819222010231,
+      "retrieved_chunk_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1"
+      ],
+      "retrieved_scores": [
+        0.5541819222010231,
+        0.5499722220339668,
+        0.40731574747466487,
+        0.3843370729654208,
+        0.3205877868511219
+      ]
+    }
+  ],
+  "hybrid_out_of_scope": [
+    {
+      "id": "T10-MISSING-SINGLE-ROOM",
+      "category": "out_of_scope",
+      "question": "What is the monthly price of a single-student dormitory room?",
+      "decision": "ACCEPTED",
+      "top_score": 0.9919354838709679,
+      "retrieved_chunk_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4"
+      ],
+      "retrieved_scores": [
+        0.9919354838709679,
+        0.9760624679979518,
+        0.5,
+        0.4841269841269841,
+        0.4765625
+      ]
+    }
+  ],
+  "per_query": [
+    {
+      "id": "T10-DIRECT-LIBRARY",
+      "dense_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9"
+      ],
+      "hybrid_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2"
+      ],
+      "dense_coverage": {
+        "raw": {
+          "covered": 1,
+          "total": 1
+        },
+        "threshold": {
+          "covered": 0,
+          "total": 1
+        },
+        "context": {
+          "covered": 0,
+          "total": 1
+        }
+      },
+      "hybrid_coverage": {
+        "raw": {
+          "covered": 1,
+          "total": 1
+        },
+        "threshold": {
+          "covered": 1,
+          "total": 1
+        },
+        "context": {
+          "covered": 1,
+          "total": 1
+        }
+      },
+      "dense_accepted": false,
+      "hybrid_accepted": true
+    },
+    {
+      "id": "T10-CONDITION-OVERLOAD",
+      "dense_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1"
+      ],
+      "hybrid_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4"
+      ],
+      "dense_coverage": {
+        "raw": {
+          "covered": 2,
+          "total": 3
+        },
+        "threshold": {
+          "covered": 2,
+          "total": 3
+        },
+        "context": {
+          "covered": 2,
+          "total": 3
+        }
+      },
+      "hybrid_coverage": {
+        "raw": {
+          "covered": 3,
+          "total": 3
+        },
+        "threshold": {
+          "covered": 2,
+          "total": 3
+        },
+        "context": {
+          "covered": 2,
+          "total": 3
+        }
+      },
+      "dense_accepted": true,
+      "hybrid_accepted": true
+    },
+    {
+      "id": "T10-STANDARD-HONORS",
+      "dense_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4"
+      ],
+      "hybrid_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7"
+      ],
+      "dense_coverage": {
+        "raw": {
+          "covered": 3,
+          "total": 3
+        },
+        "threshold": {
+          "covered": 0,
+          "total": 3
+        },
+        "context": {
+          "covered": 0,
+          "total": 3
+        }
+      },
+      "hybrid_coverage": {
+        "raw": {
+          "covered": 3,
+          "total": 3
+        },
+        "threshold": {
+          "covered": 3,
+          "total": 3
+        },
+        "context": {
+          "covered": 3,
+          "total": 3
+        }
+      },
+      "dense_accepted": true,
+      "hybrid_accepted": true
+    },
+    {
+      "id": "T10-SCHOLARSHIP-ELIGIBILITY",
+      "dense_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4"
+      ],
+      "hybrid_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6"
+      ],
+      "dense_coverage": {
+        "raw": {
+          "covered": 2,
+          "total": 3
+        },
+        "threshold": {
+          "covered": 0,
+          "total": 3
+        },
+        "context": {
+          "covered": 0,
+          "total": 3
+        }
+      },
+      "hybrid_coverage": {
+        "raw": {
+          "covered": 3,
+          "total": 3
+        },
+        "threshold": {
+          "covered": 2,
+          "total": 3
+        },
+        "context": {
+          "covered": 2,
+          "total": 3
+        }
+      },
+      "dense_accepted": true,
+      "hybrid_accepted": true
+    },
+    {
+      "id": "T10-TUITION-CALCULATION",
+      "dense_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1"
+      ],
+      "hybrid_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7"
+      ],
+      "dense_coverage": {
+        "raw": {
+          "covered": 3,
+          "total": 3
+        },
+        "threshold": {
+          "covered": 1,
+          "total": 3
+        },
+        "context": {
+          "covered": 1,
+          "total": 3
+        }
+      },
+      "hybrid_coverage": {
+        "raw": {
+          "covered": 2,
+          "total": 3
+        },
+        "threshold": {
+          "covered": 2,
+          "total": 3
+        },
+        "context": {
+          "covered": 2,
+          "total": 3
+        }
+      },
+      "dense_accepted": true,
+      "hybrid_accepted": true
+    },
+    {
+      "id": "T10-ONE-SCHOLARSHIP",
+      "dense_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5"
+      ],
+      "hybrid_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6"
+      ],
+      "dense_coverage": {
+        "raw": {
+          "covered": 1,
+          "total": 1
+        },
+        "threshold": {
+          "covered": 0,
+          "total": 1
+        },
+        "context": {
+          "covered": 0,
+          "total": 1
+        }
+      },
+      "hybrid_coverage": {
+        "raw": {
+          "covered": 1,
+          "total": 1
+        },
+        "threshold": {
+          "covered": 1,
+          "total": 1
+        },
+        "context": {
+          "covered": 1,
+          "total": 1
+        }
+      },
+      "dense_accepted": false,
+      "hybrid_accepted": true
+    },
+    {
+      "id": "T10-EXAM-AMENDMENT",
+      "dense_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9"
+      ],
+      "hybrid_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c0"
+      ],
+      "dense_coverage": {
+        "raw": {
+          "covered": 2,
+          "total": 3
+        },
+        "threshold": {
+          "covered": 1,
+          "total": 3
+        },
+        "context": {
+          "covered": 1,
+          "total": 3
+        }
+      },
+      "hybrid_coverage": {
+        "raw": {
+          "covered": 3,
+          "total": 3
+        },
+        "threshold": {
+          "covered": 2,
+          "total": 3
+        },
+        "context": {
+          "covered": 2,
+          "total": 3
+        }
+      },
+      "dense_accepted": true,
+      "hybrid_accepted": true
+    },
+    {
+      "id": "T10-LIBRARY-FINE-2027",
+      "dense_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5"
+      ],
+      "hybrid_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6"
+      ],
+      "dense_coverage": {
+        "raw": {
+          "covered": 2,
+          "total": 3
+        },
+        "threshold": {
+          "covered": 2,
+          "total": 3
+        },
+        "context": {
+          "covered": 2,
+          "total": 3
+        }
+      },
+      "hybrid_coverage": {
+        "raw": {
+          "covered": 2,
+          "total": 3
+        },
+        "threshold": {
+          "covered": 2,
+          "total": 3
+        },
+        "context": {
+          "covered": 2,
+          "total": 3
+        }
+      },
+      "dense_accepted": true,
+      "hybrid_accepted": true
+    },
+    {
+      "id": "T10-HONORS-INSTALLMENT",
+      "dense_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c0",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4"
+      ],
+      "hybrid_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c0",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5"
+      ],
+      "dense_coverage": {
+        "raw": {
+          "covered": 3,
+          "total": 3
+        },
+        "threshold": {
+          "covered": 1,
+          "total": 3
+        },
+        "context": {
+          "covered": 1,
+          "total": 3
+        }
+      },
+      "hybrid_coverage": {
+        "raw": {
+          "covered": 3,
+          "total": 3
+        },
+        "threshold": {
+          "covered": 3,
+          "total": 3
+        },
+        "context": {
+          "covered": 3,
+          "total": 3
+        }
+      },
+      "dense_accepted": true,
+      "hybrid_accepted": true
+    },
+    {
+      "id": "T10-LIBRARY-STANDARD",
+      "dense_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1"
+      ],
+      "hybrid_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6"
+      ],
+      "dense_coverage": {
+        "raw": {
+          "covered": 1,
+          "total": 1
+        },
+        "threshold": {
+          "covered": 1,
+          "total": 1
+        },
+        "context": {
+          "covered": 1,
+          "total": 1
+        }
+      },
+      "hybrid_coverage": {
+        "raw": {
+          "covered": 1,
+          "total": 1
+        },
+        "threshold": {
+          "covered": 1,
+          "total": 1
+        },
+        "context": {
+          "covered": 1,
+          "total": 1
+        }
+      },
+      "dense_accepted": true,
+      "hybrid_accepted": true
+    },
+    {
+      "id": "T10-SEMANTIC-SUNDAY",
+      "dense_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2"
+      ],
+      "hybrid_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c0"
+      ],
+      "dense_coverage": {
+        "raw": {
+          "covered": 1,
+          "total": 1
+        },
+        "threshold": {
+          "covered": 0,
+          "total": 1
+        },
+        "context": {
+          "covered": 0,
+          "total": 1
+        }
+      },
+      "hybrid_coverage": {
+        "raw": {
+          "covered": 1,
+          "total": 1
+        },
+        "threshold": {
+          "covered": 1,
+          "total": 1
+        },
+        "context": {
+          "covered": 1,
+          "total": 1
+        }
+      },
+      "dense_accepted": false,
+      "hybrid_accepted": true
+    },
+    {
+      "id": "T10-MISSING-SINGLE-ROOM",
+      "dense_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1"
+      ],
+      "hybrid_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4"
+      ],
+      "dense_coverage": {
+        "raw": {
+          "covered": 2,
+          "total": 2
+        },
+        "threshold": {
+          "covered": 2,
+          "total": 2
+        },
+        "context": {
+          "covered": 2,
+          "total": 2
+        }
+      },
+      "hybrid_coverage": {
+        "raw": {
+          "covered": 2,
+          "total": 2
+        },
+        "threshold": {
+          "covered": 2,
+          "total": 2
+        },
+        "context": {
+          "covered": 2,
+          "total": 2
+        }
+      },
+      "dense_accepted": true,
+      "hybrid_accepted": true
+    }
+  ]
+}

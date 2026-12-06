@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "scripts": {
+    "backend": "\"C:\\Users\\Lenovo\\anaconda3\\envs\\ro-ai-rag\\python.exe\" -m uvicorn src.api.app:create_app --factory --host 127.0.0.1 --port 8000"
+  }
+}

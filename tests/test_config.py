@@ -23,6 +23,34 @@ class ConfigTest(unittest.TestCase):
         self.assertEqual(config["vectordb"]["backend"], "local")
         self.assertEqual(config["logging"]["level"], "INFO")
         self.assertEqual(config["logging"]["file"], "logs/app.log")
+        self.assertEqual(config["prompts"]["summary_max_gemini_calls"], 24)
+        self.assertEqual(config["prompts"]["summary_max_processing_seconds"], 120)
+        self.assertEqual(config["prompts"]["summary_max_context_chars"], 40000)
+        self.assertEqual(config["llm"]["temperature"], 0.0)
+
+    def test_rejects_invalid_claim_validation_mode(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "config.yaml"
+            path.write_text("llm:\n  claim_validation_mode: disabled\n", encoding="utf-8")
+
+            with self.assertRaisesRegex(ValueError, "claim_validation_mode"):
+                load_config(path)
+
+    def test_rejects_temperature_outside_supported_range(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "config.yaml"
+            path.write_text("llm:\n  temperature: 2.1\n", encoding="utf-8")
+
+            with self.assertRaisesRegex(ValueError, "llm.temperature"):
+                load_config(path)
+
+    def test_rejects_non_positive_summary_resource_limits(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "config.yaml"
+            path.write_text("prompts:\n  summary_max_context_chars: 0\n", encoding="utf-8")
+
+            with self.assertRaisesRegex(ValueError, "summary_max_context_chars"):
+                load_config(path)
 
     def test_rejects_invalid_overlap(self):
         with tempfile.TemporaryDirectory() as directory:

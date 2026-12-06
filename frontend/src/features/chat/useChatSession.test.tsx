@@ -25,4 +25,18 @@ describe('chat send controller', () => {
     });
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
+  it('aborts the pending API request when the chat view is unmounted', async () => {
+    let requestSignal!: AbortSignal;
+    const fetchMock = vi.fn((_input: RequestInfo | URL, init?: RequestInit) => new Promise<Response>((_resolve, reject) => {
+      requestSignal = init?.signal as AbortSignal;
+      requestSignal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')));
+    }));
+    vi.stubGlobal('fetch', fetchMock);
+    const { result, unmount } = renderHook(() => useChatSession(), { wrapper: MemoryRouter });
+    let pending!: Promise<boolean>;
+    act(() => { pending = result.current.send('Question', ['d1']); });
+    expect(result.current.sending).toBe(true);
+    await act(async () => { unmount(); await pending; });
+    expect(requestSignal.aborted).toBe(true);
+  });
 });

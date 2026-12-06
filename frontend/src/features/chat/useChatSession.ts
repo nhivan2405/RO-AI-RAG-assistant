@@ -10,6 +10,7 @@ export function useChatSession(conversationId?: string, newConversationPath = '/
   const { refresh } = useConversations();
   const navigate = useNavigate();
   const sendingRef = useRef(false);
+  const requestRef = useRef<AbortController | null>(null);
   const routeRef = useRef(conversationId);
   routeRef.current = conversationId;
   const [messages, setMessages] = useState<Message[]>([]);
@@ -30,11 +31,15 @@ export function useChatSession(conversationId?: string, newConversationPath = '/
     return () => { active = false; };
   }, [conversationId, token]);
 
+  useEffect(() => () => { requestRef.current?.abort(); requestRef.current = null; }, [conversationId, token]);
+
   const send = useCallback(async (question: string, documentIds: string[], learningIntent?: 'qa' | 'summary' | 'explanation' | 'quiz'): Promise<boolean> => {
     if (!token || sendingRef.current || !question.trim()) return false;
+    const controller = new AbortController();
+    requestRef.current = controller;
     sendingRef.current = true; setSending(true); setError(''); setLastSuccess(false);
     try {
-      const result = await conversationService.send(token, { question: question.trim(), document_ids: documentIds, ...(learningIntent ? { learning_intent: learningIntent } : {}), ...(conversationId ? { conversation_id: conversationId } : {}) });
+      const result = await conversationService.send(token, { question: question.trim(), document_ids: documentIds, ...(learningIntent ? { learning_intent: learningIntent } : {}), ...(conversationId ? { conversation_id: conversationId } : {}) }, controller.signal);
       sessionStorage.setItem(`ro-ai-conversation-documents:${user?.id ?? 'session'}:${result.conversation.id}`, JSON.stringify(documentIds));
       if (routeRef.current === conversationId) setMessages(current => [...current, result.user_message, result.assistant_message]);
       setLastSuccess(true);
@@ -42,9 +47,10 @@ export function useChatSession(conversationId?: string, newConversationPath = '/
       if (!conversationId && routeRef.current === conversationId) navigate(`${newConversationPath}${result.conversation.id}`, { replace: true });
       return true;
     } catch (cause) {
+      if (controller.signal.aborted) return false;
       setError(cause instanceof Error ? cause.message : 'Không thể gửi câu hỏi. Vui lòng thử lại.');
       return false;
-    } finally { sendingRef.current = false; setSending(false); }
+    } finally { if (requestRef.current === controller) requestRef.current = null; sendingRef.current = false; setSending(false); }
   }, [token, user?.id, conversationId, newConversationPath, navigate, refresh]);
 
   return { messages, loading, sending, error, lastSuccess, send };

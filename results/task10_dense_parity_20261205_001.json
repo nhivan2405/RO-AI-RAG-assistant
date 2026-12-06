@@ -1,0 +1,2707 @@
+{
+  "run_id": "task10_dense_parity_20261205_001",
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "chunk_count": 18,
+  "source_sha256": {
+    "KB-A_Lumen-Institute-Student-Handbook.md": "e8861b48642ee15430bf091fd6577bfc8d790146a3e7ad684cb6d53824858ae6",
+    "sample.txt": "74194b117acf0248c564c0308ea76e0506565187dde50f8978685ceb9c15ef7e"
+  },
+  "questions": "tests\\task10\\v1\\retrieval_questions.json",
+  "top_k": 5,
+  "min_score": 0.5,
+  "original_metrics": {
+    "recall_at_5": 0.8636363636363636,
+    "precision_at_5": 0.3272727272727273,
+    "mrr": 0.753030303030303,
+    "ndcg_at_5": 0.7005472267101523,
+    "hit_at_5": 1.0
+  },
+  "refactored_metrics": {
+    "recall_at_5": 0.8636363636363636,
+    "precision_at_5": 0.3272727272727273,
+    "mrr": 0.753030303030303,
+    "ndcg_at_5": 0.7005472267101523,
+    "hit_at_5": 1.0
+  },
+  "metric_differences": {
+    "recall_at_5": 0.0,
+    "precision_at_5": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_5": 0.0,
+    "hit_at_5": 0.0
+  },
+  "comparison": [
+    {
+      "id": "T10-DIRECT-LIBRARY",
+      "original": {
+        "hits": [
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "score": 0.47276836577699743,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "54134613965874d1ca4a46970ed5d5a73d0fbc7bf1705598f76dbf40536cda62",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 3
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "score": 0.38676948772145886,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "1fb2464518a12392845e9d05ef0b5d70bfe2d7bf40777bca1e03ac179c506dc2",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 4
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+            "score": 0.3529965133720143,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "06e35d07866a523f19113718328cbb25e8a0ee1ccbb7e1fba2208ab1ffa38003",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 2
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "score": 0.30804483450575293,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "eb048bd5a170115a71423909d5391bf9ab7731e45de1ca7f6e49034559d83a79",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 5
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+            "score": 0.3069207071092501,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "d3b6ab81edb974ec8ab41b6442c3097026edcddbd3feec924fd7db2b1c8d0f64",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 9
+            }
+          }
+        ],
+        "accepted": false,
+        "filtered_chunk_ids": [],
+        "citations": []
+      },
+      "refactored": {
+        "hits": [
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "score": 0.47276836577699743,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "54134613965874d1ca4a46970ed5d5a73d0fbc7bf1705598f76dbf40536cda62",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 3
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "score": 0.38676948772145886,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "1fb2464518a12392845e9d05ef0b5d70bfe2d7bf40777bca1e03ac179c506dc2",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 4
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+            "score": 0.3529965133720143,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "06e35d07866a523f19113718328cbb25e8a0ee1ccbb7e1fba2208ab1ffa38003",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 2
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "score": 0.30804483450575293,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "eb048bd5a170115a71423909d5391bf9ab7731e45de1ca7f6e49034559d83a79",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 5
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+            "score": 0.3069207071092501,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "d3b6ab81edb974ec8ab41b6442c3097026edcddbd3feec924fd7db2b1c8d0f64",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 9
+            }
+          }
+        ],
+        "accepted": false,
+        "filtered_chunk_ids": [],
+        "citations": []
+      },
+      "score_differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_score_difference": 0.0,
+      "identical": true
+    },
+    {
+      "id": "T10-CONDITION-OVERLOAD",
+      "original": {
+        "hits": [
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "score": 0.6624798998711298,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "54134613965874d1ca4a46970ed5d5a73d0fbc7bf1705598f76dbf40536cda62",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 3
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "score": 0.6046083744216029,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "eb048bd5a170115a71423909d5391bf9ab7731e45de1ca7f6e49034559d83a79",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 5
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+            "score": 0.552952369091042,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "b8f77f4556fafc695aeb63fca813ef4032cd59ab45557e4b0e8b5d72ba971c55",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 7
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "score": 0.4791392298056122,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "1fb2464518a12392845e9d05ef0b5d70bfe2d7bf40777bca1e03ac179c506dc2",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 4
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+            "score": 0.4108119461494769,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "a745d06eea6ad45f88c3932d1a089b76d50bd5c4fa71451972ba8af337cbc1f0",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 1
+            }
+          }
+        ],
+        "accepted": true,
+        "filtered_chunk_ids": [
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7"
+        ],
+        "citations": [
+          {
+            "citation_id": 1,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          },
+          {
+            "citation_id": 2,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          },
+          {
+            "citation_id": 3,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          }
+        ]
+      },
+      "refactored": {
+        "hits": [
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "score": 0.6624798998711298,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "54134613965874d1ca4a46970ed5d5a73d0fbc7bf1705598f76dbf40536cda62",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 3
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "score": 0.6046083744216029,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "eb048bd5a170115a71423909d5391bf9ab7731e45de1ca7f6e49034559d83a79",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 5
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+            "score": 0.552952369091042,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "b8f77f4556fafc695aeb63fca813ef4032cd59ab45557e4b0e8b5d72ba971c55",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 7
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "score": 0.4791392298056122,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "1fb2464518a12392845e9d05ef0b5d70bfe2d7bf40777bca1e03ac179c506dc2",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 4
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+            "score": 0.4108119461494769,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "a745d06eea6ad45f88c3932d1a089b76d50bd5c4fa71451972ba8af337cbc1f0",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 1
+            }
+          }
+        ],
+        "accepted": true,
+        "filtered_chunk_ids": [
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7"
+        ],
+        "citations": [
+          {
+            "citation_id": 1,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          },
+          {
+            "citation_id": 2,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          },
+          {
+            "citation_id": 3,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          }
+        ]
+      },
+      "score_differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_score_difference": 0.0,
+      "identical": true
+    },
+    {
+      "id": "T10-STANDARD-HONORS",
+      "original": {
+        "hits": [
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "score": 0.6631207036426603,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "54134613965874d1ca4a46970ed5d5a73d0fbc7bf1705598f76dbf40536cda62",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 3
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+            "score": 0.5714024732320166,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "b8f77f4556fafc695aeb63fca813ef4032cd59ab45557e4b0e8b5d72ba971c55",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 7
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+            "score": 0.4759864756810336,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "d3b6ab81edb974ec8ab41b6442c3097026edcddbd3feec924fd7db2b1c8d0f64",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 9
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+            "score": 0.46766135377612483,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "a745d06eea6ad45f88c3932d1a089b76d50bd5c4fa71451972ba8af337cbc1f0",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 1
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "score": 0.44399438605244823,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "1fb2464518a12392845e9d05ef0b5d70bfe2d7bf40777bca1e03ac179c506dc2",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 4
+            }
+          }
+        ],
+        "accepted": true,
+        "filtered_chunk_ids": [
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7"
+        ],
+        "citations": [
+          {
+            "citation_id": 1,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          },
+          {
+            "citation_id": 2,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          }
+        ]
+      },
+      "refactored": {
+        "hits": [
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "score": 0.6631207036426603,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "54134613965874d1ca4a46970ed5d5a73d0fbc7bf1705598f76dbf40536cda62",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 3
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+            "score": 0.5714024732320166,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "b8f77f4556fafc695aeb63fca813ef4032cd59ab45557e4b0e8b5d72ba971c55",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 7
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+            "score": 0.4759864756810336,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "d3b6ab81edb974ec8ab41b6442c3097026edcddbd3feec924fd7db2b1c8d0f64",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 9
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+            "score": 0.46766135377612483,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "a745d06eea6ad45f88c3932d1a089b76d50bd5c4fa71451972ba8af337cbc1f0",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 1
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "score": 0.44399438605244823,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "1fb2464518a12392845e9d05ef0b5d70bfe2d7bf40777bca1e03ac179c506dc2",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 4
+            }
+          }
+        ],
+        "accepted": true,
+        "filtered_chunk_ids": [
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7"
+        ],
+        "citations": [
+          {
+            "citation_id": 1,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          },
+          {
+            "citation_id": 2,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          }
+        ]
+      },
+      "score_differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_score_difference": 0.0,
+      "identical": true
+    },
+    {
+      "id": "T10-SCHOLARSHIP-ELIGIBILITY",
+      "original": {
+        "hits": [
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+            "score": 0.5007106412044846,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "b8f77f4556fafc695aeb63fca813ef4032cd59ab45557e4b0e8b5d72ba971c55",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 7
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "score": 0.49098110876910517,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "54134613965874d1ca4a46970ed5d5a73d0fbc7bf1705598f76dbf40536cda62",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 3
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "score": 0.46548748625435943,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "eb048bd5a170115a71423909d5391bf9ab7731e45de1ca7f6e49034559d83a79",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 5
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+            "score": 0.40116518784547994,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "d3b6ab81edb974ec8ab41b6442c3097026edcddbd3feec924fd7db2b1c8d0f64",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 9
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "score": 0.39729431830124,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "1fb2464518a12392845e9d05ef0b5d70bfe2d7bf40777bca1e03ac179c506dc2",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 4
+            }
+          }
+        ],
+        "accepted": true,
+        "filtered_chunk_ids": [
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7"
+        ],
+        "citations": [
+          {
+            "citation_id": 1,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          }
+        ]
+      },
+      "refactored": {
+        "hits": [
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+            "score": 0.5007106412044846,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "b8f77f4556fafc695aeb63fca813ef4032cd59ab45557e4b0e8b5d72ba971c55",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 7
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "score": 0.49098110876910517,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "54134613965874d1ca4a46970ed5d5a73d0fbc7bf1705598f76dbf40536cda62",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 3
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "score": 0.46548748625435943,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "eb048bd5a170115a71423909d5391bf9ab7731e45de1ca7f6e49034559d83a79",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 5
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+            "score": 0.40116518784547994,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "d3b6ab81edb974ec8ab41b6442c3097026edcddbd3feec924fd7db2b1c8d0f64",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 9
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "score": 0.39729431830124,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "1fb2464518a12392845e9d05ef0b5d70bfe2d7bf40777bca1e03ac179c506dc2",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 4
+            }
+          }
+        ],
+        "accepted": true,
+        "filtered_chunk_ids": [
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7"
+        ],
+        "citations": [
+          {
+            "citation_id": 1,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          }
+        ]
+      },
+      "score_differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_score_difference": 0.0,
+      "identical": true
+    },
+    {
+      "id": "T10-TUITION-CALCULATION",
+      "original": {
+        "hits": [
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "score": 0.6849607858338365,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "eb048bd5a170115a71423909d5391bf9ab7731e45de1ca7f6e49034559d83a79",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 5
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+            "score": 0.48443825816311786,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "b8f77f4556fafc695aeb63fca813ef4032cd59ab45557e4b0e8b5d72ba971c55",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 7
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "score": 0.4343328237538099,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "54134613965874d1ca4a46970ed5d5a73d0fbc7bf1705598f76dbf40536cda62",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 3
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "score": 0.4288426417532176,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "1fb2464518a12392845e9d05ef0b5d70bfe2d7bf40777bca1e03ac179c506dc2",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 4
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+            "score": 0.37373935630938926,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "a745d06eea6ad45f88c3932d1a089b76d50bd5c4fa71451972ba8af337cbc1f0",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 1
+            }
+          }
+        ],
+        "accepted": true,
+        "filtered_chunk_ids": [
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5"
+        ],
+        "citations": [
+          {
+            "citation_id": 1,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          }
+        ]
+      },
+      "refactored": {
+        "hits": [
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "score": 0.6849607858338365,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "eb048bd5a170115a71423909d5391bf9ab7731e45de1ca7f6e49034559d83a79",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 5
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+            "score": 0.48443825816311786,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "b8f77f4556fafc695aeb63fca813ef4032cd59ab45557e4b0e8b5d72ba971c55",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 7
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "score": 0.4343328237538099,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "54134613965874d1ca4a46970ed5d5a73d0fbc7bf1705598f76dbf40536cda62",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 3
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "score": 0.4288426417532176,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "1fb2464518a12392845e9d05ef0b5d70bfe2d7bf40777bca1e03ac179c506dc2",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 4
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+            "score": 0.37373935630938926,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "a745d06eea6ad45f88c3932d1a089b76d50bd5c4fa71451972ba8af337cbc1f0",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 1
+            }
+          }
+        ],
+        "accepted": true,
+        "filtered_chunk_ids": [
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5"
+        ],
+        "citations": [
+          {
+            "citation_id": 1,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          }
+        ]
+      },
+      "score_differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_score_difference": 0.0,
+      "identical": true
+    },
+    {
+      "id": "T10-ONE-SCHOLARSHIP",
+      "original": {
+        "hits": [
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+            "score": 0.4805649580879866,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "b8f77f4556fafc695aeb63fca813ef4032cd59ab45557e4b0e8b5d72ba971c55",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 7
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+            "score": 0.3913527329365576,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "a745d06eea6ad45f88c3932d1a089b76d50bd5c4fa71451972ba8af337cbc1f0",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 1
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "score": 0.3825799371966563,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "1fb2464518a12392845e9d05ef0b5d70bfe2d7bf40777bca1e03ac179c506dc2",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 4
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "score": 0.359839681378578,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "54134613965874d1ca4a46970ed5d5a73d0fbc7bf1705598f76dbf40536cda62",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 3
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "score": 0.3574278045034113,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "eb048bd5a170115a71423909d5391bf9ab7731e45de1ca7f6e49034559d83a79",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 5
+            }
+          }
+        ],
+        "accepted": false,
+        "filtered_chunk_ids": [],
+        "citations": []
+      },
+      "refactored": {
+        "hits": [
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+            "score": 0.4805649580879866,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c7",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "b8f77f4556fafc695aeb63fca813ef4032cd59ab45557e4b0e8b5d72ba971c55",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 7
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+            "score": 0.3913527329365576,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "a745d06eea6ad45f88c3932d1a089b76d50bd5c4fa71451972ba8af337cbc1f0",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 1
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "score": 0.3825799371966563,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "1fb2464518a12392845e9d05ef0b5d70bfe2d7bf40777bca1e03ac179c506dc2",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 4
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "score": 0.359839681378578,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "54134613965874d1ca4a46970ed5d5a73d0fbc7bf1705598f76dbf40536cda62",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 3
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "score": 0.3574278045034113,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "eb048bd5a170115a71423909d5391bf9ab7731e45de1ca7f6e49034559d83a79",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 5
+            }
+          }
+        ],
+        "accepted": false,
+        "filtered_chunk_ids": [],
+        "citations": []
+      },
+      "score_differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_score_difference": 0.0,
+      "identical": true
+    },
+    {
+      "id": "T10-EXAM-AMENDMENT",
+      "original": {
+        "hits": [
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+            "score": 0.7307487128715541,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "825c556024d237bfa7831a6d4c631785863cad925ce49fda7ad1d2c13f9e892b",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 8
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+            "score": 0.42566482742706,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "06e35d07866a523f19113718328cbb25e8a0ee1ccbb7e1fba2208ab1ffa38003",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 2
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "score": 0.35499243855049023,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "eb048bd5a170115a71423909d5391bf9ab7731e45de1ca7f6e49034559d83a79",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 5
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "score": 0.24944107674977634,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "1fb2464518a12392845e9d05ef0b5d70bfe2d7bf40777bca1e03ac179c506dc2",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 4
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+            "score": 0.2397151435995654,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "d3b6ab81edb974ec8ab41b6442c3097026edcddbd3feec924fd7db2b1c8d0f64",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 9
+            }
+          }
+        ],
+        "accepted": true,
+        "filtered_chunk_ids": [
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8"
+        ],
+        "citations": [
+          {
+            "citation_id": 1,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          }
+        ]
+      },
+      "refactored": {
+        "hits": [
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+            "score": 0.7307487128715541,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "825c556024d237bfa7831a6d4c631785863cad925ce49fda7ad1d2c13f9e892b",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 8
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+            "score": 0.42566482742706,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "06e35d07866a523f19113718328cbb25e8a0ee1ccbb7e1fba2208ab1ffa38003",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 2
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "score": 0.35499243855049023,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "eb048bd5a170115a71423909d5391bf9ab7731e45de1ca7f6e49034559d83a79",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 5
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "score": 0.24944107674977634,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "1fb2464518a12392845e9d05ef0b5d70bfe2d7bf40777bca1e03ac179c506dc2",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 4
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+            "score": 0.2397151435995654,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "d3b6ab81edb974ec8ab41b6442c3097026edcddbd3feec924fd7db2b1c8d0f64",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 9
+            }
+          }
+        ],
+        "accepted": true,
+        "filtered_chunk_ids": [
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8"
+        ],
+        "citations": [
+          {
+            "citation_id": 1,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          }
+        ]
+      },
+      "score_differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_score_difference": 0.0,
+      "identical": true
+    },
+    {
+      "id": "T10-LIBRARY-FINE-2027",
+      "original": {
+        "hits": [
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "score": 0.5578592274078304,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "1fb2464518a12392845e9d05ef0b5d70bfe2d7bf40777bca1e03ac179c506dc2",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 4
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+            "score": 0.5347623202649351,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "825c556024d237bfa7831a6d4c631785863cad925ce49fda7ad1d2c13f9e892b",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 8
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+            "score": 0.45294610308257066,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "06e35d07866a523f19113718328cbb25e8a0ee1ccbb7e1fba2208ab1ffa38003",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 2
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "score": 0.40628354123308213,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "54134613965874d1ca4a46970ed5d5a73d0fbc7bf1705598f76dbf40536cda62",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 3
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "score": 0.3850200444172325,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "eb048bd5a170115a71423909d5391bf9ab7731e45de1ca7f6e49034559d83a79",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 5
+            }
+          }
+        ],
+        "accepted": true,
+        "filtered_chunk_ids": [
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8"
+        ],
+        "citations": [
+          {
+            "citation_id": 1,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          },
+          {
+            "citation_id": 2,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          }
+        ]
+      },
+      "refactored": {
+        "hits": [
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "score": 0.5578592274078304,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "1fb2464518a12392845e9d05ef0b5d70bfe2d7bf40777bca1e03ac179c506dc2",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 4
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+            "score": 0.5347623202649351,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "825c556024d237bfa7831a6d4c631785863cad925ce49fda7ad1d2c13f9e892b",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 8
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+            "score": 0.45294610308257066,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "06e35d07866a523f19113718328cbb25e8a0ee1ccbb7e1fba2208ab1ffa38003",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 2
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "score": 0.40628354123308213,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "54134613965874d1ca4a46970ed5d5a73d0fbc7bf1705598f76dbf40536cda62",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 3
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "score": 0.3850200444172325,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "eb048bd5a170115a71423909d5391bf9ab7731e45de1ca7f6e49034559d83a79",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 5
+            }
+          }
+        ],
+        "accepted": true,
+        "filtered_chunk_ids": [
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8"
+        ],
+        "citations": [
+          {
+            "citation_id": 1,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          },
+          {
+            "citation_id": 2,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          }
+        ]
+      },
+      "score_differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_score_difference": 0.0,
+      "identical": true
+    },
+    {
+      "id": "T10-HONORS-INSTALLMENT",
+      "original": {
+        "hits": [
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+            "score": 0.5832662883278048,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "06e35d07866a523f19113718328cbb25e8a0ee1ccbb7e1fba2208ab1ffa38003",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 2
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+            "score": 0.5423808935020522,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "d3b6ab81edb974ec8ab41b6442c3097026edcddbd3feec924fd7db2b1c8d0f64",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 9
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c0",
+            "score": 0.47543102280763216,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c0",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "dad5493280f2414f3110ec46903835732d7390ca27c2d1a052ab913ee42bedc4",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 0
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+            "score": 0.4675937597924634,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "825c556024d237bfa7831a6d4c631785863cad925ce49fda7ad1d2c13f9e892b",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 8
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "score": 0.41089731831555937,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "1fb2464518a12392845e9d05ef0b5d70bfe2d7bf40777bca1e03ac179c506dc2",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 4
+            }
+          }
+        ],
+        "accepted": true,
+        "filtered_chunk_ids": [
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9"
+        ],
+        "citations": [
+          {
+            "citation_id": 1,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          },
+          {
+            "citation_id": 2,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          }
+        ]
+      },
+      "refactored": {
+        "hits": [
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+            "score": 0.5832662883278048,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "06e35d07866a523f19113718328cbb25e8a0ee1ccbb7e1fba2208ab1ffa38003",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 2
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+            "score": 0.5423808935020522,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "d3b6ab81edb974ec8ab41b6442c3097026edcddbd3feec924fd7db2b1c8d0f64",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 9
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c0",
+            "score": 0.47543102280763216,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c0",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "dad5493280f2414f3110ec46903835732d7390ca27c2d1a052ab913ee42bedc4",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 0
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+            "score": 0.4675937597924634,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c8",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "825c556024d237bfa7831a6d4c631785863cad925ce49fda7ad1d2c13f9e892b",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 8
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "score": 0.41089731831555937,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "1fb2464518a12392845e9d05ef0b5d70bfe2d7bf40777bca1e03ac179c506dc2",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 4
+            }
+          }
+        ],
+        "accepted": true,
+        "filtered_chunk_ids": [
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9"
+        ],
+        "citations": [
+          {
+            "citation_id": 1,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          },
+          {
+            "citation_id": 2,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          }
+        ]
+      },
+      "score_differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_score_difference": 0.0,
+      "identical": true
+    },
+    {
+      "id": "T10-LIBRARY-STANDARD",
+      "original": {
+        "hits": [
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "score": 0.810203683841784,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "1fb2464518a12392845e9d05ef0b5d70bfe2d7bf40777bca1e03ac179c506dc2",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 4
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "score": 0.529108563899991,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "54134613965874d1ca4a46970ed5d5a73d0fbc7bf1705598f76dbf40536cda62",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 3
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+            "score": 0.4385378378969117,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "06e35d07866a523f19113718328cbb25e8a0ee1ccbb7e1fba2208ab1ffa38003",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 2
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "score": 0.4080488057207265,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "eb048bd5a170115a71423909d5391bf9ab7731e45de1ca7f6e49034559d83a79",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 5
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+            "score": 0.3942669802760875,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "a745d06eea6ad45f88c3932d1a089b76d50bd5c4fa71451972ba8af337cbc1f0",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 1
+            }
+          }
+        ],
+        "accepted": true,
+        "filtered_chunk_ids": [
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3"
+        ],
+        "citations": [
+          {
+            "citation_id": 1,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          },
+          {
+            "citation_id": 2,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          }
+        ]
+      },
+      "refactored": {
+        "hits": [
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "score": 0.810203683841784,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "1fb2464518a12392845e9d05ef0b5d70bfe2d7bf40777bca1e03ac179c506dc2",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 4
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "score": 0.529108563899991,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "54134613965874d1ca4a46970ed5d5a73d0fbc7bf1705598f76dbf40536cda62",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 3
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+            "score": 0.4385378378969117,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "06e35d07866a523f19113718328cbb25e8a0ee1ccbb7e1fba2208ab1ffa38003",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 2
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "score": 0.4080488057207265,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "eb048bd5a170115a71423909d5391bf9ab7731e45de1ca7f6e49034559d83a79",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 5
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+            "score": 0.3942669802760875,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "a745d06eea6ad45f88c3932d1a089b76d50bd5c4fa71451972ba8af337cbc1f0",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 1
+            }
+          }
+        ],
+        "accepted": true,
+        "filtered_chunk_ids": [
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3"
+        ],
+        "citations": [
+          {
+            "citation_id": 1,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          },
+          {
+            "citation_id": 2,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          }
+        ]
+      },
+      "score_differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_score_difference": 0.0,
+      "identical": true
+    },
+    {
+      "id": "T10-SEMANTIC-SUNDAY",
+      "original": {
+        "hits": [
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "score": 0.3988205235036063,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "1fb2464518a12392845e9d05ef0b5d70bfe2d7bf40777bca1e03ac179c506dc2",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 4
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "score": 0.37489688211935834,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "54134613965874d1ca4a46970ed5d5a73d0fbc7bf1705598f76dbf40536cda62",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 3
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "score": 0.366664537127657,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "eb048bd5a170115a71423909d5391bf9ab7731e45de1ca7f6e49034559d83a79",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 5
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6",
+            "score": 0.3585219771077086,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "451e221b6ceb91365343704ffa7493c52e49b4dc9cc372fbcd1b64a5b05e7684",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 6
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+            "score": 0.31089908141815853,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "06e35d07866a523f19113718328cbb25e8a0ee1ccbb7e1fba2208ab1ffa38003",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 2
+            }
+          }
+        ],
+        "accepted": false,
+        "filtered_chunk_ids": [],
+        "citations": []
+      },
+      "refactored": {
+        "hits": [
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "score": 0.3988205235036063,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "1fb2464518a12392845e9d05ef0b5d70bfe2d7bf40777bca1e03ac179c506dc2",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 4
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+            "score": 0.37489688211935834,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "54134613965874d1ca4a46970ed5d5a73d0fbc7bf1705598f76dbf40536cda62",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 3
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "score": 0.366664537127657,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "eb048bd5a170115a71423909d5391bf9ab7731e45de1ca7f6e49034559d83a79",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 5
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6",
+            "score": 0.3585219771077086,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "451e221b6ceb91365343704ffa7493c52e49b4dc9cc372fbcd1b64a5b05e7684",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 6
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+            "score": 0.31089908141815853,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "06e35d07866a523f19113718328cbb25e8a0ee1ccbb7e1fba2208ab1ffa38003",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 2
+            }
+          }
+        ],
+        "accepted": false,
+        "filtered_chunk_ids": [],
+        "citations": []
+      },
+      "score_differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_score_difference": 0.0,
+      "identical": true
+    },
+    {
+      "id": "T10-MISSING-SINGLE-ROOM",
+      "original": {
+        "hits": [
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+            "score": 0.5541819222010231,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "06e35d07866a523f19113718328cbb25e8a0ee1ccbb7e1fba2208ab1ffa38003",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 2
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6",
+            "score": 0.5499722220339668,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "451e221b6ceb91365343704ffa7493c52e49b4dc9cc372fbcd1b64a5b05e7684",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 6
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "score": 0.40731574747466487,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "eb048bd5a170115a71423909d5391bf9ab7731e45de1ca7f6e49034559d83a79",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 5
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "score": 0.3843370729654208,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "1fb2464518a12392845e9d05ef0b5d70bfe2d7bf40777bca1e03ac179c506dc2",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 4
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+            "score": 0.3205877868511219,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "a745d06eea6ad45f88c3932d1a089b76d50bd5c4fa71451972ba8af337cbc1f0",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 1
+            }
+          }
+        ],
+        "accepted": true,
+        "filtered_chunk_ids": [
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6"
+        ],
+        "citations": [
+          {
+            "citation_id": 1,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          },
+          {
+            "citation_id": 2,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          }
+        ]
+      },
+      "refactored": {
+        "hits": [
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+            "score": 0.5541819222010231,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "06e35d07866a523f19113718328cbb25e8a0ee1ccbb7e1fba2208ab1ffa38003",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 2
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6",
+            "score": 0.5499722220339668,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "451e221b6ceb91365343704ffa7493c52e49b4dc9cc372fbcd1b64a5b05e7684",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 6
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+            "score": 0.40731574747466487,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "eb048bd5a170115a71423909d5391bf9ab7731e45de1ca7f6e49034559d83a79",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 5
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+            "score": 0.3843370729654208,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "1fb2464518a12392845e9d05ef0b5d70bfe2d7bf40777bca1e03ac179c506dc2",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 4
+            }
+          },
+          {
+            "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+            "score": 0.3205877868511219,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "page": null,
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1",
+              "section": null,
+              "split_reason": null,
+              "content_hash": "a745d06eea6ad45f88c3932d1a089b76d50bd5c4fa71451972ba8af337cbc1f0",
+              "user_id": "task10-parity-owner",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_index": 1
+            }
+          }
+        ],
+        "accepted": true,
+        "filtered_chunk_ids": [
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+          "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6"
+        ],
+        "citations": [
+          {
+            "citation_id": 1,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          },
+          {
+            "citation_id": 2,
+            "metadata": {
+              "source": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "chunk_id": "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6",
+              "document_id": "KB-A_Lumen-Institute-Student-Handbook.md",
+              "filename": "KB-A_Lumen-Institute-Student-Handbook.md"
+            }
+          }
+        ]
+      },
+      "score_differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_score_difference": 0.0,
+      "identical": true
+    }
+  ],
+  "filter_probes": [
+    {
+      "user_id": "other-user",
+      "document_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md",
+        "sample.txt"
+      ],
+      "identical": true,
+      "chunk_ids": [],
+      "returned_document_ids": []
+    },
+    {
+      "user_id": "task10-parity-owner",
+      "document_ids": [
+        "not-selected"
+      ],
+      "identical": true,
+      "chunk_ids": [],
+      "returned_document_ids": []
+    },
+    {
+      "user_id": "task10-parity-owner",
+      "document_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md"
+      ],
+      "identical": true,
+      "chunk_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c3",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c9"
+      ],
+      "returned_document_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md"
+      ]
+    }
+  ],
+  "original_out_of_scope": [
+    {
+      "id": "T10-MISSING-SINGLE-ROOM",
+      "category": "out_of_scope",
+      "question": "What is the monthly price of a single-student dormitory room?",
+      "decision": "ACCEPTED",
+      "top_score": 0.5541819222010231,
+      "retrieved_chunk_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1"
+      ],
+      "retrieved_scores": [
+        0.5541819222010231,
+        0.5499722220339668,
+        0.40731574747466487,
+        0.3843370729654208,
+        0.3205877868511219
+      ]
+    }
+  ],
+  "refactored_out_of_scope": [
+    {
+      "id": "T10-MISSING-SINGLE-ROOM",
+      "category": "out_of_scope",
+      "question": "What is the monthly price of a single-student dormitory room?",
+      "decision": "ACCEPTED",
+      "top_score": 0.5541819222010231,
+      "retrieved_chunk_ids": [
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c2",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c6",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c5",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c4",
+        "KB-A_Lumen-Institute-Student-Handbook.md:pNone:c1"
+      ],
+      "retrieved_scores": [
+        0.5541819222010231,
+        0.5499722220339668,
+        0.40731574747466487,
+        0.3843370729654208,
+        0.3205877868511219
+      ]
+    }
+  ]
+}
