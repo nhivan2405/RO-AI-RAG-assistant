@@ -1,605 +1,235 @@
 <div align="center">
-  <img src="assets/fie-hcmute-logo.png" alt="Logo khoa FIE HCMUTE" width="150">
+  <img src="assets/fie-hcmute-logo.png" alt="Logo khoa FIE HCMUTE" width="145">
   <h1>Rô AI - Trợ lý tra cứu tài liệu học tập</h1>
-  <p>Ứng dụng hỏi đáp trên tài liệu cá nhân, có trích dẫn nguồn.</p>
+  <p>Ứng dụng hỏi đáp trên tài liệu do người dùng tải lên, có trích dẫn nguồn.</p>
 </div>
 
-1. Giới thiệu
-
-Rô AI là ứng dụng hỗ trợ sinh viên và giảng viên tra cứu thông tin từ tài liệu học tập cá nhân. Người dùng có thể tải tài liệu lên, đặt câu hỏi bằng ngôn ngữ tự nhiên và nhận câu trả lời dựa trên nội dung tài liệu, kèm trích dẫn để kiểm tra lại nguồn thông tin.
-
-Dự án ứng dụng Retrieval-Augmented Generation (RAG), kết hợp giữa truy xuất thông tin và mô hình ngôn ngữ lớn (LLM). Thay vì chỉ dựa vào kiến thức có sẵn của mô hình, Rô AI tìm kiếm những đoạn nội dung liên quan trong tài liệu trước khi tạo câu trả lời.
-
-Nếu tài liệu không cung cấp đủ bằng chứng, hệ thống có thể thông báo thiếu thông tin hoặc từ chối trả lời phần không được hỗ trợ.
-
-Mục tiêu của dự án:
-
-Giúp người học tra cứu tài liệu nhanh chóng và thuận tiện.
-
-Cung cấp câu trả lời có căn cứ từ tài liệu được tải lên.
-
-Hỗ trợ tóm tắt, giải thích nội dung và tạo câu hỏi trắc nghiệm.
-
-Hạn chế tình trạng trả lời sai lệch so với nguồn tài liệu.
-
-Rô AI hiện được phát triển và kiểm thử trong môi trường đồ án, chưa được thiết kế hoặc kiểm chứng như một dịch vụ công khai dành cho nhiều người dùng.
-
-2. Luồng hoạt động của hệ thống
-
-Rô AI sử dụng quy trình RAG gồm hai luồng chính: xử lý tài liệu và truy xuất thông tin để trả lời câu hỏi.
-
-2.1. Sơ đồ tổng quan
-
-flowchart TD
-    U[Người dùng tải tài liệu] --> A[FastAPI: xác thực và kiểm tra quyền]
-    A --> S[Lưu file gốc và metadata]
-    S --> I[Ingestion: trích xuất văn bản]
-    I --> C[Chunking: chia tài liệu thành đoạn]
-    C --> E[Embedding: tạo vector]
-    E --> Q[(Qdrant Local)]
-    C --> B[(BM25: chỉ mục từ khóa)]
-
-    QU[Người dùng đặt câu hỏi] --> R[ChatService: kiểm tra phạm vi tài liệu]
-    R --> D[Retrieval: Dense hoặc Hybrid]
-    Q --> D
-    B --> D
-    D --> X[Context Builder: chọn bằng chứng]
-    X --> G[Gemini: tạo câu trả lời]
-    G --> V[Validation: kiểm tra citation và dữ kiện]
-    V --> O[Trả lời kèm trích dẫn hoặc thông báo thiếu bằng chứng]
-
-2.2. Các bước xử lý
-
-Xác thực người dùng: Người dùng đăng ký hoặc đăng nhập. Backend lấy user_id từ phiên xác thực để quản lý quyền truy cập.
-
-Tiếp nhận tài liệu: File được lưu trữ cùng metadata. Upload và lập chỉ mục là hai thao tác riêng biệt.
-
-Xử lý tài liệu: Hệ thống trích xuất văn bản, chia thành các đoạn nhỏ (Chunking), tạo vector (Embedding) và xây dựng chỉ mục tìm kiếm.
-
-Truy xuất thông tin: Khi người dùng đặt câu hỏi, hệ thống tìm kiếm trong những tài liệu được chọn và thuộc tài khoản hiện tại.
-
-Xây dựng ngữ cảnh: Context Builder lựa chọn các đoạn liên quan, giữ metadata và ánh xạ citation với nguồn tương ứng.
-
-Sinh câu trả lời: Gemini tạo nội dung dựa trên ngữ cảnh được cung cấp.
-
-Kiểm tra và phản hồi: Validation kiểm tra ID trích dẫn và một số dữ kiện có thể xác định trước khi trả kết quả.
-
-3. Kiến trúc hệ thống
-
-Backend được tổ chức theo các module có trách nhiệm riêng biệt. ChatService đóng vai trò điều phối các thành phần trong quá trình xử lý câu hỏi.
-
-3.1. Các thành phần Backend
-
-Module
-
-Chức năng
-
-src/api/
-
-Khai báo API bằng FastAPI, schema và dependency.
-
-src/auth/
-
-Quản lý tài khoản, phiên đăng nhập và xác thực.
-
-src/chat/
-
-Điều phối hội thoại, xử lý intent, tóm tắt, giải thích, quiz và tính toán.
-
-src/ingestion/
-
-Đọc và trích xuất nội dung từ tài liệu.
-
-src/chunking/
-
-Chia tài liệu thành các đoạn văn bản.
-
-src/embeddings/
-
-Tạo vector bằng SentenceTransformers.
-
-src/indexing/
-
-Điều phối quy trình lập chỉ mục tài liệu.
-
-src/vectordb/
-
-Lưu trữ và truy vấn vector bằng Qdrant.
-
-src/retrieval/
-
-Thực hiện Dense Search, BM25, Hybrid Search và truy xuất nâng cao.
-
-src/prompts/
-
-Xây dựng ngữ cảnh và prompt cho mô hình ngôn ngữ.
-
-src/llm/
-
-Tích hợp Gemini, xử lý citation và kiểm tra claim.
-
-src/storage/
-
-Quản lý SQLite, metadata và file gốc.
-
-3.2. Frontend
-
-Frontend được xây dựng bằng React và TypeScript, tổ chức theo từng nhóm chức năng nhằm dễ bảo trì và mở rộng.
-
-Các nhóm chức năng chính:
-
-auth: Đăng ký và đăng nhập.
-
-chat: Giao diện hỏi đáp.
-
-documents: Quản lý tài liệu.
-
-conversations: Quản lý hội thoại.
-
-citations: Hiển thị nguồn trích dẫn.
-
-preferences: Quản lý tùy chọn người dùng.
-
-mascot: Thành phần trợ lý Rô AI.
-
-3.3. Cấu trúc thư mục
-
-RO-AI-RAG-assistant/
-│
-├── src/
-│   ├── api/
-│   ├── auth/
-│   ├── chat/
-│   ├── ingestion/
-│   ├── chunking/
-│   ├── embeddings/
-│   ├── indexing/
-│   ├── vectordb/
-│   ├── retrieval/
-│   ├── prompts/
-│   ├── llm/
-│   ├── storage/
-│   └── knowledge/
-│
-├── frontend/
-│   └── src/
-│       ├── app/
-│       ├── layouts/
-│       ├── pages/
-│       ├── shared/
-│       └── features/
-│
-├── tests/
-├── knowledge_base/
-├── docs/
-├── assets/
-│
-├── config.yaml
-├── environment.yml
-├── requirements.txt
-├── Dockerfile
-├── docker-compose.yml
-├── .env.example
-├── evaluate.py
-└── README.md
-
-4. Chức năng hiện có
-
-4.1. Quản lý tài khoản và tài liệu
-
-Đăng ký, đăng nhập và đăng xuất.
-
-Quản lý tài liệu và hội thoại theo tài khoản.
-
-Tải lên các định dạng TXT, MD, DOCX và PDF có thể trích xuất văn bản.
-
-Kiểm tra giới hạn file và phát hiện nội dung tài liệu trùng trong cùng tài khoản.
-
-Lưu trữ file gốc và metadata.
-
-Lập chỉ mục tài liệu theo yêu cầu.
-
-4.2. Tìm kiếm và truy xuất thông tin
-
-Dense Search: Tìm kiếm dựa trên độ tương đồng ngữ nghĩa của vector.
-
-BM25: Tìm kiếm và xếp hạng theo từ khóa.
-
-Hybrid Search: Kết hợp Dense Search và BM25 bằng Reciprocal Rank Fusion (RRF).
-
-Hỗ trợ mở rộng truy vấn trong một số trường hợp.
-
-Có cơ chế Dense Search dự phòng khi tài liệu chưa có chỉ mục BM25 đầy đủ.
-
-4.3. Hỏi đáp và hỗ trợ học tập
-
-Hỏi đáp dựa trên nội dung tài liệu đã chọn.
-
-Trả lời kèm trích dẫn nguồn.
-
-Tiếp tục hội thoại theo ngữ cảnh.
-
-Giải thích nội dung tài liệu.
-
-Tóm tắt tài liệu với giới hạn tài nguyên.
-
-Tạo câu hỏi trắc nghiệm (Quiz).
-
-Hỗ trợ tính toán số học an toàn và một số phép tính dựa trên dữ liệu trong tài liệu.
-
-4.4. Giao diện người dùng
-
-Hiển thị nội dung Markdown và citation.
-
-Hỗ trợ hiển thị các công thức phổ biến.
-
-Thể hiện trạng thái tạo câu trả lời.
-
-Cho phép hủy thao tác đang thực hiện.
-
-5. Công nghệ sử dụng
-
-Công nghệ
-
-Vai trò
-
-Python 3.11
-
-Ngôn ngữ phát triển Backend.
-
-FastAPI
-
-Xây dựng API và xử lý yêu cầu.
-
-Pydantic
-
-Kiểm tra và quản lý dữ liệu đầu vào, đầu ra.
-
-React
-
-Xây dựng giao diện người dùng.
-
-TypeScript
-
-Kiểm tra kiểu dữ liệu Frontend.
-
-Vite
-
-Công cụ phát triển và build Frontend.
-
-SentenceTransformers
-
-Tạo embedding cho văn bản.
-
-MiniLM
-
-Mô hình embedding mặc định.
-
-BGE-M3
-
-Mô hình embedding được hỗ trợ.
-
-Qdrant
-
-Lưu trữ và truy xuất vector.
-
-SQLite
-
-Lưu tài khoản, metadata, hội thoại và dữ liệu liên quan.
-
-LangChain Text Splitters
-
-Hỗ trợ chia văn bản thành các đoạn.
-
-Gemini API
-
-Sinh câu trả lời dựa trên ngữ cảnh truy xuất.
-
-Docker Compose
-
-Khởi chạy các thành phần ứng dụng.
-
-Nginx
-
-Chuyển tiếp request giữa Frontend và Backend.
-
-6. Hướng dẫn chạy bằng Docker Compose
-
-6.1. Yêu cầu môi trường
-
-Cần chuẩn bị:
-
-Windows 10/11.
-
-Docker Desktop đang chạy ở chế độ Linux Containers.
-
-Git.
-
-Gemini API Key.
-
-Hugging Face cache đã có mô hình embedding mặc định.
-
-6.2. Clone dự án
-
-Mở PowerShell và chạy:
-
+## 1. Giới thiệu dự án
+
+Rô AI hỗ trợ sinh viên và giảng viên tìm thông tin trong tài liệu học tập, quy định và hướng dẫn. Hệ thống tìm các đoạn liên quan trong tài liệu trước khi tạo câu trả lời. Cách làm này gọi là **RAG** (Retrieval-Augmented Generation, sinh câu trả lời có bổ sung ngữ cảnh truy xuất).
+
+Ứng dụng hiện hỗ trợ TXT, PDF có lớp văn bản, DOCX và Markdown. PDF scan chưa được OCR. Mỗi tài khoản có vùng tài liệu và hội thoại riêng.
+
+## 2. Chức năng hiện có
+
+- Đăng ký, đăng nhập, đăng xuất và quản lý hội thoại theo tài khoản.
+- Tải lên, lưu file gốc, kiểm tra trùng nội dung và lập chỉ mục theo yêu cầu.
+- Hỏi đáp trên tài liệu được chọn; câu trả lời có trích dẫn đến các đoạn nguồn.
+- Tìm kiếm Dense bằng embedding; tìm kiếm từ khóa BM25; kết hợp Dense và BM25 bằng RRF khi được cấu hình. Tài liệu chưa có snapshot BM25 đầy đủ có thể dùng Dense dự phòng.
+- Hỗ trợ một số câu hỏi tiếp nối, nhiều ý, phép tính an toàn, giải thích, tóm tắt có giới hạn tài nguyên và tạo quiz.
+- Giao diện React hiển thị Markdown, mã, công thức phổ biến, nguồn trích dẫn, trạng thái chờ và hủy yêu cầu.
+
+Neural reranking, OCR tài liệu scan và triển khai Qdrant Cloud cho API ứng dụng chưa được xác nhận là chức năng hoàn chỉnh.
+
+## 3. Kiến trúc và luồng xử lý
+
+```mermaid
+flowchart LR
+    U[Người dùng] --> F[React + TypeScript]
+    F -->|HTTP API| A[FastAPI]
+    A --> S[SQLite: tài khoản, tài liệu, hội thoại]
+    A --> O[File gốc]
+    A --> I[Ingestion]
+    I --> C[Chunking]
+    C --> E[Embedding: MiniLM]
+    E --> Q[Qdrant Local]
+    E --> B[BM25: SQLite riêng]
+    Q --> R[Dense / Hybrid RRF]
+    B --> R
+    R --> X[Context Builder + citation]
+    X --> G[Gemini]
+    G --> V[Kiểm tra citation và câu trả lời]
+    V --> S
+    V --> F
+```
+
+1. **Ingestion** đọc TXT, PDF có văn bản, DOCX hoặc Markdown và trích xuất nội dung hỗ trợ.
+2. **Chunking** chia tài liệu thành các đoạn, giữ metadata nguồn và vị trí có sẵn.
+3. **Embedding** chuyển đoạn văn thành vector bằng SentenceTransformers; model mặc định là multilingual MiniLM.
+4. **Vector Database** là Qdrant, nơi lưu vector và payload của các đoạn tài liệu.
+5. **Retrieval** lấy các đoạn theo phạm vi tài khoản/tài liệu. Dense tìm tương đồng vector; BM25 tìm từ khóa; Hybrid gộp thứ hạng bằng Reciprocal Rank Fusion (RRF).
+6. **Context Builder** chọn bằng chứng trong giới hạn cấu hình và gắn citation ID vào từng excerpt.
+7. **LLM** gửi câu hỏi cùng bằng chứng tới Gemini. **Validation** kiểm tra citation, phép tính được hỗ trợ và trạng thái thiếu bằng chứng trước khi lưu câu trả lời.
+
+API ứng dụng hiện khởi tạo Qdrant Local tại `app_storage/qdrant_storage/`. Dịch vụ `qdrant` trong Docker Compose là Qdrant Server riêng để chạy integration test hoặc kiểm tra thủ công; Backend không tự kết nối tới dịch vụ này. Không có cơ chế tự chuyển dữ liệu giữa Local và Server. `src/pipeline.py` hỗ trợ backend Local, Docker hoặc Cloud cho luồng `RagIndex` riêng; đây không phải lựa chọn backend của API lập chỉ mục tài liệu người dùng.
+
+## 4. Công nghệ
+
+| Công nghệ | Vai trò trong dự án |
+|---|---|
+| Python 3.11, FastAPI, Pydantic | Backend và HTTP API |
+| React, TypeScript, Vite | Giao diện người dùng |
+| SQLite | Tài khoản, phiên đăng nhập, metadata tài liệu, hội thoại và tin nhắn |
+| Qdrant | Vector store Local cho API; Client `1.20.0` và Server Docker `1.20.3` dùng cho integration test |
+| SentenceTransformers | Embedding; MiniLM là cấu hình mặc định, BGE-M3 có trong danh sách đánh giá |
+| LangChain Text Splitters | Hỗ trợ chia văn bản |
+| Gemini API | Tạo câu trả lời dựa trên ngữ cảnh |
+| Docker Compose, Nginx | Chạy các container và proxy API từ giao diện |
+
+## 5. Cấu trúc thư mục
+
+```text
+src/
+  api/ auth/ chat/                 # API, xác thực và điều phối hội thoại
+  ingestion/ chunking/ embeddings/ # Đọc tài liệu, chia đoạn, tạo vector
+  indexing/ retrieval/ vectordb/   # Lập chỉ mục và truy xuất
+  prompts/ llm/                    # Ngữ cảnh, Gemini và kiểm tra câu trả lời
+  storage/ knowledge/              # Lưu trữ ứng dụng và nội dung hướng dẫn
+frontend/src/                      # Giao diện React theo feature
+tests/                              # Unit, regression và integration tests
+data/                               # Tài liệu và câu hỏi đánh giá có trong repo
+knowledge_base/                     # Nội dung hướng dẫn hệ thống
+docs/                               # Kiến trúc, nghiên cứu, kiểm thử và báo cáo
+scripts/                            # Script kiểm chứng theo tác vụ
+config.yaml                         # Cấu hình không chứa bí mật
+docker-compose.yml                 # Backend, Frontend và Qdrant Server test
+evaluate.py                         # Đánh giá retrieval/embedding
+```
+
+## 6. Yêu cầu môi trường
+
+- Windows 10/11, PowerShell và Git.
+- Python 3.11 cùng Conda; môi trường dự án có tên `ro-ai-rag`.
+- Node.js 22 và npm cho frontend local.
+- Docker Desktop dùng Linux containers cho Compose.
+- Gemini API key để tạo câu trả lời. Có thể chạy health check mà không có key, nhưng Gemini không hoạt động.
+- Model MiniLM đã có trong Hugging Face cache nếu chạy Backend Docker ở chế độ offline.
+
+## 7. Cài đặt và chạy Local
+
+Mở PowerShell:
+
+```powershell
 git clone https://github.com/nhivan2405/RO-AI-RAG-assistant.git
-
-cd RO-AI-RAG-assistant
-
-6.3. Cấu hình môi trường
-
-Tạo file .env từ file mẫu:
-
-Copy-Item .env.example .env
-
-Mở file .env:
-
-notepad .env
-
-Cập nhật các giá trị cần thiết:
-
-GEMINI_API_KEY=YOUR_API_KEY_HERE
-GEMINI_MODEL=YOUR_AVAILABLE_MODEL
-
-Thay YOUR_API_KEY_HERE bằng Gemini API Key của bạn và chọn model Gemini được cấp quyền.
-
-Lưu ý:
-
-.env.example chỉ chứa cấu hình mẫu.
-
-Không chia sẻ API Key và không đưa file .env lên GitHub.
-
-Nếu chưa có API Key hợp lệ, ứng dụng vẫn có thể khởi động và kiểm tra health endpoint, nhưng chức năng tạo câu trả lời bằng Gemini không hoạt động.
-
-6.4. Chuẩn bị Embedding Model
-
-Backend Docker chạy ở chế độ offline đối với embedding và sử dụng model cache được mount từ máy chủ.
-
-Thiết lập đường dẫn Hugging Face cache trong PowerShell:
-
-$env:HF_CACHE_PATH = Join-Path $env:USERPROFILE ".cache\huggingface"
-
-Kiểm tra thư mục model:
-
-$modelPath = Join-Path $env:HF_CACHE_PATH "hub\models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2"
-
-Test-Path $modelPath
-
-Nếu kết quả là False, cần chuẩn bị model cache trước khi chạy Docker. Container không tự tải model khi đang chạy ở chế độ offline.
-
-Nếu model được lưu ở vị trí khác, hãy cập nhật HF_CACHE_PATH tương ứng.
-
-6.5. Khởi chạy ứng dụng
-
-Sau khi hoàn tất cấu hình:
-
-docker compose up -d --build
-
-Kiểm tra trạng thái container:
-
-docker compose ps
-
-Kiểm tra Backend:
-
-Invoke-RestMethod http://127.0.0.1:8000/api/health
-
-Kiểm tra Frontend:
-
-(Invoke-WebRequest -UseBasicParsing http://127.0.0.1:5173).StatusCode
-
-6.6. Truy cập ứng dụng
-
-Thành phần
-
-Địa chỉ
-
-Rô AI – Frontend
-
-http://127.0.0.1:5173
-
-Backend API
-
-http://127.0.0.1:8000
-
-Swagger API
-
-http://127.0.0.1:8000/docs
-
-Health Check
-
-http://127.0.0.1:8000/api/health
-
-6.7. Dừng ứng dụng
-
-docker compose down
-
-Lệnh trên dừng các container nhưng không chủ động xóa named volumes.
-
-7. Hướng dẫn chạy môi trường phát triển Local
-
-7.1. Yêu cầu
-
-Python 3.11.
-
-Conda.
-
-Node.js và npm.
-
-Gemini API Key.
-
-7.2. Cài đặt Backend
-
-Tại thư mục gốc dự án, tạo môi trường Conda:
-
+Set-Location RO-AI-RAG-assistant
 conda env create -f environment.yml
-
-Cài đặt dependencies:
-
 conda run -n ro-ai-rag python -m pip install -r requirements.txt
-
-Kiểm tra dependencies:
-
-conda run -n ro-ai-rag python -m pip check
-
-Tạo file cấu hình môi trường:
-
 Copy-Item .env.example .env
+notepad .env
+```
 
-Cập nhật Gemini API Key và model trong .env.
+Trong `.env`, thay `GEMINI_API_KEY` bằng key của bạn và chọn model Gemini khả dụng. `.env.example` chỉ chứa placeholder. Không đặt Gemini key trong biến `VITE_*` vì các biến đó được nhúng vào mã Frontend.
 
-7.3. Khởi chạy Backend
+Khởi chạy Backend trong cửa sổ PowerShell thứ nhất:
 
-Mở một cửa sổ PowerShell tại thư mục gốc dự án:
-
+```powershell
 conda run -n ro-ai-rag python -m uvicorn src.api.app:create_app --factory --host 127.0.0.1 --port 8000
+```
 
-Backend sẽ hoạt động tại:
+Khởi chạy Frontend trong cửa sổ thứ hai:
 
-http://127.0.0.1:8000
-
-7.4. Cài đặt và khởi chạy Frontend
-
-Mở cửa sổ PowerShell khác:
-
+```powershell
 Set-Location frontend
-
-Tạo file cấu hình:
-
 Copy-Item .env.example .env.local
-
-Cài đặt dependencies:
-
 npm ci
-
-Khởi chạy ứng dụng:
-
 npm run dev
+```
 
-Frontend mặc định sử dụng API tại:
+Frontend local mặc định gọi API tại `http://127.0.0.1:8000`. Đổi `VITE_API_BASE_URL` trong `frontend/.env.local` nếu Backend chạy ở địa chỉ khác. Mở `http://127.0.0.1:5173`.
 
-http://127.0.0.1:8000
+## 8. Chạy bằng Docker Compose
 
-Địa chỉ API có thể được cấu hình thông qua biến VITE_API_BASE_URL trong frontend/.env.local.
+Tạo `.env` như phần trên. Backend container dùng cache model đã có trên máy chủ; thiết lập đường dẫn trước khi chạy:
 
-Lưu ý bảo mật: Không đặt Gemini API Key trong các biến có tiền tố VITE_ vì những biến này được đưa vào môi trường trình duyệt.
+```powershell
+$env:HF_CACHE_PATH = Join-Path $env:USERPROFILE ".cache\huggingface"
+$modelPath = Join-Path $env:HF_CACHE_PATH "hub\models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2"
+Test-Path $modelPath
+docker compose up -d --build
+docker compose ps
+Invoke-RestMethod http://127.0.0.1:8000/api/health
+(Invoke-WebRequest -UseBasicParsing http://127.0.0.1:5173).StatusCode
+Invoke-RestMethod http://127.0.0.1:5173/api/health
+```
 
-8. Kiểm thử và đánh giá
+`Test-Path` cần trả về `True`. Compose bắt buộc `HF_CACHE_PATH` trỏ đến cache model có sẵn và mount chỉ đọc; container chạy offline, không tải model khi khởi động. Frontend gọi origin `http://localhost:5173`; Nginx chuyển tiếp các đường dẫn `/api/...` tới Backend bên trong mạng Docker. Nếu đổi cổng Frontend, cập nhật `VITE_API_BASE_URL` trong phần `build.args` của Compose rồi build lại Frontend.
 
-8.1. Kiểm thử Backend
+| Thành phần | Địa chỉ |
+|---|---|
+| Giao diện | `http://127.0.0.1:5173` |
+| Backend API | `http://127.0.0.1:8000` |
+| Swagger | `http://127.0.0.1:8000/docs` |
+| Health qua Nginx | `http://127.0.0.1:5173/api/health` |
+| Qdrant Server test | `http://127.0.0.1:6335` |
 
-Dự án sử dụng unittest để kiểm thử Backend.
+`app_storage/` được bind mount để giữ SQLite, file gốc, BM25 và Qdrant Local của API. Qdrant Server test dùng named volume `qdrant_docker_storage_v120`; volume `qdrant_docker_storage` từ cấu hình cũ không bị mount hoặc xóa. `docker compose down` dừng container và giữ các volume. Không dùng `docker compose down -v` nếu cần giữ volume Qdrant. Compose không tự chuyển dữ liệu Local sang Server.
 
-Chạy toàn bộ test:
+### Cấu hình Qdrant riêng
 
+API ứng dụng tiếp tục dùng Qdrant Local theo cấu hình trong `src/indexing/service.py` và `src/retrieval/document_retrieval.py`. `vectordb.backend` trong `config.yaml` được dùng bởi luồng `RagIndex` tại `src/pipeline.py`, không bật Qdrant Server cho API. Qdrant Server trong Compose dành cho integration test tách biệt. Với Cloud, chỉ cung cấp HTTPS endpoint và API key trong biến môi trường; không đưa thông tin xác thực lên Git.
+
+### Xử lý sự cố Docker
+
+- Backend chưa healthy: xem `docker compose logs backend`; kiểm tra `.env`, model cache và quyền đọc thư mục cache.
+- Frontend lỗi API: xác nhận `docker compose ps`, health Backend và `/api/health` qua cổng Frontend.
+- Cổng đã được sử dụng: kiểm tra các cổng `8000`, `5173` và `6335` trong Compose.
+- Qdrant test không sẵn sàng: xác nhận container `qdrant` đang chạy và cổng `6335` mở.
+
+## 9. Kiểm thử
+
+Backend regression suite:
+
+```powershell
 conda run -n ro-ai-rag python -m unittest discover -s tests -v
+```
 
-8.2. Kiểm thử Frontend
+Frontend:
 
-Tại thư mục frontend/:
-
+```powershell
+Set-Location frontend
 npm test
-
-Kiểm tra TypeScript:
-
 npm run typecheck
-
-Build ứng dụng:
-
 npm run build
+```
 
-8.3. Đánh giá Retrieval
+Chạy integration test với Qdrant Server Docker. Test dùng collection UUID riêng và xóa collection đó khi kết thúc:
 
-Dự án có script evaluate.py để đánh giá chất lượng truy xuất trên bộ dữ liệu gồm tài liệu, câu hỏi và nhãn ground truth.
+```powershell
+$env:QDRANT_DOCKER_TEST_URL = "http://127.0.0.1:6335"
+conda run -n ro-ai-rag python -m unittest tests.test_qdrant_docker_integration -v
+Remove-Item Env:\QDRANT_DOCKER_TEST_URL
+```
 
-Các chỉ số hỗ trợ:
+Qdrant Cloud integration test chỉ chạy khi có endpoint HTTPS được đánh dấu `test`, `staging` hoặc `sandbox` trong hostname và key riêng qua `QDRANT_CLOUD_TEST_URL` cùng `QDRANT_CLOUD_TEST_API_KEY`. Endpoint có nhãn `prod`, `production` hoặc `live`, trùng với biến Qdrant ứng dụng, hay sai định dạng sẽ bị từ chối. Test chỉ tạo và dọn collection có prefix `ro_ai_cloud_test_`; nếu cấu hình không an toàn, test được skip. Không dùng endpoint hoặc key production.
 
-Recall@K
+## 10. Đánh giá Retrieval
 
-Precision@K
+`evaluate.py` đánh giá embedding/retrieval trên dữ liệu và câu hỏi được chỉ định. Evaluator hỗ trợ Recall@K, Precision@K, MRR, nDCG@K và Hit@K. Mỗi lượt tự sinh `--run-id` duy nhất nếu không truyền mã; kết quả lưu mã này cùng cấu hình để có thể truy nguyên. Khi cần tái lập có chủ đích, truyền cùng run ID và cùng dữ liệu/cấu hình vào một storage/output mới; evaluator không ghi đè artifact cũ.
 
-Mean Reciprocal Rank (MRR)
+Ví dụ chỉ đánh giá MiniLM:
 
-Normalized Discounted Cumulative Gain (nDCG@K)
+```powershell
+conda run -n ro-ai-rag python evaluate.py --models sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+```
 
-Hit@K
+Nếu không truyền `--run-id`, evaluator tự tạo mã duy nhất và lưu mã đó cùng cấu hình trong kết quả. Để chạy lại có chủ đích, truyền `--run-id` riêng chưa tồn tại; evaluator không ghi đè kết quả cũ.
 
-Ví dụ chạy đánh giá:
+Benchmark retrieval đo việc tìm đúng đoạn theo ground truth, không đo trực tiếp chất lượng Gemini, citation accuracy hoặc độ chính xác câu trả lời. Kết quả trên bộ demo nhỏ không đại diện cho mọi tài liệu.
 
-conda run -n ro-ai-rag python evaluate.py --run-id local-check-001
+## 11. Giới hạn hiện tại
 
-Nên sử dụng một run-id mới để tránh ghi đè kết quả đánh giá trước đó.
+- PDF phải có văn bản trích xuất được; OCR cho bản scan chưa có.
+- Chất lượng BM25 với tiếng Việt phụ thuộc cách tách từ và có thể giảm với từ ghép.
+- Kiểm tra citation ID có tính xác định; kiểm tra mức độ đúng nghĩa của từng mệnh đề vẫn có giới hạn.
+- Gemini phụ thuộc kết nối, quota và khả năng sẵn sàng của nhà cung cấp.
+- API ứng dụng dùng Qdrant Local; adapter và integration test Docker/Cloud không đồng nghĩa dữ liệu ứng dụng đã được chuyển sang các backend đó.
+- Bộ đánh giá hiện có còn hạn chế về quy mô và độ bao phủ.
 
-Lưu ý: Benchmark Retrieval đánh giá khả năng tìm kiếm và truy xuất tài liệu, không trực tiếp đo độ chính xác của câu trả lời do Gemini tạo ra. Các integration test Qdrant Docker/Cloud chỉ chạy khi được cấu hình endpoint tương ứng; phần lớn regression test sử dụng fixture và mock.
+## 12. Tài liệu dự án
 
-9. Giới hạn và hướng phát triển
+- [Sơ đồ và luồng kiến trúc](docs/architecture.md)
+- [Đặc tả API](docs/api-contract.md)
+- [So sánh công nghệ](docs/research/technology_comparison.md)
+- [Đánh giá embedding](docs/research/embedding_evaluation_v2.md)
+- [Đánh giá retrieval baseline](docs/research/retrieval_evaluation_baseline.md)
+- [Đánh giá so sánh Task 11](docs/research/task11_comparative_evaluation.md)
+- [Kiểm chứng phát hành cuối](docs/testing/final-release-verification.md)
+- [Kiểm chứng pipeline Task 10](docs/testing/task10-final-verification.md)
 
-Một số giới hạn hiện tại của Rô AI:
+## 13. Hướng phát triển
 
-PDF scan và hình ảnh chưa hỗ trợ OCR; PDF cần có lớp văn bản trích xuất được.
-
-BM25 chưa xử lý đầy đủ đặc điểm từ ghép tiếng Việt.
-
-Chưa triển khai Neural Reranking.
-
-Kiểm tra citation ID được thực hiện nghiêm ngặt, nhưng kiểm tra ngữ nghĩa vẫn có giới hạn và chưa thay thế được đánh giá thủ công.
-
-Chất lượng câu trả lời phụ thuộc vào model Gemini, kết nối mạng và quota API.
-
-Bộ dữ liệu benchmark hiện còn nhỏ, chưa đủ để kết luận tổng quát về citation accuracy, groundedness, calculation accuracy và độ ổn định dài hạn.
-
-Hệ thống hiện sử dụng Qdrant Local để lưu trữ và truy xuất vector.
-
-Hướng phát triển tiếp theo:
-
-Mở rộng bộ dữ liệu đánh giá và câu hỏi ground truth.
-
-Cải thiện khả năng truy xuất thông tin, đặc biệt với các câu hỏi nhiều điều kiện.
-
-Đánh giá sâu hơn độ chính xác và mức độ bám sát tài liệu của câu trả lời.
-
-Nghiên cứu tích hợp OCR cho tài liệu scan.
-
-Nghiên cứu Neural Reranking để cải thiện thứ hạng kết quả truy xuất.
-
-Hoàn thiện khả năng triển khai với các môi trường lưu trữ vector khác.
-
-10. Tài liệu liên quan
-
-Các tài liệu kỹ thuật và kết quả nghiên cứu của dự án:
-
-Tài liệu
-
-Nội dung
-
-Sơ đồ kiến trúc và luồng RAG
-
-Mô tả kiến trúc và quy trình xử lý của hệ thống.
-
-API Contract
-
-Đặc tả giao tiếp API.
-
-Task 11 – Comparative Evaluation
-
-Báo cáo đánh giá thực nghiệm.
-
-Embedding Evaluation V2
-
-Đánh giá mô hình Embedding.
-
-Retrieval Baseline Evaluation
-
-Kết quả đánh giá Retrieval baseline.
-
-Task 10 – Final Verification
-
-Kết quả xác minh pipeline.
+Mở rộng tập đánh giá bằng tài liệu và câu hỏi có nhãn; cải thiện truy xuất với câu hỏi nhiều điều kiện; đánh giá độ chính xác phép tính, citation và tóm tắt trên dữ liệu đa dạng; nghiên cứu OCR và neural reranking. Các hướng này chỉ được xem là hoàn thành sau khi triển khai và kiểm chứng riêng.
 
 <div align="center">
-
-Rô AI – Trợ lý học tập thông minh từ tài liệu cá nhân
-
-Developed as an IT Project at HCMUTE.
-
+  <p>Đồ án IT Project - HCMUTE</p>
 </div>

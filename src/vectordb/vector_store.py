@@ -52,7 +52,17 @@ class PersistentVectorStore:
                 api_key=api_key,
             )
             self._ensure_compatible_collection()
-        except (OSError, RuntimeError, ValueError, sqlite3.Error) as error:
+        except Exception as error:
+            # Đóng client nếu collection không tương thích sau khi đã kết nối.
+            client = getattr(self, "client", None)
+            if client is not None:
+                try:
+                    client.close()
+                except Exception as close_error:
+                    logger.error(
+                        "qdrant_initialization_cleanup_failed error_type=%s",
+                        type(close_error).__name__,
+                    )
             logger.error(
                 "qdrant_initialization_failed error_type=%s",
                 type(error).__name__,

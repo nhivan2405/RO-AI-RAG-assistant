@@ -2,6 +2,7 @@
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Response, status
+from pydantic import ValidationError
 
 from src.api.dependencies import get_chat_service, get_current_user
 from src.api.schemas.chat import (
@@ -124,6 +125,19 @@ def chat(
             type(error).__name__,
         )
         raise _not_found() from error
+    except ValidationError as error:
+        logger.error(
+            "chat_request_failed request_id=%s stage=dependency_validation "
+            "error_type=%s issue_count=%s",
+            request_id,
+            type(error).__name__,
+            len(error.errors()),
+        )
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Dịch vụ truy xuất tạm thời không khả dụng.",
+            headers={"X-Request-ID": request_id},
+        ) from None
     except ValueError as error:
         logger.warning(
             "chat_request_rejected request_id=%s stage=validation error_type=%s",

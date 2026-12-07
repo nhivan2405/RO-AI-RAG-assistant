@@ -37,10 +37,11 @@ def _create_docker_client(url: str | None, api_key: str | None) -> QdrantClient:
     client = QdrantClient(url=url, api_key=api_key)
     try:
         client.get_collections()
+        _validate_server_version(client)
     except Exception as error:
         client.close()
         logger.error("qdrant_docker_unavailable error_type=%s", type(error).__name__)
-        raise RuntimeError("Qdrant Docker server is unavailable") from error
+        raise RuntimeError("Qdrant Docker server is unavailable or incompatible") from error
     return client
 
 
@@ -69,19 +70,22 @@ def _validate_cloud_credentials(url: str | None, api_key: str | None) -> None:
 
 
 def _validate_server_version(client: Any) -> None:
-    client_major = _version_major(package_version("qdrant-client"))
-    server_major = _version_major(str(client.info().version))
-    if client_major != server_major:
-        raise RuntimeError("Qdrant client and server major versions are incompatible")
+    client_version = _version_major_minor(package_version("qdrant-client"))
+    server_version = _version_major_minor(str(client.info().version))
+    if (
+        client_version[0] != server_version[0]
+        or abs(client_version[1] - server_version[1]) > 1
+    ):
+        raise RuntimeError("Qdrant client and server versions are incompatible")
     logger.info(
-        "qdrant_cloud_version_compatible client_major=%s server_major=%s",
-        client_major,
-        server_major,
+        "qdrant_cloud_version_compatible client=%s server=%s",
+        ".".join(map(str, client_version)),
+        ".".join(map(str, server_version)),
     )
 
 
-def _version_major(value: str) -> int:
-    first_part = value.split(".", maxsplit=1)[0]
-    if not first_part.isdigit():
-        raise ValueError("Qdrant version must start with a numeric major version")
-    return int(first_part)
+def _version_major_minor(value: str) -> tuple[int, int]:
+    parts = value.split(".", maxsplit=2)
+    if len(parts) < 2 or not all(part.isdigit() for part in parts[:2]):
+        raise ValueError("Qdrant version must start with numeric major and minor")
+    return int(parts[0]), int(parts[1])

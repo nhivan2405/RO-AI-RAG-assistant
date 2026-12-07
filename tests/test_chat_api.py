@@ -2,8 +2,10 @@ from copy import deepcopy
 import json
 import tempfile
 import unittest
+from unittest.mock import Mock
 
 from fastapi.testclient import TestClient
+from pydantic import BaseModel, ConfigDict, ValidationError
 
 from src.api.app import create_app
 from src.config import load_config
@@ -15,7 +17,8 @@ class ChatApiTest(unittest.TestCase):
         config = deepcopy(load_config())
         config['application']['storage_path'] = self.directory.name
         config['application']['vector_storage_path'] = f'{self.directory.name}/vectors'
-        self.client = TestClient(create_app(config))
+        self.app = create_app(config)
+        self.client = TestClient(self.app)
 
     def tearDown(self):
         self.directory.cleanup()
@@ -77,6 +80,33 @@ class ChatApiTest(unittest.TestCase):
         self.assertEqual(self.client.delete(path, headers=other).status_code, 404)
         self.assertEqual(self.client.delete(path, headers=owner).status_code, 204)
         self.assertEqual(self.client.patch(path, headers=owner, json={'title': 'Sau xóa'}).status_code, 404)
+
+    def test_qdrant_schema_error_is_redacted_and_correlated(self):
+        class StrictPayload(BaseModel):
+            model_config = ConfigDict(extra="forbid")
+
+        with self.assertRaises(ValidationError) as raised:
+            StrictPayload.model_validate({"memory": "private diagnostic"})
+
+        service = Mock()
+        service.ask.side_effect = raised.exception
+        self.app.state.chat_service = service
+        headers = self._login("qdrant-error@example.com")
+
+        response = self.client.post(
+            "/api/conversations/chat",
+            headers=headers,
+            json={"question": "Tìm thông tin", "document_ids": ["doc-id"]},
+        )
+
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(
+            response.json(),
+            {"detail": "Dịch vụ truy xuất tạm thời không khả dụng."},
+        )
+        self.assertRegex(response.headers["x-request-id"], r"^[0-9a-f]{32}$")
+        self.assertNotIn("memory", response.text)
+        self.assertNotIn("private diagnostic", response.text)
 
     def _login(self, email: str) -> dict[str, str]:
         password = 'secure-pass-123'

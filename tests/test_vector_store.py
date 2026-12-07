@@ -1,6 +1,9 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import MagicMock, patch
+
+from qdrant_client.http.exceptions import UnexpectedResponse
 
 from src.chunking.chunker import Chunk
 from src.vectordb.vector_store import PersistentVectorStore
@@ -104,6 +107,64 @@ class PersistentVectorStoreTest(unittest.TestCase):
                     model_name=BGE_M3_MODEL,
                     vector_dimension=1024,
                 )
+
+    @patch(
+        "src.vectordb.vector_store.PersistentVectorStore._ensure_compatible_collection"
+    )
+    @patch("src.vectordb.vector_store.create_qdrant_client")
+    def test_closes_client_when_collection_validation_fails(
+        self, create_client, validate_collection
+    ):
+        client = MagicMock()
+        create_client.return_value = client
+        validate_collection.side_effect = ValueError("incompatible collection")
+
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaisesRegex(ValueError, "incompatible collection"):
+                self._create_store(directory)
+
+        client.close.assert_called_once_with()
+
+    @patch(
+        "src.vectordb.vector_store.PersistentVectorStore._ensure_compatible_collection"
+    )
+    @patch("src.vectordb.vector_store.create_qdrant_client")
+    def test_closes_client_and_preserves_qdrant_sdk_error(
+        self, create_client, validate_collection
+    ):
+        client = MagicMock()
+        create_client.return_value = client
+        sdk_error = UnexpectedResponse(500, "Internal Server Error", b"failure", {})
+        validate_collection.side_effect = sdk_error
+
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(UnexpectedResponse) as raised:
+                self._create_store(directory)
+
+        self.assertIs(raised.exception, sdk_error)
+        client.close.assert_called_once_with()
+
+    @patch(
+        "src.vectordb.vector_store.PersistentVectorStore._ensure_compatible_collection"
+    )
+    @patch("src.vectordb.vector_store.create_qdrant_client")
+    def test_preserves_initialization_error_when_close_also_fails(
+        self, create_client, validate_collection
+    ):
+        client = MagicMock()
+        client.close.side_effect = RuntimeError("close failed")
+        create_client.return_value = client
+        initialization_error = UnexpectedResponse(
+            500, "Internal Server Error", b"failure", {}
+        )
+        validate_collection.side_effect = initialization_error
+
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(UnexpectedResponse) as raised:
+                self._create_store(directory)
+
+        self.assertIs(raised.exception, initialization_error)
+        client.close.assert_called_once_with()
 
     def test_rejects_vectors_with_wrong_dimension(self):
         with tempfile.TemporaryDirectory() as directory:

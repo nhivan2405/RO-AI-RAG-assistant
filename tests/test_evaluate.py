@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 from evaluate import (
     _evaluation_storage_path,
+    _new_run_id,
     evaluate_queries,
     first_relevant_rank,
     load_questions,
@@ -34,6 +35,12 @@ class ClosableFakeIndex(FakeIndex):
 
 # Kiểm tra metric và lifecycle storage benchmark tách biệt.
 class RetrievalEvaluationTest(unittest.TestCase):
+    def test_generated_run_ids_do_not_collide(self):
+        run_ids = {_new_run_id() for _ in range(5)}
+
+        self.assertEqual(len(run_ids), 5)
+        self.assertTrue(all(run_id.startswith("evaluation-") for run_id in run_ids))
+
     def test_anchor_format_remains_backward_compatible(self):
         hits = [
             {"chunk_id": "c0", "text": "Không liên quan"},

@@ -7,6 +7,8 @@ from copy import deepcopy
 import json
 import math
 import re
+import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Sequence
 
@@ -222,6 +224,12 @@ def _evaluation_storage_path(
     return storage_root / run_id / model_slug
 
 
+def _new_run_id() -> str:
+    """Tạo mã riêng cho mỗi lượt đánh giá chưa được người dùng đặt tên."""
+    timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
+    return f"evaluation-{timestamp}-{uuid.uuid4().hex[:8]}"
+
+
 def build_evaluation_index(
     data_path: str,
     model_name: str,
@@ -337,7 +345,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Compare configured embedding models")
     parser.add_argument("--data", default="data")
     parser.add_argument("--questions", default="data/evaluation_questions.json")
-    parser.add_argument("--run-id", required=True)
+    parser.add_argument("--run-id", default=None)
     parser.add_argument("--output-dir", default="results")
     parser.add_argument("--storage-path", default="results/qdrant_evaluation")
     parser.add_argument("--collection-prefix", default="rag_evaluation_v2")
@@ -347,18 +355,19 @@ def main() -> None:
         choices=("fixed", "recursive", "structure_aware"),
     )
     args = parser.parse_args()
+    run_id = args.run_id or _new_run_id()
 
     from src.config import load_config
 
     config = load_config()
     models = args.models or config["evaluation"]["embedding_models"]
     questions = load_questions(Path(args.questions))
-    results: dict[str, Any] = {"run_id": args.run_id, "models": []}
+    results: dict[str, Any] = {"run_id": run_id, "models": []}
     for model_name in models:
-        collection = _collection_name(args.collection_prefix, args.run_id, model_name)
+        collection = _collection_name(args.collection_prefix, run_id, model_name)
         # Mỗi model dùng storage riêng để không khóa hoặc trộn vector benchmark.
         storage_path = _evaluation_storage_path(
-            Path(args.storage_path), args.run_id, model_name
+            Path(args.storage_path), run_id, model_name
         )
         results["models"].append(
             run_model_evaluation(
@@ -371,7 +380,7 @@ def main() -> None:
             )
         )
 
-    export_results(Path(args.output_dir), args.run_id, results)
+    export_results(Path(args.output_dir), run_id, results)
     print(json.dumps([result["metrics"] for result in results["models"]], ensure_ascii=False))
 
 
