@@ -57,7 +57,14 @@ def hash_password(password: str) -> str:
 def verify_password(password: str, stored_hash: str) -> bool:
     """Compare a password to a stored scrypt hash in constant time."""
     try:
-        algorithm, n_value, r_value, p_value, salt_value, key_value = stored_hash.split("$")
+        (
+            algorithm,
+            n_value,
+            r_value,
+            p_value,
+            salt_value,
+            key_value,
+        ) = stored_hash.split("$")
         if algorithm != "scrypt":
             return False
         salt = _decode(salt_value)

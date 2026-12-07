@@ -10,7 +10,10 @@ MAX_EXPRESSION_LENGTH = 200
 MAX_ABSOLUTE_VALUE = Decimal("1e15")
 MAX_EXPONENT = Decimal("100")
 _PERCENTAGE = re.compile(r"(\d+(?:\.\d+)?)%")
-_CALCULATION_REQUEST = re.compile(r"^\s*(?:tính|tinh|calculate|calc)\s+(.+)$", re.IGNORECASE)
+_CALCULATION_REQUEST = re.compile(
+    r"^\s*(?:tính|tinh|calculate|calc)\s+(.+)$",
+    re.IGNORECASE,
+)
 
 
 class CalculationError(ValueError):
@@ -47,11 +50,19 @@ def extract_calculation_expression(question: str) -> str | None:
 
 
 def _normalize(expression: str) -> str:
-    if not isinstance(expression, str) or not expression.strip() or len(expression) > MAX_EXPRESSION_LENGTH:
+    if (
+        not isinstance(expression, str)
+        or not expression.strip()
+        or len(expression) > MAX_EXPRESSION_LENGTH
+    ):
         raise CalculationError("Expression is empty or exceeds the limit")
     value = expression.strip()
     # Chỉ bỏ dấu nhóm hàng nghìn khi có cấu trúc rõ ràng, tránh đoán 1.500 là 1500.
-    value = re.sub(r"(?<!\d)(\d{1,3}(?:\.\d{3}){2,})(?=,\d+|\b)", lambda match: match.group(1).replace(".", ""), value)
+    value = re.sub(
+        r"(?<!\d)(\d{1,3}(?:\.\d{3}){2,})(?=,\d+|\b)",
+        lambda match: match.group(1).replace(".", ""),
+        value,
+    )
     # Dấu phẩy giữa chữ số là dấu thập phân tiếng Việt, không phải dấu phân cách đối số.
     value = re.sub(r"(?<=\d),(?=\d)", ".", value)
     value = _PERCENTAGE.sub(r"(\1/100)", value)

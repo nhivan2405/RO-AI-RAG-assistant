@@ -1,12 +1,78 @@
-.layout { display:grid; grid-template-columns:minmax(420px,1.05fr) minmax(400px,1fr); min-height:100vh; }
-.story { display:flex; flex-direction:column; justify-content:space-between; padding:38px clamp(30px,5vw,78px); color:var(--ice); background:var(--navy); overflow:hidden; }
-.center { text-align:center; margin:auto 0; }
-.glow { width:265px; height:265px; margin:auto; display:grid; place-items:center; }
-.kicker { letter-spacing:0; font-size:.8rem; font-weight:bold; color:var(--ice); }
-.center h2 { font-size:clamp(2.3rem,4vw,3.7rem); line-height:1.08; letter-spacing:-.035em; margin:13px 0; }
-.center>p:last-child { max-width:410px; margin:17px auto 0; line-height:1.6; color:var(--ice); }
-.footer { font-size:.82rem; color:var(--ice); }
-.formSide { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; background:var(--bg); }
-.note { margin-top:25px; font-size:.8rem; color:var(--muted); }
-.mobileBrand { display:none; margin-bottom:25px; }
-@media(max-width:850px){ .layout{grid-template-columns:1fr}.story{display:none}.formSide{min-height:100vh}.mobileBrand{display:block} }
+.layout {
+  display: grid;
+  grid-template-columns: minmax(420px,1.05fr) minmax(400px,1fr);
+  min-height: 100vh;
+}
+.story {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 38px clamp(30px,5vw,78px);
+  color: var(--ice);
+  background: var(--navy);
+  overflow: hidden;
+}
+.center {
+  text-align: center;
+  margin: auto 0;
+}
+.glow {
+  width: 265px;
+  height: 265px;
+  margin: auto;
+  display: grid;
+  place-items: center;
+}
+.kicker {
+  letter-spacing: 0;
+  font-size: .8rem;
+  font-weight: bold;
+  color: var(--ice);
+}
+.center h2 {
+  font-size: clamp(2.3rem,4vw,3.7rem);
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  margin: 13px 0;
+}
+.center>p:last-child {
+  max-width: 410px;
+  margin: 17px auto 0;
+  line-height: 1.6;
+  color: var(--ice);
+}
+.footer {
+  font-size: .82rem;
+  color: var(--ice);
+}
+.formSide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--bg);
+}
+.note {
+  margin-top: 25px;
+  font-size: .8rem;
+  color: var(--muted);
+}
+.mobileBrand {
+  display: none;
+  margin-bottom: 25px;
+}
+@media(max-width:850px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .story {
+    display: none;
+  }
+  .formSide {
+    min-height: 100vh;
+  }
+  .mobileBrand {
+    display: block;
+  }
+}

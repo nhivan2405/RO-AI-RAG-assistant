@@ -33,7 +33,11 @@ class DocumentRepository:
                 _document_values(document),
             )
 
-    def get(self, document_id: str, owner_id: str | None = None) -> DocumentRecord | None:
+    def get(
+        self,
+        document_id: str,
+        owner_id: str | None = None,
+    ) -> DocumentRecord | None:
         """Return one document record by UUID when it exists."""
         self.initialize()
         with self.database.transaction() as connection:
@@ -80,7 +84,9 @@ class DocumentRepository:
 
     def mark_indexing(self, document_id: str, owner_id: str) -> bool:
         """Mark an owned document as indexing before vector writes begin."""
-        return self._update_index_state(document_id, owner_id, "indexing", None, None, None)
+        return self._update_index_state(
+            document_id, owner_id, "indexing", None, None, None
+        )
 
     def mark_indexed(self, document_id: str, owner_id: str, chunk_count: int) -> bool:
         """Persist a completed indexing state and evidence count."""

@@ -1,10 +1,61 @@
-.menu { position:relative; }
-.menu summary { list-style:none; cursor:pointer; border:1px solid var(--border); background:var(--surface-alt); color:var(--text); padding:9px 15px; border-radius:10px; }
-.menu summary::-webkit-details-marker { display:none; }
-.panel { position:absolute; right:0; top:calc(100% + 9px); z-index:20; width:min(285px,calc(100vw - 30px)); padding:17px; border-radius:14px; background:var(--surface); border:1px solid var(--border); box-shadow:var(--shadow); }
-.email { overflow-wrap:anywhere; margin:0 0 15px; padding-bottom:13px; border-bottom:1px solid var(--border); color:var(--muted); }
-.panel fieldset { border:0; padding:0; margin:0 0 16px; display:flex; gap:7px; }
-.panel legend { padding:0 0 8px; font-weight:bold; }
-.panel button { border:1px solid var(--border); background:var(--surface-alt); color:var(--text); padding:8px 12px; border-radius:8px; }
-.panel button[aria-pressed='true'] { background:var(--action-bg); color:#fff; border-color:var(--action-bg); }
-.panel .logout { width:100%; text-align:left; }
+.menu {
+  position: relative;
+}
+.menu summary {
+  list-style: none;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  padding: 9px 15px;
+  border-radius: 10px;
+}
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+.panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 9px);
+  z-index: 20;
+  width: min(285px,calc(100vw - 30px));
+  padding: 17px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.email {
+  overflow-wrap: anywhere;
+  margin: 0 0 15px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+}
+.panel fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 16px;
+  display: flex;
+  gap: 7px;
+}
+.panel legend {
+  padding: 0 0 8px;
+  font-weight: bold;
+}
+.panel button {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.panel button[aria-pressed='true'] {
+  background: var(--action-bg);
+  color: #fff;
+  border-color: var(--action-bg);
+}
+.panel .logout {
+  width: 100%;
+  text-align: left;
+}

@@ -1,9 +1,9 @@
 """Chọn evidence nguyên vẹn và tạo citation mapping."""
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 import re
-from collections.abc import Callable
 from typing import Any, Sequence
 
 
@@ -48,13 +48,19 @@ def build_context(
     selected_parts: list[str] = []
     citations: list[Citation] = []
     used_tokens = 0
-    ordered_hits = _ordered_unique_evidence(hits) if preserve_order else _rank_unique_evidence(hits)
+    ordered_hits = (
+        _ordered_unique_evidence(hits)
+        if preserve_order
+        else _rank_unique_evidence(hits)
+    )
     if question and not preserve_order:
         ordered_hits = _coverage_order(ordered_hits, question)
     for hit in ordered_hits:
         citation_id = len(citations) + 1
         evidence = f"[{citation_id}] {hit['text']}"
-        evidence_tokens = token_counter(evidence) if token_counter else _count_tokens(evidence)
+        evidence_tokens = (
+            token_counter(evidence) if token_counter else _count_tokens(evidence)
+        )
         if evidence_tokens < 0:
             raise ValueError("token_counter must return a non-negative count")
         # Bỏ toàn bộ evidence quá ngân sách để citation không trỏ vào văn bản bị cắt.
@@ -114,7 +120,11 @@ def _rank_unique_evidence(hits: Sequence[dict[str, Any]]) -> list[dict[str, Any]
     for position, hit in enumerate(hits):
         text = hit.get("text")
         score = hit.get("score")
-        if not isinstance(text, str) or not text.strip() or not isinstance(score, (int, float)):
+        if (
+            not isinstance(text, str)
+            or not text.strip()
+            or not isinstance(score, (int, float))
+        ):
             continue
         ranked.append((float(score), position, hit))
 
@@ -131,7 +141,11 @@ def _rank_unique_evidence(hits: Sequence[dict[str, Any]]) -> list[dict[str, Any]
 
 
 def _extract_metadata(hit: dict[str, Any]) -> dict[str, Any]:
-    return {key: hit[key] for key in METADATA_KEYS if key in hit and hit[key] is not None}
+    return {
+        key: hit[key]
+        for key in METADATA_KEYS
+        if key in hit and hit[key] is not None
+    }
 
 
 def _normalize_text(text: str) -> str:

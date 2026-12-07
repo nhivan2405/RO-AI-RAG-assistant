@@ -17,8 +17,7 @@ from src.auth.models import UserRecord
 from src.indexing.service import DocumentIndexService
 from src.storage.document_service import DocumentStorageService
 from src.storage.exceptions import DocumentValidationError, StorageLimitError
-from src.storage.models import DocumentRecord
-from src.storage.models import DocumentStatus
+from src.storage.models import DocumentRecord, DocumentStatus
 
 
 router = APIRouter(prefix="/documents", tags=["documents"])
@@ -34,14 +33,23 @@ async def upload_document(
     try:
         document, reused = storage_service.store_or_reuse_stream_document(
             file.filename or "",
-            _read_upload_chunks(file, storage_service.settings.upload_chunk_size_bytes),
+            _read_upload_chunks(
+                file,
+                storage_service.settings.upload_chunk_size_bytes,
+            ),
             file.content_type,
             user.id,
         )
     except DocumentValidationError as error:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(error)) from error
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=str(error),
+        ) from error
     except StorageLimitError as error:
-        raise HTTPException(status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, detail=str(error)) from error
+        raise HTTPException(
+            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+            detail=str(error),
+        ) from error
     except OSError as error:
         raise HTTPException(
             status_code=status.HTTP_507_INSUFFICIENT_STORAGE,
@@ -57,7 +65,9 @@ def list_documents(
 ) -> DocumentListResponse:
     """List only non-deleted documents owned by the current user."""
     documents = storage_service.repository.list_for_owner(user.id)
-    return DocumentListResponse(documents=[_to_response(document) for document in documents])
+    return DocumentListResponse(
+        documents=[_to_response(document) for document in documents]
+    )
 
 
 @router.get("/{document_id}", response_model=DocumentResponse)
@@ -85,8 +95,14 @@ def index_document(
     except LookupError as error:
         raise _not_found_error() from error
     except (RuntimeError, ValueError, OSError) as error:
-        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Document indexing failed") from error
-    return DocumentOperationResponse(document=_to_response(result.document), reused=result.reused)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Document indexing failed",
+        ) from error
+    return DocumentOperationResponse(
+        document=_to_response(result.document),
+        reused=result.reused,
+    )
 
 
 @router.delete("/{document_id}", status_code=status.HTTP_204_NO_CONTENT)
@@ -102,7 +118,10 @@ def delete_document(
     except LookupError as error:
         raise _not_found_error() from error
     except (RuntimeError, ValueError, OSError) as error:
-        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Document deletion failed") from error
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Document deletion failed",
+        ) from error
 
 
 def _to_response(document: DocumentRecord) -> DocumentResponse:
@@ -120,7 +139,10 @@ def _to_response(document: DocumentRecord) -> DocumentResponse:
 
 
 def _not_found_error() -> HTTPException:
-    return HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Document was not found")
+    return HTTPException(
+        status_code=status.HTTP_404_NOT_FOUND,
+        detail="Document was not found",
+    )
 
 
 def _read_upload_chunks(file: UploadFile, chunk_size_bytes: int) -> Iterator[bytes]:

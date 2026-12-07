@@ -51,7 +51,15 @@ def chunk_documents(
     for source, page, text in documents:
         if strategy == "structure_aware":
             # Chiến lược này giữ section và lý do tách để phục vụ citation/evaluation.
-            chunks.extend(_chunk_structure_aware(source, page, text, chunk_size, chunk_overlap))
+            chunks.extend(
+                _chunk_structure_aware(
+                    source,
+                    page,
+                    text,
+                    chunk_size,
+                    chunk_overlap,
+                )
+            )
         else:
             split_text = _build_splitter(chunk_size, chunk_overlap, strategy)
             chunks.extend(_chunk_document(source, page, text, split_text))
@@ -64,7 +72,11 @@ def _validate_chunk_options(
     chunk_overlap: int,
     strategy: str,
 ) -> None:
-    if not isinstance(chunk_size, int) or isinstance(chunk_size, bool) or chunk_size <= 0:
+    if (
+        not isinstance(chunk_size, int)
+        or isinstance(chunk_size, bool)
+        or chunk_size <= 0
+    ):
         raise ValueError("chunk_size must be a positive integer")
     if not isinstance(chunk_overlap, int) or isinstance(chunk_overlap, bool):
         raise ValueError("chunk_overlap must be an integer")
@@ -191,13 +203,27 @@ def _pack_section(
                 parts.append((prefix + "\n\n".join(current), section, None))
                 current, current_length = [], 0
             # Lặp lại header giúp mỗi phần bảng vẫn tự diễn giải được.
-            parts.extend(_split_oversized_table(unit, section, chunk_size, chunk_overlap))
+            parts.extend(
+                _split_oversized_table(
+                    unit,
+                    section,
+                    chunk_size,
+                    chunk_overlap,
+                )
+            )
             continue
         if len(unit) > available_size:
             if current:
                 parts.append((prefix + "\n\n".join(current), section, None))
                 current, current_length = [], 0
-            parts.extend(_split_oversized_unit(unit, section, available_size, chunk_overlap))
+            parts.extend(
+                _split_oversized_unit(
+                    unit,
+                    section,
+                    available_size,
+                    chunk_overlap,
+                )
+            )
             continue
         added_length = len(unit) if not current else len(unit) + 2
         if current and current_length + added_length > available_size:

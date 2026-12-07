@@ -1,8 +1,8 @@
 """Atomic original-file storage with path containment checks."""
 from __future__ import annotations
 
-import os
 import hashlib
+import os
 from pathlib import Path
 import tempfile
 from collections.abc import Iterable
@@ -67,7 +67,9 @@ class OriginalFileStorage:
                         raise DocumentValidationError("Upload chunks must be bytes")
                     size_bytes += len(chunk)
                     if size_bytes > max_size_bytes:
-                        raise DocumentValidationError("Upload exceeds its permitted size")
+                        raise DocumentValidationError(
+                            "Upload exceeds its permitted size"
+                        )
                     temporary_file.write(chunk)
                     digest.update(chunk)
                 temporary_file.flush()
@@ -91,7 +93,11 @@ class OriginalFileStorage:
         """Measure all physical original files, including soft-deleted documents."""
         if not self.originals_path.is_dir():
             return 0
-        return sum(path.stat().st_size for path in self.originals_path.rglob("*") if path.is_file())
+        return sum(
+            path.stat().st_size
+            for path in self.originals_path.rglob("*")
+            if path.is_file()
+        )
 
     def new_filename(self, suffix: str) -> str:
         """Return a generated UUID filename preserving the validated extension."""

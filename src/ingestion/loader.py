@@ -5,8 +5,8 @@ from pathlib import Path
 from zipfile import BadZipFile
 
 from docx import Document
-from pypdf.errors import PdfReadError
 from pypdf import PdfReader
+from pypdf.errors import PdfReadError
 
 from src.utils.helpers import get_logger
 
@@ -28,7 +28,9 @@ def load_documents(folder: str = "data") -> list[DocumentRecord]:
         paths = sorted(folder_path.iterdir())
     except OSError as error:
         logger.error("document_folder_unreadable error_type=%s", type(error).__name__)
-        raise RuntimeError("Document folder cannot be read. Verify folder permissions.") from error
+        raise RuntimeError(
+            "Document folder cannot be read. Verify folder permissions."
+        ) from error
 
     documents: list[DocumentRecord] = []
     for path in paths:
@@ -60,8 +62,14 @@ def load_document_file(path: str | Path) -> list[DocumentRecord]:
     try:
         return _load_document(document_path)
     except (OSError, UnicodeError, ValueError, BadZipFile, PdfReadError) as error:
-        logger.error("document_load_failed extension=%s error_type=%s", document_path.suffix.lower(), type(error).__name__)
-        raise RuntimeError("Unable to read document. Verify that it is valid and readable.") from error
+        logger.error(
+            "document_load_failed extension=%s error_type=%s",
+            document_path.suffix.lower(),
+            type(error).__name__,
+        )
+        raise RuntimeError(
+            "Unable to read document. Verify that it is valid and readable."
+        ) from error
 
 
 def _load_document(path: Path) -> list[DocumentRecord]:
@@ -83,7 +91,13 @@ def _load_text_file(path: Path) -> list[DocumentRecord]:
 def _load_pdf_file(path: Path) -> list[DocumentRecord]:
     documents: list[DocumentRecord] = []
     for page_number, page in enumerate(PdfReader(str(path)).pages, start=1):
-        documents.extend(_record_if_not_blank(path.name, page_number, page.extract_text() or ""))
+        documents.extend(
+            _record_if_not_blank(
+                path.name,
+                page_number,
+                page.extract_text() or "",
+            )
+        )
     return documents
 
 
@@ -135,7 +149,11 @@ def _format_docx_table(table) -> str:
     return "\n".join("| " + " | ".join(row) + " |" for row in markdown_rows)
 
 
-def _record_if_not_blank(source: str, page: int | None, text: str) -> list[DocumentRecord]:
+def _record_if_not_blank(
+    source: str,
+    page: int | None,
+    text: str,
+) -> list[DocumentRecord]:
     if not text.strip():
         return []
     return [(source, page, text)]

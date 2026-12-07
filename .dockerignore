@@ -3,6 +3,8 @@
 .env
 .env.*
 !.env.example
+frontend/.env
+frontend/.env.*
 app_storage
 qdrant_storage
 qdrant_docker_metadata

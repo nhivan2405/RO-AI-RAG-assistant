@@ -1,8 +1,36 @@
-.markdown { line-height:1.55; overflow-wrap:anywhere; }
-.markdown :first-child { margin-top:0; }.markdown :last-child { margin-bottom:0; }
-.markdown h1,.markdown h2,.markdown h3 { line-height:1.25; }
-.markdown pre { overflow:auto; padding:13px; border-radius:9px; background:var(--surface-alt); }
-.markdown code { font-family:inherit; font-size:.9em; }
-.markdown table { display:block; max-width:100%; overflow-x:auto; border-collapse:collapse; }
-.markdown th,.markdown td { border:1px solid var(--border); padding:7px 10px; }
-.markdown a { color:var(--accent-text); }
+.markdown {
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.markdown :first-child {
+  margin-top: 0;
+}
+.markdown :last-child {
+  margin-bottom: 0;
+}
+.markdown h1,.markdown h2,.markdown h3 {
+  line-height: 1.25;
+}
+.markdown pre {
+  overflow: auto;
+  padding: 13px;
+  border-radius: 9px;
+  background: var(--surface-alt);
+}
+.markdown code {
+  font-family: inherit;
+  font-size: .9em;
+}
+.markdown table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.markdown th,.markdown td {
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+}
+.markdown a {
+  color: var(--accent-text);
+}

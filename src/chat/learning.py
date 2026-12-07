@@ -30,15 +30,30 @@ def resolve_learning_plan(
         intent = _validate_intent(explicit_intent)
         topic = _extract_topic(question, intent)
         if intent == "explanation" and not topic and not history:
-            return LearningPlan(intent, question, "Bạn muốn tìm hiểu chủ đề hoặc phần nào trong tài liệu? Nêu tên chủ đề để mình tìm đúng nội dung nhé.")
+            return LearningPlan(
+                intent,
+                question,
+                "Bạn muốn tìm hiểu chủ đề hoặc phần nào trong tài liệu? "
+                "Nêu tên chủ đề để mình tìm đúng nội dung nhé.",
+            )
         return LearningPlan(intent, _follow_up_query(question, history), topic=topic)
     normalized = question.casefold()
     if _is_ambiguous_reference(normalized, history):
-        return LearningPlan("qa", question, "Bạn muốn mình tiếp tục dựa trên tài liệu hay chủ đề nào? Hãy chọn tài liệu và nêu rõ phần cần làm nhé.")
+        return LearningPlan(
+            "qa",
+            question,
+            "Bạn muốn mình tiếp tục dựa trên tài liệu hay chủ đề nào? "
+            "Hãy chọn tài liệu và nêu rõ phần cần làm nhé.",
+        )
     intent = _infer_intent(normalized)
     topic = _extract_topic(question, intent)
     if intent == "explanation" and not topic and not history:
-        return LearningPlan(intent, question, "Bạn muốn tìm hiểu chủ đề hoặc phần nào trong tài liệu? Nêu tên chủ đề để mình tìm đúng nội dung nhé.")
+        return LearningPlan(
+            intent,
+            question,
+            "Bạn muốn tìm hiểu chủ đề hoặc phần nào trong tài liệu? "
+            "Nêu tên chủ đề để mình tìm đúng nội dung nhé.",
+        )
     return LearningPlan(intent, _follow_up_query(question, history), topic=topic)
 
 
@@ -52,17 +67,33 @@ def prepare_evidence(
     threshold = float(config["retrieval"]["min_score"])
     top_k = int(config["retrieval"]["top_k"])
     if intent in {"summary", "quiz"} and ordered_hits is not None:
-        retrieval_hits = [hit for hit in ordered_hits if isinstance(hit.get("text"), str) and hit["text"].strip()]
+        retrieval_hits = [
+            hit
+            for hit in ordered_hits
+            if isinstance(hit.get("text"), str) and hit["text"].strip()
+        ]
     else:
         retrieval_hits = Retriever(threshold).filter_hits(hits, top_k)
-    context = build_context(retrieval_hits, token_budget=int(config["prompts"]["context_token_budget"]), preserve_order=intent in {"summary", "quiz"}, question=question)
+    context = build_context(
+        retrieval_hits,
+        token_budget=int(config["prompts"]["context_token_budget"]),
+        preserve_order=intent in {"summary", "quiz"},
+        question=question,
+    )
     return context, retrieval_hits
 
 
 def scoped_history(history: Sequence[Any], document_ids: set[str]) -> list[Any]:
     """Keep only cited messages from the current document selection."""
-    return [message for message in history if message.citations and
-            all(citation.get("document_id") in document_ids for citation in message.citations)]
+    return [
+        message
+        for message in history
+        if message.citations
+        and all(
+            citation.get("document_id") in document_ids
+            for citation in message.citations
+        )
+    ]
 
 
 def _validate_intent(value: str) -> LearningIntent:
@@ -72,11 +103,34 @@ def _validate_intent(value: str) -> LearningIntent:
 
 
 def _infer_intent(question: str) -> LearningIntent:
-    if any(term in question for term in ("tóm tắt", "tóm lược", "tổng hợp", "khái quát", "tổng kết")):
+    if any(
+        term in question
+        for term in ("tóm tắt", "tóm lược", "tổng hợp", "khái quát", "tổng kết")
+    ):
         return "summary"
-    if any(term in question for term in ("giải thích", "làm rõ", "diễn giải", "nói dễ hiểu", "dễ hiểu", "ví dụ")):
+    if any(
+        term in question
+        for term in (
+            "giải thích",
+            "làm rõ",
+            "diễn giải",
+            "nói dễ hiểu",
+            "dễ hiểu",
+            "ví dụ",
+        )
+    ):
         return "explanation"
-    if any(term in question for term in ("câu hỏi ôn tập", "tạo câu hỏi", "đố", "trắc nghiệm", "quiz", "kiểm tra kiến thức")):
+    if any(
+        term in question
+        for term in (
+            "câu hỏi ôn tập",
+            "tạo câu hỏi",
+            "đố",
+            "trắc nghiệm",
+            "quiz",
+            "kiểm tra kiến thức",
+        )
+    ):
         return "quiz"
     return "qa"
 
@@ -124,18 +178,27 @@ def _follow_up_query(question: str, history: Sequence[Any]) -> str:
         return question
     recent_parts = [str(message.content)[:400] for message in history[-4:]]
     for message in history[-4:]:
-        recent_parts.extend(str(citation.get("excerpt", ""))[:300] for citation in message.citations)
+        recent_parts.extend(
+            str(citation.get("excerpt", ""))[:300]
+            for citation in message.citations
+        )
     recent = " ".join(recent_parts)
     return f"{recent} {question}"
 
 
 def _is_contextual_follow_up(question: str) -> bool:
     normalized = question.casefold().strip()
-    return len(normalized.split()) < 8 or any(term in normalized for term in ("điều đó", "ý trên", "phần này", "chủ đề đó", "nói thêm"))
+    return len(normalized.split()) < 8 or any(
+        term in normalized
+        for term in ("điều đó", "ý trên", "phần này", "chủ đề đó", "nói thêm")
+    )
 
 
 def _is_ambiguous_reference(question: str, history: Sequence[Any]) -> bool:
-    has_reference = any(term in question for term in ("cái đó", "điều đó", "phần đó", "nội dung trên", "tiếp tục"))
+    has_reference = any(
+        term in question
+        for term in ("cái đó", "điều đó", "phần đó", "nội dung trên", "tiếp tục")
+    )
     if not has_reference:
         return False
     if not history:

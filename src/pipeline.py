@@ -88,7 +88,9 @@ class RagIndex:
         vectors = self.embedder.embed_texts([chunk.text for chunk in chunks])
         dimension = self.embedder.dimension
         if dimension != self.vector_store.vector_dimension:
-            raise ValueError("Embedding dimension does not match vector store dimension")
+            raise ValueError(
+                "Embedding dimension does not match vector store dimension"
+            )
         self.vector_store.index_chunks(chunks, vectors)
         return dimension
 

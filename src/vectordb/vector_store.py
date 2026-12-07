@@ -46,14 +46,17 @@ class PersistentVectorStore:
         try:
             self.metadata_path.mkdir(parents=True, exist_ok=True)
             self.client = create_qdrant_client(
-                backend,
-                storage_path,
+                backend=backend,
+                storage_path=storage_path,
                 url=url,
                 api_key=api_key,
             )
             self._ensure_compatible_collection()
         except (OSError, RuntimeError, ValueError, sqlite3.Error) as error:
-            logger.error("qdrant_initialization_failed error_type=%s", type(error).__name__)
+            logger.error(
+                "qdrant_initialization_failed error_type=%s",
+                type(error).__name__,
+            )
             raise
 
         logger.info(
@@ -144,7 +147,10 @@ class PersistentVectorStore:
                 query_filter=query_filter,
             )
         except (OSError, RuntimeError, ValueError, sqlite3.Error) as error:
-            logger.error("qdrant_scoped_search_failed error_type=%s", type(error).__name__)
+            logger.error(
+                "qdrant_scoped_search_failed error_type=%s",
+                type(error).__name__,
+            )
             raise
         return _rank_unique_hits(result.points)
 
@@ -190,7 +196,10 @@ class PersistentVectorStore:
                 points_selector=models.FilterSelector(filter=query_filter),
             )
         except (OSError, RuntimeError, ValueError, sqlite3.Error) as error:
-            logger.error("qdrant_document_delete_failed error_type=%s", type(error).__name__)
+            logger.error(
+                "qdrant_document_delete_failed error_type=%s",
+                type(error).__name__,
+            )
             raise
 
     def _ensure_compatible_collection(self) -> None:
@@ -203,7 +212,8 @@ class PersistentVectorStore:
 
         if metadata is not None:
             raise ValueError(
-                f"Collection metadata exists but Qdrant collection '{self.collection_name}' is missing"
+                "Collection metadata exists but Qdrant collection "
+                f"'{self.collection_name}' is missing"
             )
 
         self.client.create_collection(
@@ -219,11 +229,13 @@ class PersistentVectorStore:
     def _validate_existing_collection(self, metadata: dict[str, Any] | None) -> None:
         if metadata is None:
             raise ValueError(
-                f"Collection '{self.collection_name}' has no managed model metadata; re-index into a new collection"
+                f"Collection '{self.collection_name}' has no managed model metadata; "
+                "re-index into a new collection"
             )
         if metadata != self._collection_metadata():
             raise ValueError(
-                f"Collection '{self.collection_name}' is incompatible with model '{self.model_name}' "
+                f"Collection '{self.collection_name}' is incompatible with "
+                f"model '{self.model_name}' "
                 f"or vector dimension {self.vector_dimension}"
             )
 
@@ -231,11 +243,16 @@ class PersistentVectorStore:
         configured_dimension = _get_collection_dimension(collection)
         if configured_dimension != self.vector_dimension:
             raise ValueError(
-                f"Collection '{self.collection_name}' uses dimension {configured_dimension}, "
+                f"Collection '{self.collection_name}' uses dimension "
+                f"{configured_dimension}, "
                 f"not {self.vector_dimension}"
             )
 
-    def _build_point_data(self, chunk: Chunk, vector: Sequence[float]) -> dict[str, Any]:
+    def _build_point_data(
+        self,
+        chunk: Chunk,
+        vector: Sequence[float],
+    ) -> dict[str, Any]:
         self._validate_vector(vector)
         content_hash = _content_hash(chunk)
         point_id = str(uuid.uuid5(POINT_NAMESPACE, chunk.chunk_id))
@@ -367,7 +384,7 @@ def _build_scoped_document_filter(
             ),
             models.FieldCondition(
                 key="document_id", match=models.MatchAny(any=list(document_ids))
-            )
+            ),
         ],
     )
 

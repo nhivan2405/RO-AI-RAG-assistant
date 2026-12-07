@@ -1,13 +1,57 @@
-.pet { width: 100%; max-width: 230px; overflow: visible; }
-.idle { opacity: 1; }
-.body { transform-origin: 120px 180px; animation: float 4s ease-in-out infinite; }
-.eyes { transform-origin: center; animation: blink 6s infinite; }
-.welcome .body, .success .body { animation-duration: 2.8s; }
-.thinking .body { animation-duration: 1.6s; }
-.error .body { animation: shake .45s ease-in-out 2; }
-.sleep .body { animation-duration: 7s; }
-.sleep .eyes { opacity: .35; }
-@keyframes float { 50% { transform: translateY(-9px) rotate(1.5deg); } }
-@keyframes blink { 0%, 45%, 49%, 100% { transform: scaleY(1); } 47% { transform: scaleY(.12); } }
-@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
-@media (prefers-reduced-motion: reduce) { .body, .eyes { animation: none; } }
+.pet {
+  width: 100%;
+  max-width: 230px;
+  overflow: visible;
+}
+.idle {
+  opacity: 1;
+}
+.body {
+  transform-origin: 120px 180px;
+  animation: float 4s ease-in-out infinite;
+}
+.eyes {
+  transform-origin: center;
+  animation: blink 6s infinite;
+}
+.welcome .body, .success .body {
+  animation-duration: 2.8s;
+}
+.thinking .body {
+  animation-duration: 1.6s;
+}
+.error .body {
+  animation: shake .45s ease-in-out 2;
+}
+.sleep .body {
+  animation-duration: 7s;
+}
+.sleep .eyes {
+  opacity: .35;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-9px) rotate(1.5deg);
+  }
+}
+@keyframes blink {
+  0%, 45%, 49%, 100% {
+    transform: scaleY(1);
+  }
+  47% {
+    transform: scaleY(.12);
+  }
+}
+@keyframes shake {
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .body, .eyes {
+    animation: none;
+  }
+}

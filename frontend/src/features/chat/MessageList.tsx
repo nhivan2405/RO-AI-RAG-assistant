@@ -7,17 +7,20 @@ import { RetrievalSummary } from './RetrievalSummary';
 import styles from './MessageList.module.css';
 
 const insufficientMessage =
-  '\u004b\u0068\u00f4\u006e\u0067 \u0074\u00ec\u006d \u0074\u0068\u1ea5\u0079 \u0111\u1ee7 \u0074\u0068\u00f4\u006e\u0067 \u0074\u0069\u006e \u0074\u0072\u006f\u006e\u0067 \u0074\u00e0\u0069 \u006c\u0069\u1ec7\u0075 \u0111\u01b0\u1ee3\u0063 \u0063\u0075\u006e\u0067 \u0063\u1ea5\u0070.';
+  'Không tìm thấy đủ thông tin trong tài liệu được cung cấp.';
+const extractiveFallbackPrefix = 'Trích xuất từ tài liệu';
+
+interface MessageListProps {
+  messages: Message[];
+  pendingQuestion: string;
+  sending: boolean;
+}
 
 export function MessageList({
   messages,
   pendingQuestion,
   sending,
-}: {
-  messages: Message[];
-  pendingQuestion: string;
-  sending: boolean;
-}) {
+}: MessageListProps) {
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -50,9 +53,7 @@ export function MessageList({
 
           <MarkdownContent content={message.content} />
 
-          {message.content.startsWith(
-            '\u0054\u0072\u00ed\u0063\u0068 \u0078\u0075\u1ea5\u0074 \u0074\u1eeb \u0074\u00e0\u0069 \u006c\u0069\u1ec7\u0075',
-          ) && (
+          {message.content.startsWith(extractiveFallbackPrefix) && (
             <p className={styles.fallback}>
               {'Trích xuất từ nguồn khi Gemini tạm thời không khả dụng'}
             </p>

@@ -11,8 +11,10 @@ from src.storage.models import DocumentStatus
 
 
 def reciprocal_rank_fusion(
-    dense: Sequence[dict[str, Any]], lexical: Sequence[dict[str, Any]],
-    top_k: int, rank_constant: int = 60,
+    dense: Sequence[dict[str, Any]],
+    lexical: Sequence[dict[str, Any]],
+    top_k: int,
+    rank_constant: int = 60,
 ) -> list[dict[str, Any]]:
     """Return unique original payloads with normalized RRF relevance scores."""
     if rank_constant <= 0 or top_k <= 0:
@@ -26,24 +28,37 @@ def reciprocal_rank_fusion(
             if name in ranks.get(chunk_id, {}):
                 continue
             ranks.setdefault(chunk_id, {})[name] = position
-            scores[chunk_id] = scores.get(chunk_id, 0.0) + 1 / (rank_constant + position)
+            scores[chunk_id] = (
+                scores.get(chunk_id, 0.0)
+                + 1 / (rank_constant + position)
+            )
             # Ưu tiên payload Dense khi cùng chunk để giữ metadata citation hiện hữu.
             if chunk_id not in by_id or name == "dense":
                 by_id[chunk_id] = hit
     ordered = sorted(scores, key=lambda key: (-scores[key], key))[:top_k]
     maximum = 2 / (rank_constant + 1)
     dense_scores = {str(hit["chunk_id"]): hit["score"] for hit in dense}
-    return [{**by_id[key], "score": scores[key] / maximum,
-             "dense_score": dense_scores.get(key),
-             "retrieval_ranks": ranks[key]} for key in ordered]
+    return [
+        {
+            **by_id[key],
+            "score": scores[key] / maximum,
+            "dense_score": dense_scores.get(key),
+            "retrieval_ranks": ranks[key],
+        }
+        for key in ordered
+    ]
 
 
 class HybridDocumentRetriever:
     """Fall back to Dense when selected documents lack a complete lexical index."""
 
     def __init__(
-        self, dense: DenseDocumentRetriever, lexical: BM25DocumentRetriever,
-        index: BM25Index, storage: DocumentStorageService, rank_constant: int,
+        self,
+        dense: DenseDocumentRetriever,
+        lexical: BM25DocumentRetriever,
+        index: BM25Index,
+        storage: DocumentStorageService,
+        rank_constant: int,
     ) -> None:
         self.dense, self.lexical, self.index = dense, lexical, index
         self.storage, self.rank_constant = storage, rank_constant
@@ -57,7 +72,8 @@ class HybridDocumentRetriever:
             documents[document_id] = (document.sha256, document.index_chunk_count)
         dense_hits = self.dense.search(request)
         lexical_ids = tuple(
-            document_id for document_id, metadata in documents.items()
+            document_id
+            for document_id, metadata in documents.items()
             if self.index.complete(request.user_id, {document_id: metadata})
         )
         if not lexical_ids:
@@ -67,7 +83,17 @@ class HybridDocumentRetriever:
             request.query, request.user_id, lexical_ids, request.top_k
         )
         lexical_hits = self.lexical.search(lexical_request)
-        return reciprocal_rank_fusion(dense_hits, lexical_hits, request.top_k, self.rank_constant)
+        return reciprocal_rank_fusion(
+            dense_hits,
+            lexical_hits,
+            request.top_k,
+            self.rank_constant,
+        )
 
-    def list_chunks(self, user_id: str, document_ids: Sequence[str], limit: int) -> list[dict[str, Any]]:
+    def list_chunks(
+        self,
+        user_id: str,
+        document_ids: Sequence[str],
+        limit: int,
+    ) -> list[dict[str, Any]]:
         return self.dense.list_chunks(user_id, document_ids, limit)

@@ -65,7 +65,8 @@ def supports_derived_result(
             return bool(
                 expected
                 and actual_unit.casefold() == expected.group(2).casefold()
-                and _numeric_value(actual_value)[0] == _numeric_value(expected.group(1))[0]
+                and _numeric_value(actual_value)[0]
+                == _numeric_value(expected.group(1))[0]
             )
         return _numeric_value(calculated)[0] == _numeric_value(result)[0]
     except (CalculationError, InvalidOperation, ValueError):
@@ -77,8 +78,11 @@ def calculate_from_evidence(
 ) -> tuple[str, list[dict[str, Any]]]:
     """Calculate only when source spans connect all operands and units."""
     sources = {item.citation_id: item.excerpt for item in context.citations}
-    available = [(item, sources[item["citation_id"]]) for item in citations
-                 if item["citation_id"] in sources]
+    available = [
+        (item, sources[item["citation_id"]])
+        for item in citations
+        if item["citation_id"] in sources
+    ]
     if not available:
         raise CalculationError("Missing source evidence for the calculation")
     conversion = CONVERSION_REQUEST.fullmatch(expression)
@@ -132,7 +136,11 @@ def _numeric_value_with_grouping(
     return _numeric_value(literal + ("%" if value.endswith("%") else ""))
 
 
-def _unit_bound(facts: list[tuple[dict[str, Any], str]], operands: list[str], unit: str) -> bool:
+def _unit_bound(
+    facts: list[tuple[dict[str, Any], str]],
+    operands: list[str],
+    unit: str,
+) -> bool:
     for operand, (_, span) in zip(operands, facts):
         if operand.endswith("%"):
             continue
@@ -146,10 +154,19 @@ def _related(facts: list[tuple[dict[str, Any], str]]) -> bool:
     spans = [span for _, span in facts]
     if len(set(spans)) == 1:
         return bool(RELATION.search(spans[0]))
-    common = {term for term in set.intersection(*(query_terms(span) for span in spans))
-              if term not in GENERIC_ENTITIES and not any(character.isdigit() for character in term)}
-    targets = {value.casefold() for span in spans for match in APPLIES_TO.finditer(span)
-               for value in match.groups() if value}
+    common = {
+        term
+        for term in set.intersection(*(query_terms(span) for span in spans))
+        if term not in GENERIC_ENTITIES
+        and not any(character.isdigit() for character in term)
+    }
+    targets = {
+        value.casefold()
+        for span in spans
+        for match in APPLIES_TO.finditer(span)
+        for value in match.groups()
+        if value
+    }
     return bool(common & targets)
 
 
@@ -183,9 +200,14 @@ def _convert_grounded_measure(
                     factor = first_value / second_value if second_value else None
                     conversion_sources.append(item)
     if not measure_sources or not conversion_sources or factor is None:
-        raise CalculationError("The selected evidence does not support this unit conversion")
+        raise CalculationError(
+            "The selected evidence does not support this unit conversion"
+        )
     converted = calculate(f"{value} * {format(factor, 'f')}")
-    supporting = {item["citation_id"]: item for item in measure_sources + conversion_sources}
+    supporting = {
+        item["citation_id"]: item
+        for item in measure_sources + conversion_sources
+    }
     return f"{converted} {request.group('target')}", list(supporting.values())
 
 

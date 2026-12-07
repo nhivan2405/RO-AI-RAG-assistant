@@ -1,12 +1,12 @@
 """Coordinate document validation, original-file writes, and metadata persistence."""
 from __future__ import annotations
 
-from datetime import datetime, timezone
 from collections.abc import Iterable
+from datetime import datetime, timezone
 import hashlib
 import mimetypes
 from pathlib import Path
-from typing import Mapping, Any
+from typing import Any, Mapping
 from uuid import uuid4
 
 from src.config import load_config
@@ -100,7 +100,9 @@ class DocumentStorageService:
                 stored_filename, chunks, self.settings.max_file_size_bytes
             )
         except DocumentValidationError as error:
-            raise StorageLimitError("Document exceeds the configured file size limit") from error
+            raise StorageLimitError(
+                "Document exceeds the configured file size limit"
+            ) from error
         existing_document = self.repository.find_active_by_sha256(content_hash, owner_id)
         if existing_document is not None:
             self.file_storage.remove(stored_filename)
@@ -133,7 +135,11 @@ class DocumentStorageService:
         """Return persisted metadata without reading document content."""
         return self.repository.get(document_id, owner_id)
 
-    def soft_delete_document(self, document_id: str, owner_id: str | None = None) -> bool:
+    def soft_delete_document(
+        self,
+        document_id: str,
+        owner_id: str | None = None,
+    ) -> bool:
         """Soft-delete metadata while retaining the original file for later policy."""
         return self.repository.soft_delete(document_id, owner_id)
 
@@ -145,7 +151,11 @@ class DocumentStorageService:
             raise StorageLimitError("Document exceeds the configured file size limit")
         return suffix
 
-    def _reject_duplicate_content(self, content_hash: str, owner_id: str | None) -> None:
+    def _reject_duplicate_content(
+        self,
+        content_hash: str,
+        owner_id: str | None,
+    ) -> None:
         existing_document = self.repository.find_active_by_sha256(content_hash, owner_id)
         if existing_document is not None:
             raise DuplicateContentError(existing_document.id)
@@ -163,7 +173,10 @@ class DocumentStorageService:
         return suffix
 
     def _enforce_active_document_limit(self, owner_id: str | None) -> None:
-        if self.repository.active_document_count(owner_id) >= self.settings.max_active_documents:
+        if (
+            self.repository.active_document_count(owner_id)
+            >= self.settings.max_active_documents
+        ):
             raise StorageLimitError("Active document limit has been reached")
 
     def _build_record(

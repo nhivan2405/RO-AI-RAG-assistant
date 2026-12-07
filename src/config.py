@@ -41,7 +41,11 @@ DEFAULT_CONFIG: dict[str, dict[str, Any]] = {
         "summary_max_processing_seconds": 120,
         "summary_max_context_chars": 40000,
     },
-    "llm": {"timeout_seconds": 30, "temperature": 0.0, "claim_validation_mode": "advisory"},
+    "llm": {
+        "timeout_seconds": 30,
+        "temperature": 0.0,
+        "claim_validation_mode": "advisory",
+    },
     "evaluation": {
         "embedding_models": [
             "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
@@ -108,12 +112,18 @@ def _validate_config(config: dict[str, dict[str, Any]]) -> None:
 
     chunk_size = chunking["chunk_size"]
     chunk_overlap = chunking["chunk_overlap"]
-    if not isinstance(chunk_size, int) or isinstance(chunk_size, bool) or chunk_size <= 0:
+    if (
+        not isinstance(chunk_size, int)
+        or isinstance(chunk_size, bool)
+        or chunk_size <= 0
+    ):
         raise ValueError("chunking.chunk_size must be a positive integer")
     if not isinstance(chunk_overlap, int) or isinstance(chunk_overlap, bool):
         raise ValueError("chunking.chunk_overlap must be an integer")
     if not 0 <= chunk_overlap < chunk_size:
-        raise ValueError("chunking.chunk_overlap must satisfy 0 <= overlap < chunk_size")
+        raise ValueError(
+            "chunking.chunk_overlap must satisfy 0 <= overlap < chunk_size"
+        )
 
     top_k = config["retrieval"]["top_k"]
     if not isinstance(top_k, int) or isinstance(top_k, bool) or top_k <= 0:
@@ -122,19 +132,29 @@ def _validate_config(config: dict[str, dict[str, Any]]) -> None:
     retrieval = config["retrieval"]
     if not isinstance(retrieval["advanced_enabled"], bool):
         raise ValueError("retrieval.advanced_enabled must be a boolean")
-    if (not isinstance(retrieval["multi_hop_limit"], int)
-            or isinstance(retrieval["multi_hop_limit"], bool)
-            or not 0 <= retrieval["multi_hop_limit"] <= 3):
+    if (
+        not isinstance(retrieval["multi_hop_limit"], int)
+        or isinstance(retrieval["multi_hop_limit"], bool)
+        or not 0 <= retrieval["multi_hop_limit"] <= 3
+    ):
         raise ValueError("retrieval.multi_hop_limit must be between 0 and 3")
     if retrieval["strategy"] not in {"dense", "hybrid"}:
         raise ValueError("retrieval.strategy must be 'dense' or 'hybrid'")
-    if not isinstance(retrieval["rrf_k"], int) or isinstance(retrieval["rrf_k"], bool) or retrieval["rrf_k"] <= 0:
+    if (
+        not isinstance(retrieval["rrf_k"], int)
+        or isinstance(retrieval["rrf_k"], bool)
+        or retrieval["rrf_k"] <= 0
+    ):
         raise ValueError("retrieval.rrf_k must be a positive integer")
     for key, lower, upper in (("bm25_k1", 0, None), ("bm25_b", 0, 1)):
         value = retrieval[key]
-        if (not isinstance(value, (int, float)) or isinstance(value, bool)
-                or value < lower or (upper is None and value == lower)
-                or (upper is not None and value > upper)):
+        if (
+            not isinstance(value, (int, float))
+            or isinstance(value, bool)
+            or value < lower
+            or (upper is None and value == lower)
+            or (upper is not None and value > upper)
+        ):
             raise ValueError(f"retrieval.{key} is outside its supported range")
 
     min_score = config["retrieval"]["min_score"]
@@ -146,7 +166,10 @@ def _validate_config(config: dict[str, dict[str, Any]]) -> None:
         raise ValueError("retrieval.min_score must be a number between 0 and 1")
 
     for section, key in (("models", "embedding"), ("models", "gemini")):
-        if not isinstance(config[section][key], str) or not config[section][key].strip():
+        if (
+            not isinstance(config[section][key], str)
+            or not config[section][key].strip()
+        ):
             raise ValueError(f"{section}.{key} must be a non-empty string")
 
     vectordb = config["vectordb"]
@@ -166,7 +189,10 @@ def _validate_config(config: dict[str, dict[str, Any]]) -> None:
 
     logging_config = config["logging"]
     level = logging_config["level"]
-    if not isinstance(level, str) or logging.getLevelName(level.upper()) == f"Level {level.upper()}":
+    if (
+        not isinstance(level, str)
+        or logging.getLevelName(level.upper()) == f"Level {level.upper()}"
+    ):
         raise ValueError("logging.level must be a valid logging level")
     log_file = logging_config["file"]
     if not isinstance(log_file, str) or not log_file.strip():
@@ -190,11 +216,18 @@ def _validate_config(config: dict[str, dict[str, Any]]) -> None:
             raise ValueError(f"prompts.{key} must be a positive integer")
 
     timeout_seconds = config["llm"]["timeout_seconds"]
-    if not isinstance(timeout_seconds, int) or isinstance(timeout_seconds, bool) or timeout_seconds <= 0:
+    if (
+        not isinstance(timeout_seconds, int)
+        or isinstance(timeout_seconds, bool)
+        or timeout_seconds <= 0
+    ):
         raise ValueError("llm.timeout_seconds must be a positive integer")
     temperature = config["llm"]["temperature"]
-    if (not isinstance(temperature, (int, float)) or isinstance(temperature, bool)
-            or not 0 <= temperature <= 2):
+    if (
+        not isinstance(temperature, (int, float))
+        or isinstance(temperature, bool)
+        or not 0 <= temperature <= 2
+    ):
         raise ValueError("llm.temperature must be a number between 0 and 2")
     if config["llm"]["claim_validation_mode"] not in {"advisory", "strict"}:
         raise ValueError("llm.claim_validation_mode must be advisory or strict")
@@ -238,7 +271,9 @@ def _validate_config(config: dict[str, dict[str, Any]]) -> None:
         isinstance(extension, str) and extension.startswith(".")
         for extension in allowed_extensions
     ):
-        raise ValueError("application.allowed_extensions must contain dotted extensions")
+        raise ValueError(
+            "application.allowed_extensions must contain dotted extensions"
+        )
     for key in (
         "max_file_size_bytes",
         "max_active_documents",
@@ -250,7 +285,10 @@ def _validate_config(config: dict[str, dict[str, Any]]) -> None:
         if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
             raise ValueError(f"application.{key} must be a positive integer")
     if application["vector_collection_name"] == vectordb["collection_name"]:
-        raise ValueError("application.vector_collection_name must differ from vectordb.collection_name")
+        raise ValueError(
+            "application.vector_collection_name must differ from "
+            "vectordb.collection_name"
+        )
 
     session_ttl_seconds = config["auth"]["session_ttl_seconds"]
     if (

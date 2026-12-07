@@ -1,4 +1,10 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from 'react';
 
 type Theme = 'light' | 'dark';
 interface PreferencesContextValue {
@@ -9,13 +15,21 @@ const PreferencesContext = createContext<PreferencesContextValue | null>(null);
 
 function initialTheme(): Theme {
   const stored = localStorage.getItem('ro-ai-theme');
-  return stored === 'light' || stored === 'dark' ? stored : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  if (stored === 'light' || stored === 'dark') return stored;
+  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
 export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(initialTheme);
-  useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('ro-ai-theme', theme); }, [theme]);
-  return <PreferencesContext.Provider value={{ theme, setTheme }}>{children}</PreferencesContext.Provider>;
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('ro-ai-theme', theme);
+  }, [theme]);
+  return (
+    <PreferencesContext.Provider value={{ theme, setTheme }}>
+      {children}
+    </PreferencesContext.Provider>
+  );
 }
 
 export function usePreferences() {

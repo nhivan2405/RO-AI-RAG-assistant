@@ -1,15 +1,83 @@
-.newConversation { display:block; width:100%; margin-bottom:12px; padding:10px 12px; border:1px solid var(--ice); border-radius:8px; background:var(--ice); color:var(--navy); font-weight:bold; text-align:center; }
-.newConversation:hover { background:var(--cyan); }
-.newConversation:disabled { opacity:.7; }
-.history { margin:8px 8px 0; padding-top:14px; border-top:1px solid var(--cyan); min-height:0; flex:1; overflow:auto; }
-.history h2 { margin:0 0 10px; font-size:.9rem; color:var(--ice); }
-.history p { color:var(--ice); font-size:.86rem; line-height:1.4; }
-.history nav { display:grid; gap:3px; }
-.historyRow { display:flex; min-width:0; align-items:center; }
-.historyRow .item { min-width:0; flex:1; }
-.historyRow button { flex:none; width:26px; height:30px; border:0; border-radius:5px; background:transparent; color:var(--ice); }
-.historyRow button:hover { background:#ffffff20; }
-.item { color:var(--ice); text-decoration:none; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:8px; border-radius:7px; }
-.item:hover,.active { background:#ffffff20; }
-.all { display:inline-block; color:var(--ice); margin:12px 8px; font-size:.88rem; }
-.error { color:var(--ice)!important; }
+.newConversation {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--ice);
+  border-radius: 8px;
+  background: var(--ice);
+  color: var(--navy);
+  font-weight: bold;
+  text-align: center;
+}
+.newConversation:hover {
+  background: var(--cyan);
+}
+.newConversation:disabled {
+  opacity: .7;
+}
+.history {
+  margin: 8px 8px 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--cyan);
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+}
+.history h2 {
+  margin: 0 0 10px;
+  font-size: .9rem;
+  color: var(--ice);
+}
+.history p {
+  color: var(--ice);
+  font-size: .86rem;
+  line-height: 1.4;
+}
+.history nav {
+  display: grid;
+  gap: 3px;
+}
+.historyRow {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+}
+.historyRow .item {
+  min-width: 0;
+  flex: 1;
+}
+.historyRow button {
+  flex: none;
+  width: 26px;
+  height: 30px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ice);
+}
+.historyRow button:hover {
+  background: #ffffff20;
+}
+.item {
+  color: var(--ice);
+  text-decoration: none;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 8px;
+  border-radius: 7px;
+}
+.item:hover,.active {
+  background: #ffffff20;
+}
+.all {
+  display: inline-block;
+  color: var(--ice);
+  margin: 12px 8px;
+  font-size: .88rem;
+}
+.error {
+  color: var(--ice)!important;
+}

@@ -20,7 +20,11 @@ class Retriever:
     def is_answerable(self, hits: Sequence[dict[str, Any]]) -> bool:
         """Trả về liệu hit tốt nhất có đạt ngưỡng để trả lời hay không."""
         if not hits:
-            logger.info("retrieval_decision status=REJECTED top_score=none min_score=%s", self.min_score)
+            logger.info(
+                "retrieval_decision status=REJECTED "
+                "top_score=none min_score=%s",
+                self.min_score,
+            )
             return False
         top_score = float(hits[0]["score"])
         is_accepted = top_score >= self.min_score

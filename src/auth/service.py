@@ -7,7 +7,11 @@ from typing import Any, Mapping
 from uuid import uuid4
 
 from src.auth.config import AuthSettings
-from src.auth.exceptions import InvalidCredentialsError, InvalidSessionError, RegistrationError
+from src.auth.exceptions import (
+    InvalidCredentialsError,
+    InvalidSessionError,
+    RegistrationError,
+)
 from src.auth.models import SessionRecord, UserRecord
 from src.auth.repository import SessionRepository, UserRepository
 from src.auth.security import (

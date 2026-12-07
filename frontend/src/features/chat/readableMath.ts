@@ -1,16 +1,37 @@
 const commands: Record<string, string> = {
-  times: ' × ', cdot: ' × ', div: ' / ', pm: ' ± ', leq: ' ≤ ', le: ' ≤ ',
-  geq: ' ≥ ', ge: ' ≥ ', neq: ' ≠ ', approx: ' ≈ ', infty: '∞',
-  alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', pi: 'π', theta: 'θ',
+  times: ' × ',
+  cdot: ' × ',
+  div: ' / ',
+  pm: ' ± ',
+  leq: ' ≤ ',
+  le: ' ≤ ',
+  geq: ' ≥ ',
+  ge: ' ≥ ',
+  neq: ' ≠ ',
+  approx: ' ≈ ',
+  infty: '∞',
+  alpha: 'α',
+  beta: 'β',
+  gamma: 'γ',
+  delta: 'δ',
+  pi: 'π',
+  theta: 'θ',
 };
 
-function braced(value: string, start: number): { body: string; end: number } | null {
+interface BracedExpression {
+  body: string;
+  end: number;
+}
+
+function braced(value: string, start: number): BracedExpression | null {
   if (value[start] !== '{') return null;
   let depth = 0;
   for (let index = start; index < value.length; index += 1) {
     if (value[index] === '{') depth += 1;
     if (value[index] === '}') depth -= 1;
-    if (depth === 0) return { body: value.slice(start + 1, index), end: index + 1 };
+    if (depth === 0) {
+      return { body: value.slice(start + 1, index), end: index + 1 };
+    }
   }
   return null;
 }
@@ -53,7 +74,14 @@ function renderExpression(value: string): string | null {
         index = argument.end;
         continue;
       }
-      const replacement = name === '%' ? '%' : name === '{' ? '{' : name === '}' ? '}' : commands[name];
+      const replacement =
+        name === '%'
+          ? '%'
+          : name === '{'
+            ? '{'
+            : name === '}'
+              ? '}'
+              : commands[name];
       if (replacement === undefined) return null;
       result += replacement;
       index += command[0].length;
@@ -89,7 +117,15 @@ function hasMathSignal(expression: string): boolean {
 function renderOutsideCode(value: string): string {
   let result = '';
   for (let index = 0; index < value.length;) {
-    const opener = value.startsWith('$$', index) ? '$$' : value.startsWith('\\[', index) ? '\\[' : value.startsWith('\\(', index) ? '\\(' : value[index] === '$' ? '$' : '';
+    const opener = value.startsWith('$$', index)
+      ? '$$'
+      : value.startsWith('\\[', index)
+        ? '\\['
+        : value.startsWith('\\(', index)
+          ? '\\('
+          : value[index] === '$'
+            ? '$'
+            : '';
     if (!opener) {
       result += value[index];
       index += 1;
@@ -122,6 +158,10 @@ function renderOutsideCode(value: string): string {
 }
 
 export function readableMath(content: string): string {
-  return content.split(/(```[\s\S]*?```|`[^`\n]*`)/g)
-    .map((part, index) => index % 2 ? part : renderOutsideCode(part)).join('');
+  return content
+    .split(/(```[\s\S]*?```|`[^`\n]*`)/g)
+    .map((part, index) =>
+      index % 2 ? part : renderOutsideCode(part),
+    )
+    .join('');
 }

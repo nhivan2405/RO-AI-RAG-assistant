@@ -40,7 +40,10 @@ class UserRepository:
         """Return one user by ID when present."""
         self.database.initialize()
         with self.database.transaction() as connection:
-            row = connection.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+            row = connection.execute(
+                "SELECT * FROM users WHERE id = ?",
+                (user_id,),
+            ).fetchone()
         return _to_user(row) if row is not None else None
 
 
@@ -130,7 +133,11 @@ def _to_session(row: sqlite3.Row) -> SessionRecord:
         token_hash=str(row["token_hash"]),
         created_at=_from_timestamp(str(row["created_at"])),
         expires_at=_from_timestamp(str(row["expires_at"])),
-        revoked_at=_from_timestamp(str(row["revoked_at"])) if row["revoked_at"] else None,
+        revoked_at=(
+            _from_timestamp(str(row["revoked_at"]))
+            if row["revoked_at"]
+            else None
+        ),
     )
 
 

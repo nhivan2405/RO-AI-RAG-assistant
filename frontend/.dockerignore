@@ -1,0 +1,9 @@
+.env
+.env.*
+.git
+.npm-cache
+.vite
+coverage
+dist
+node_modules
+*.tsbuildinfo

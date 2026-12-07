@@ -1,4 +1,4 @@
-"""Index stored documents through existing ingestion, chunking, and embedding components."""
+"""Index stored documents through ingestion, chunking, and embedding components."""
 from __future__ import annotations
 
 from collections.abc import Callable, Iterator, Mapping
@@ -32,7 +32,9 @@ class DocumentIndexService:
         config: Mapping[str, Mapping[str, Any]],
         storage_service: DocumentStorageService,
         embedder_factory: Callable[[str], Embedder] = Embedder,
-        vector_store_factory: Callable[..., PersistentVectorStore] = PersistentVectorStore,
+        vector_store_factory: Callable[..., PersistentVectorStore] = (
+            PersistentVectorStore
+        ),
     ) -> None:
         self.config = config
         self.storage_service = storage_service
@@ -56,7 +58,9 @@ class DocumentIndexService:
             vector_store = self._create_vector_store(embedder.expected_dimension)
             vector_store.delete_document(document.id, owner_id)
             self._index_chunk_batches(vector_store, embedder, chunks)
-            self.lexical_index.replace_document(owner_id, document.id, document.sha256, chunks)
+            self.lexical_index.replace_document(
+                owner_id, document.id, document.sha256, chunks
+            )
             if not self.storage_service.repository.mark_indexed(
                 document.id, owner_id, len(chunks)
             ):
@@ -75,7 +79,7 @@ class DocumentIndexService:
                 vector_store.close()
 
     def delete_document(self, document_id: str, owner_id: str) -> bool:
-        """Delete owned vectors before soft-deleting metadata and retaining the original."""
+        """Delete owned vectors, then soft-delete metadata and retain the original."""
         document = self._get_owned_document(document_id, owner_id)
         if document.status in {
             DocumentStatus.INDEXING,

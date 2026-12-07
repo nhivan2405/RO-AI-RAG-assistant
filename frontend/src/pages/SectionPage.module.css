@@ -1,8 +1,41 @@
-.page { width:100%; max-width:850px; height:100%; overflow:auto; margin:0 auto; }
-.eyebrow { color:var(--accent-text); font-weight:bold; letter-spacing:.15em; font-size:.8rem; }
-.page h1 { font-size:clamp(2.4rem,5vw,4rem); margin:10px 0; }
-.page>p:not(.eyebrow) { color:var(--muted); font-size:1.16rem; line-height:1.5; }
-.panel { margin-top:35px; padding:35px; border:1px solid var(--border); background:var(--surface); border-radius:19px; box-shadow:var(--shadow); }
-.panel h2 { margin-top:0; }
-.panel p { color:var(--muted); line-height:1.5; }
-.panel a { color:var(--accent-text); font-weight:bold; }
+.page {
+  width: 100%;
+  max-width: 850px;
+  height: 100%;
+  overflow: auto;
+  margin: 0 auto;
+}
+.eyebrow {
+  color: var(--accent-text);
+  font-weight: bold;
+  letter-spacing: .15em;
+  font-size: .8rem;
+}
+.page h1 {
+  font-size: clamp(2.4rem,5vw,4rem);
+  margin: 10px 0;
+}
+.page>p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 1.16rem;
+  line-height: 1.5;
+}
+.panel {
+  margin-top: 35px;
+  padding: 35px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 19px;
+  box-shadow: var(--shadow);
+}
+.panel h2 {
+  margin-top: 0;
+}
+.panel p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+.panel a {
+  color: var(--accent-text);
+  font-weight: bold;
+}

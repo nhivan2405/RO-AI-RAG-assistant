@@ -11,7 +11,11 @@ from src.retrieval.retriever import FALLBACK_MESSAGE, Retriever
 from src.utils.helpers import get_logger, setup_logging
 
 
-def _print_retrieval_diagnostic(hits, retriever: Retriever, is_answerable: bool) -> None:
+def _print_retrieval_diagnostic(
+    hits,
+    retriever: Retriever,
+    is_answerable: bool,
+) -> None:
     """In trạng thái ngưỡng để hỗ trợ kiểm tra retrieval không dùng LLM."""
     top_score = f"{float(hits[0]['score']):.4f}" if hits else "N/A"
     decision = "ACCEPTED" if is_answerable else "REJECTED"
@@ -24,9 +28,20 @@ def _print_retrieval_diagnostic(hits, retriever: Retriever, is_answerable: bool)
 def main() -> None:
     load_dotenv()
     parser = argparse.ArgumentParser()
-    parser.add_argument("--question", default="Sinh viên được mượn bao nhiêu quyển sách?")
-    parser.add_argument("--no-llm", action="store_true", help="retrieval only; no Gemini API")
-    parser.add_argument("--gemini", action="store_true", help="call Gemini with grounded evidence")
+    parser.add_argument(
+        "--question",
+        default="Sinh viên được mượn bao nhiêu quyển sách?",
+    )
+    parser.add_argument(
+        "--no-llm",
+        action="store_true",
+        help="retrieval only; no Gemini API",
+    )
+    parser.add_argument(
+        "--gemini",
+        action="store_true",
+        help="call Gemini with grounded evidence",
+    )
     parser.add_argument("--data", default="data")
     args = parser.parse_args()
     config = load_config()
@@ -36,7 +51,9 @@ def main() -> None:
     try:
         documents = load_documents(args.data)
         chunk_size = int(os.getenv("CHUNK_SIZE", config["chunking"]["chunk_size"]))
-        chunk_overlap = int(os.getenv("CHUNK_OVERLAP", config["chunking"]["chunk_overlap"]))
+        chunk_overlap = int(
+            os.getenv("CHUNK_OVERLAP", config["chunking"]["chunk_overlap"])
+        )
         chunks = chunk_documents(
             documents,
             chunk_size,

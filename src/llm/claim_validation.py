@@ -11,7 +11,9 @@ from src.chat.grounded_calculation import supports_derived_result
 from src.prompts.context_builder import referenced_citation_ids
 
 
-LITERAL = re.compile(r"(?<![\w])(?:[A-Z][A-Z0-9]*-[A-Z0-9-]+|\d+(?:[.,]\d+)*%?)(?![\w])")
+LITERAL = re.compile(
+    r"(?<![\w])(?:[A-Z][A-Z0-9]*-[A-Z0-9-]+|\d+(?:[.,]\d+)*%?)(?![\w])"
+)
 CLAUSE = re.compile(r"[;!?\n]|,(?!\d)|\.(?!\d)")
 CITATION_RUN = re.compile(r"(?<!\\)\[\d+\](?!\()(?:[ \t,]*\[\d+\](?!\())*")
 CODE = re.compile(r"(?s)```.*?```|`[^`\n]*`|\[[^\]]*\]\([^)]*\)")
@@ -40,7 +42,10 @@ def unsupported_literals(answer: str, citations: Sequence[Mapping[str, Any]]) ->
     return _validate_claims(answer, citations, advisory=False)
 
 
-def confirmed_unsupported_claims(answer: str, citations: Sequence[Mapping[str, Any]]) -> bool:
+def confirmed_unsupported_claims(
+    answer: str,
+    citations: Sequence[Mapping[str, Any]],
+) -> bool:
     """Validate literal facts, arithmetic and explicit exceptions."""
     return _validate_claims(answer, citations, advisory=True)
 
@@ -57,7 +62,11 @@ def _validate_claims(
     # Giữ biểu thức Markdown inline để phép tính vẫn được kiểm tra.
     visible = re.sub(
         r"`([^`\n]+)`",
-        lambda match: match.group(1) if EQUATION.search(match.group(1)) else match.group(0),
+        lambda match: (
+            match.group(1)
+            if EQUATION.search(match.group(1))
+            else match.group(0)
+        ),
         answer,
     )
     visible = ORDERED_LIST_MARKER.sub("", CODE.sub("", visible))
@@ -242,7 +251,10 @@ def _unsupported_claim(
 
 
 def _has_phrase(text: str, phrases: tuple[str, ...]) -> bool:
-    return any(re.search(rf"(?<!\w){re.escape(phrase)}(?!\w)", text) for phrase in phrases)
+    return any(
+        re.search(rf"(?<!\w){re.escape(phrase)}(?!\w)", text)
+        for phrase in phrases
+    )
 
 
 def _canonical(value: str) -> str:
@@ -251,5 +263,10 @@ def _canonical(value: str) -> str:
 
 def _is_missing_evidence_notice(claim: str) -> bool:
     text = claim.casefold()
-    return any(phrase in text for phrase in ("chưa có nguồn", "không có bằng chứng",
-                                           "thiếu bằng chứng", "not in the provided evidence"))
+    missing_evidence_phrases = (
+        "chưa có nguồn",
+        "không có bằng chứng",
+        "thiếu bằng chứng",
+        "not in the provided evidence",
+    )
+    return any(phrase in text for phrase in missing_evidence_phrases)

@@ -34,7 +34,10 @@ class KnowledgeService:
         store = self._store(embedder.expected_dimension)
         try:
             self._ensure_index(store, embedder)
-            return store.search(embedder.embed_query(question), int(self.config["retrieval"]["top_k"]))
+            return store.search(
+                embedder.embed_query(question),
+                int(self.config["retrieval"]["top_k"]),
+            )
         finally:
             store.close()
 
@@ -54,18 +57,51 @@ class KnowledgeService:
     def _remove_previous_guide(self, store: PersistentVectorStore) -> None:
         store.client.delete(
             collection_name=store.collection_name,
-            points_selector=models.FilterSelector(filter=models.Filter(must=[models.FieldCondition(key="document_id", match=models.MatchValue(value=GUIDE_DOCUMENT_ID))])),
+            points_selector=models.FilterSelector(
+                filter=models.Filter(
+                    must=[
+                        models.FieldCondition(
+                            key="document_id",
+                            match=models.MatchValue(value=GUIDE_DOCUMENT_ID),
+                        )
+                    ]
+                )
+            ),
         )
 
     def _store(self, dimension: int) -> PersistentVectorStore:
         path = self.config["application"]["vector_storage_path"]
-        return PersistentVectorStore(path, COLLECTION_NAME, self.config["models"]["embedding"], dimension, metadata_path=path)
+        return PersistentVectorStore(
+            path,
+            COLLECTION_NAME,
+            self.config["models"]["embedding"],
+            dimension,
+            metadata_path=path,
+        )
 
 
 def _guide_chunks(content: str, config: Mapping[str, Mapping[str, Any]]) -> list[Chunk]:
     chunking = config["chunking"]
-    chunks = chunk_documents([(GUIDE_SOURCE, None, content)], int(chunking["chunk_size"]), int(chunking["chunk_overlap"]), str(chunking["strategy"]))
-    return [Chunk(chunk.text, GUIDE_SOURCE, chunk.page, f"{GUIDE_DOCUMENT_ID}:c{index}", chunk.section, chunk.split_reason, document_id=GUIDE_DOCUMENT_ID, filename=GUIDE_SOURCE, chunk_index=index) for index, chunk in enumerate(chunks)]
+    chunks = chunk_documents(
+        [(GUIDE_SOURCE, None, content)],
+        int(chunking["chunk_size"]),
+        int(chunking["chunk_overlap"]),
+        str(chunking["strategy"]),
+    )
+    return [
+        Chunk(
+            chunk.text,
+            GUIDE_SOURCE,
+            chunk.page,
+            f"{GUIDE_DOCUMENT_ID}:c{index}",
+            chunk.section,
+            chunk.split_reason,
+            document_id=GUIDE_DOCUMENT_ID,
+            filename=GUIDE_SOURCE,
+            chunk_index=index,
+        )
+        for index, chunk in enumerate(chunks)
+    ]
 
 
 def _guide_path() -> Path:

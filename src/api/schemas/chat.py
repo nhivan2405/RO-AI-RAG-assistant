@@ -48,7 +48,10 @@ class ChatRequest(BaseModel):
     document_ids: list[str] = Field(default_factory=list, max_length=20)
     conversation_id: str | None = None
     calculation_expression: str | None = Field(default=None, max_length=200)
-    learning_intent: str | None = Field(default=None, pattern="^(qa|summary|explanation|quiz)$")
+    learning_intent: str | None = Field(
+        default=None,
+        pattern="^(qa|summary|explanation|quiz)$",
+    )
 
 
 class ChatResponse(BaseModel):

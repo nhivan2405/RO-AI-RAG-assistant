@@ -12,7 +12,11 @@ from src.api.schemas.auth import (
     RegistrationRequest,
     UserResponse,
 )
-from src.auth.exceptions import InvalidCredentialsError, InvalidSessionError, RegistrationError
+from src.auth.exceptions import (
+    InvalidCredentialsError,
+    InvalidSessionError,
+    RegistrationError,
+)
 from src.auth.models import UserRecord
 from src.auth.service import AuthenticationService
 
@@ -20,7 +24,11 @@ from src.auth.service import AuthenticationService
 router = APIRouter(prefix="/auth", tags=["authentication"])
 
 
-@router.post("/register", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/register",
+    response_model=UserResponse,
+    status_code=status.HTTP_201_CREATED,
+)
 def register(
     request: RegistrationRequest,
     service: AuthenticationService = Depends(get_authentication_service),
@@ -29,7 +37,10 @@ def register(
     try:
         user = service.register(request.email, request.password)
     except RegistrationError as error:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(error)) from error
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=str(error),
+        ) from error
     return _to_user_response(user)
 
 
@@ -66,7 +77,10 @@ def logout(
     try:
         service.logout(token)
     except InvalidSessionError as error:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Authentication is required") from error
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Authentication is required",
+        ) from error
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 

@@ -17,7 +17,11 @@ class RetrievalRequest:
     top_k: int
 
     def __post_init__(self) -> None:
-        if not self.user_id or not self.document_ids or any(not item for item in self.document_ids):
+        if (
+            not self.user_id
+            or not self.document_ids
+            or any(not item for item in self.document_ids)
+        ):
             raise ValueError("Scoped retrieval requires a user and selected documents")
 
 
@@ -38,7 +42,9 @@ class DenseDocumentRetriever:
         self,
         config: Mapping[str, Mapping[str, Any]],
         embedder_factory: Callable[[str], Embedder] = Embedder,
-        vector_store_factory: Callable[..., PersistentVectorStore] = PersistentVectorStore,
+        vector_store_factory: Callable[..., PersistentVectorStore] = (
+            PersistentVectorStore
+        ),
     ) -> None:
         self.config = config
         self.embedder_factory = embedder_factory
@@ -60,7 +66,8 @@ class DenseDocumentRetriever:
     ) -> list[dict[str, Any]]:
         if not user_id or not document_ids or any(not item for item in document_ids):
             raise ValueError("Scoped retrieval requires a user and selected documents")
-        store = self._create_store(MODEL_DIMENSIONS[str(self.config["models"]["embedding"])])
+        model_name = str(self.config["models"]["embedding"])
+        store = self._create_store(MODEL_DIMENSIONS[model_name])
         try:
             return store.list_document_chunks(user_id, document_ids, limit)
         finally:

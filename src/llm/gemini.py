@@ -5,9 +5,9 @@ import os
 from pathlib import Path
 import time
 from typing import Any, Sequence
-import httpx
 
 from dotenv import load_dotenv
+import httpx
 
 from src.prompts.context_builder import Citation, ContextBundle, referenced_citation_ids
 from src.retrieval.retriever import FALLBACK_MESSAGE
@@ -127,8 +127,14 @@ def generate_grounded_answer(
             reason,
             _provider_status(error),
         )
-        error_class = GeminiUnavailableError if _is_transient_error(error) else RuntimeError
-        failure = error_class("Gemini request failed. Check API availability and quota.")
+        error_class = (
+            GeminiUnavailableError
+            if _is_transient_error(error)
+            else RuntimeError
+        )
+        failure = error_class(
+            "Gemini request failed. Check API availability and quota."
+        )
         failure.diagnostic_reason = reason
         if isinstance(error, InvalidCitationError) and answer:
             failure.failed_answer = answer
@@ -150,8 +156,15 @@ def _failure_reason(error: Exception, stage: str) -> str:
 def generation_failure_reason(error: RuntimeError) -> str:
     """Classify a wrapped generation failure without exposing provider data."""
     reason = getattr(error, "diagnostic_reason", None)
-    if reason in {"empty_response", "missing_citations", "out_of_context_citations",
-                  "invalid_citations", "sdk_error", "unknown_error"}:
+    known_reasons = {
+        "empty_response",
+        "missing_citations",
+        "out_of_context_citations",
+        "invalid_citations",
+        "sdk_error",
+        "unknown_error",
+    }
+    if reason in known_reasons:
         return reason
     cause = error.__cause__
     if cause is None:
@@ -188,7 +201,10 @@ def _safe_http_status(value: Any) -> str:
 
 
 def _generate_with_retry(
-    client: Any, model_name: str, prompt: str, temperature: float = 0.0,
+    client: Any,
+    model_name: str,
+    prompt: str,
+    temperature: float = 0.0,
 ) -> Any:
     """Retry only transient transport failures once; never retry validation failures."""
     for attempt in range(2):

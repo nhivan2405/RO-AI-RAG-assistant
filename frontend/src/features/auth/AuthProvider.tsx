@@ -1,4 +1,11 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from 'react';
 import type { Credentials, Registration, SessionResponse, User } from './model';
 import { authService } from './service';
 
@@ -20,7 +27,10 @@ function readSession(): SessionResponse | null {
     const stored = sessionStorage.getItem(SESSION_KEY);
     if (!stored) return null;
     const session = JSON.parse(stored) as SessionResponse;
-    if (!session.access_token || Date.parse(session.expires_at) <= Date.now()) {
+    if (
+      !session.access_token ||
+      Date.parse(session.expires_at) <= Date.now()
+    ) {
       sessionStorage.removeItem(SESSION_KEY);
       return null;
     }
@@ -48,17 +58,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!session) return;
     let active = true;
-    authService.me(session.access_token).then(user => {
-      if (active) setSession(current => current ? { ...current, user } : null);
-    }).catch(() => { if (active) clearSession();
-    }).finally(() => { if (active) setLoading(false); });
-    return () => { active = false; };
+    authService
+      .me(session.access_token)
+      .then(user => {
+        if (active) {
+          setSession(current => (current ? { ...current, user } : null));
+        }
+      })
+      .catch(() => {
+        if (active) clearSession();
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, [clearSession, session?.access_token]);
 
   useEffect(() => {
     if (!session) return;
     const remaining = Date.parse(session.expires_at) - Date.now();
-    if (remaining <= 0) { clearSession(); return; }
+    if (remaining <= 0) {
+      clearSession();
+      return;
+    }
     const timer = window.setTimeout(clearSession, Math.min(remaining, 2_147_483_647));
     return () => window.clearTimeout(timer);
   }, [session?.expires_at, clearSession]);
@@ -80,7 +104,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     finally { clearSession(); }
   }
 
-  return <AuthContext.Provider value={{ user: session?.user ?? null, token: session?.access_token ?? null, loading, login, register, logout }}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider
+      value={{
+        user: session?.user ?? null,
+        token: session?.access_token ?? null,
+        loading,
+        login,
+        register,
+        logout,
+      }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
 }
 
 export function useAuth(): AuthContextValue {

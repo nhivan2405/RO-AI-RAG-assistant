@@ -19,7 +19,11 @@ logger = get_logger("embedding")
 class Embedder:
     """Bao bọc một model embedding cho cả index và query."""
 
-    def __init__(self, model_name: str, model: SentenceTransformer | None = None) -> None:
+    def __init__(
+        self,
+        model_name: str,
+        model: SentenceTransformer | None = None,
+    ) -> None:
         self.model_name = model_name
         # Cố định dimension theo model để tránh trộn vector không tương thích.
         self.expected_dimension = _get_expected_dimension(model_name)
@@ -38,7 +42,10 @@ class Embedder:
                 show_progress_bar=False,
             )
         except (OSError, RuntimeError, ValueError) as error:
-            logger.error("embedding_generation_failed error_type=%s", type(error).__name__)
+            logger.error(
+                "embedding_generation_failed error_type=%s",
+                type(error).__name__,
+            )
             raise RuntimeError(
                 "Unable to generate embeddings. Verify the embedding model and runtime."
             ) from error
@@ -49,7 +56,11 @@ class Embedder:
         vectors = self.embed_texts([text])
         return vectors[0]
 
-    def _validate_vectors(self, vectors: object, expected_count: int) -> list[list[float]]:
+    def _validate_vectors(
+        self,
+        vectors: object,
+        expected_count: int,
+    ) -> list[list[float]]:
         array = np.asarray(vectors, dtype=float)
         if array.ndim != 2 or array.shape[0] != expected_count:
             raise ValueError("Embedding model returned an unexpected vector shape")
@@ -84,7 +95,8 @@ class Embedder:
                     type(fallback_error).__name__,
                 )
                 raise RuntimeError(
-                    "Unable to initialize embedding model. Verify the embedding cache, network, and runtime."
+                    "Unable to initialize embedding model. Verify the embedding "
+                    "cache, network, and runtime."
                 ) from fallback_error
 
 
@@ -94,5 +106,6 @@ def _get_expected_dimension(model_name: str) -> int:
     except KeyError as error:
         supported_models = ", ".join(MODEL_DIMENSIONS)
         raise ValueError(
-            f"Unsupported embedding model '{model_name}'. Supported models: {supported_models}"
+            f"Unsupported embedding model '{model_name}'. Supported models: "
+            f"{supported_models}"
         ) from error

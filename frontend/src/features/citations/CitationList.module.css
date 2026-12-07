@@ -1,7 +1,37 @@
-.citations { margin-top:18px; padding-top:15px; border-top:1px solid var(--border); }
-.citations h3 { font-size:.95rem; margin:0 0 10px; }
-.citations ol { list-style:none; padding:0; margin:0; display:grid; gap:10px; }
-.citations li { border:1px solid var(--border); background:var(--surface-alt); border-radius:10px; padding:11px 13px; }
-.citations strong { color:var(--accent-text); }
-.citations span { display:block; margin-top:3px; font-size:.84rem; color:var(--muted); }
-.citations blockquote { margin:8px 0 0; white-space:pre-wrap; line-height:1.45; font-size:.9rem; }
+.citations {
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+}
+.citations h3 {
+  font-size: .95rem;
+  margin: 0 0 10px;
+}
+.citations ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.citations li {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  border-radius: 10px;
+  padding: 11px 13px;
+}
+.citations strong {
+  color: var(--accent-text);
+}
+.citations span {
+  display: block;
+  margin-top: 3px;
+  font-size: .84rem;
+  color: var(--muted);
+}
+.citations blockquote {
+  margin: 8px 0 0;
+  white-space: pre-wrap;
+  line-height: 1.45;
+  font-size: .9rem;
+}
